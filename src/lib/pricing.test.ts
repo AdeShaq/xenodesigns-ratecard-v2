@@ -1,0 +1,40 @@
+import { describe, expect, it } from 'vitest';
+import { DEFAULT_CATALOG } from '../data/catalog';
+import { computeTotals } from './pricing';
+import type { OrderLine } from './types';
+
+const line = (serviceId: string, quantity = 1, extra: Partial<OrderLine> = {}): OrderLine => ({
+  serviceId, quantity, optionIds: [], note: '', ...extra,
+});
+
+describe('computeTotals', () => {
+  it('uses the low end of ranges and multiplies by quantity', () => {
+    const t = computeTotals([line('poster', 2), line('carousel-design', 3)], DEFAULT_CATALOG, false);
+    expect(t.ngn).toBe(15000 * 2 + 15000 * 3);
+    expect(t.ngnMax).toBe(50000 * 2 + 15000 * 3);
+    expect(t.itemCount).toBe(5);
+  });
+
+  it('adds option adjustments', () => {
+    const t = computeTotals([line('custom-plus', 1, { optionIds: ['custom-graphic-option'] })], DEFAULT_CATALOG, false);
+    expect(t.ngn).toBe(150000 + 25000);
+    expect(t.ngnMax).toBe(350000 + 60000);
+  });
+
+  it('holds back lines with a client note', () => {
+    const t = computeTotals([line('poster', 1, { note: 'vintage 90s' }), line('carousel-design')], DEFAULT_CATALOG, false);
+    expect(t.ngn).toBe(15000);
+    expect(t.pendingCount).toBe(1);
+  });
+
+  it('applies agreed prices only in quote mode', () => {
+    const order = [line('poster', 2, { agreedNGN: 40000, note: 'x' })];
+    expect(computeTotals(order, DEFAULT_CATALOG, true).ngn).toBe(80000);
+    expect(computeTotals(order, DEFAULT_CATALOG, false).ngn).toBe(0);
+  });
+
+  it('ignores unknown services and zero quantities', () => {
+    const t = computeTotals([line('gone'), line('poster', 0)], DEFAULT_CATALOG, false);
+    expect(t.lines).toHaveLength(0);
+  });
+});

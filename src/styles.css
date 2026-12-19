@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+@import '@fontsource/antonio/500.css';
+@import '@fontsource/antonio/700.css';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+
+@theme {
+  --color-paper: #e7e9ec;
+  --color-sheet: #f4f5f7;
+  --color-ink: #2f4ba0;
+  --color-ink-soft: #5a6fb3;
+  --color-ink-faint: #b9c2de;
+  --color-pink: #ff4fa3;
+  --color-alert: #c2410c;
+  --font-display: 'Antonio', 'Arial Narrow', sans-serif;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --ease-print: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+@layer base {
+  html { background: var(--color-paper); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+  body { font-family: var(--font-sans); font-size: 16px; line-height: 1.5; min-height: 100dvh; }
+  ::selection { background: var(--color-pink); color: var(--color-sheet); }
+  :focus-visible { outline: 2px solid var(--color-pink); outline-offset: 2px; }
+  input, textarea, button, select { font: inherit; color: inherit; }
+}
+
+@layer components {
+  .figure { font-family: var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+  /* Pink "second ink" laid over blue: multiply gives the riso overprint. */
+  .overprint { mix-blend-mode: multiply; color: var(--color-pink); }
+  .field {
+    width: 100%; background: var(--color-sheet); border: 1.5px solid var(--color-ink-faint);
+    padding: 0.6rem 0.75rem; border-radius: 2px; transition: border-color 0.15s;
+  }
+  .field:focus { outline: none; border-color: var(--color-ink); }
+  .field::placeholder { color: var(--color-ink-soft); opacity: 0.7; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    font-weight: 600; padding: 0.75rem 1.25rem; border-radius: 999px; transition: background 0.15s, color 0.15s, transform 0.15s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-ink { background: var(--color-ink); color: var(--color-sheet); }
+  .btn-ink:hover { background: #22397f; }
+  .btn-line { border: 1.5px solid var(--color-ink); }
+  .btn-line:hover { background: var(--color-ink); color: var(--color-sheet); }
+  .btn:disabled { opacity: 0.4; pointer-events: none; }
+  /* Torn receipt edge */
+  .perf { height: 10px; background: radial-gradient(circle at 6px -1px, transparent 6px, var(--color-sheet) 6.5px) 0 0 / 12px 10px repeat-x; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
