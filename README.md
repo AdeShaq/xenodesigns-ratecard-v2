@@ -1,5 +1,7 @@
 # XENODESIGNS Rate Card — v2
 
+**Live:** https://xenodesigns-ratecard-v2.vercel.app
+
 An interactive price list for the XENODESIGNS studio. Clients pick design and development services, see the cost add up live, and send an invoice (PDF, PNG or straight to WhatsApp) in three short steps. The studio can switch to **quote mode** to set agreed prices with a client, and edit the catalog from a small admin area.
 
 v2 is a ground-up rebuild of [v1](https://github.com/adeshaq/xenodesigns-rate-card), with the same business rules, new architecture and a new visual identity.
