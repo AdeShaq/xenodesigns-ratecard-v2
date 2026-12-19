@@ -17,7 +17,7 @@ export function writeJSON(key: string, value: unknown, store: Storage = localSto
 }
 
 export const KEYS = {
-  catalog: 'xeno.v2.catalog',
+  catalog: 'xeno.v2.catalog.b',
   order: 'xeno.v2.order',
   introSeen: 'xeno.v2.intro-seen',
   admin: 'xeno.v2.admin',

@@ -72,7 +72,8 @@ const StoreContext = createContext<Ctx | null>(null);
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [stored, setStored] = useState<StoredCatalog | null>(() => {
     const s = readJSON<StoredCatalog | null>(KEYS.catalog, null);
-    return s && Array.isArray(s.data) ? s : null;
+    // Only accept saved catalogs in the current shape (each category has an id and layout).
+    return s && Array.isArray(s.data) && s.data.every(c => c && typeof c.id === 'string' && Array.isArray(c.services)) ? s : null;
   });
   const catalog = stored?.data ?? DEFAULT_CATALOG;
 

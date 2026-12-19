@@ -3,7 +3,6 @@ import { CONTACT, PAYMENT_TERMS } from '../../data/contact';
 import { ngn, usd } from '../../lib/money';
 import type { Totals } from '../../lib/pricing';
 import type { ClientInfo } from '../../lib/types';
-import { splitContents } from '../catalog/ServiceRow';
 
 interface Props {
   totals: Totals;
@@ -17,17 +16,17 @@ interface Props {
 const Invoice = forwardRef<HTMLDivElement, Props>(({ totals, client, number, date, quoteMode }, ref) => {
   const pending = totals.pendingCount > 0;
   return (
-    <div ref={ref} className="w-[794px] bg-white text-ink p-14 font-sans" style={{ minHeight: 1123 }}>
+    <div ref={ref} className="w-[794px] bg-white text-ink p-14 font-sans [&_.text-mist]:text-ink-soft" style={{ minHeight: 1123 }}>
       <header className="flex items-start justify-between">
         <div>
-          <p className="relative font-display text-5xl font-bold leading-none">
+          <p className="relative display text-4xl leading-none">
             XENODESIGNS
             <span aria-hidden className="overprint absolute left-[3px] top-[2px]">XENODESIGNS</span>
           </p>
           <p className="mt-2 text-ink-soft">Design and development studio</p>
         </div>
         <div className="text-right">
-          <p className="font-display text-3xl font-bold">{quoteMode ? 'Quote' : 'Estimate invoice'}</p>
+          <p className="display text-2xl">{quoteMode ? 'Quote' : 'Estimate invoice'}</p>
           <p className="mt-2 text-sm">{number}</p>
           <p className="text-sm text-ink-soft">{date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
         </div>
@@ -59,13 +58,13 @@ const Invoice = forwardRef<HTMLDivElement, Props>(({ totals, client, number, dat
         </thead>
         <tbody>
           {totals.lines.map(l => {
-            const contents = splitContents(l.line.contents ?? l.service.shortDescription);
+            const contents = l.line.contents !== undefined ? l.line.contents.split('\n').filter(Boolean) : (l.service.includes ?? [l.service.pitch]);
             const opts = (l.service.options ?? []).filter(o => l.line.optionIds.includes(o.id));
             return (
               <tr key={l.service.id} className="border-b border-ink-faint align-top">
                 <td className="py-3 pr-4">
-                  <p className="font-semibold">{l.service.description}</p>
-                  <p className="mt-1 text-ink-soft text-[13px] leading-snug">{contents.map(c => c.text).join(', ')}</p>
+                  <p className="font-semibold">{l.service.tier ? `${l.service.name} brand package` : l.service.name}</p>
+                  <p className="mt-1 text-ink-soft text-[13px] leading-snug">{contents.join(', ')}</p>
                   {opts.map(o => <p key={o.id} className="mt-1 text-[13px]">+ {o.label}</p>)}
                   {l.line.note.trim() && (
                     <p className="mt-2 text-[13px] border-l-2 border-pink pl-2">Brief: {l.line.note.trim()}</p>

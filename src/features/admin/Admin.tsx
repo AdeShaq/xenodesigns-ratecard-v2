@@ -24,7 +24,7 @@ export default function Admin() {
   return (
     <div className="min-h-dvh grid place-items-center p-6">
       <form
-        className="w-full max-w-sm bg-sheet p-8"
+        className="w-full max-w-sm card p-8"
         onSubmit={async e => {
           e.preventDefault();
           if (!HASH) return;
@@ -32,18 +32,18 @@ export default function Admin() {
           else setError('That passcode is wrong. Check it and try again.');
         }}
       >
-        <h1 className="font-display text-4xl font-bold">Studio admin</h1>
+        <h1 className="display text-3xl">Studio admin</h1>
         {HASH ? (
           <>
             <label htmlFor="pass" className="mt-6 block font-medium">Passcode</label>
             <input id="pass" type="password" autoComplete="current-password" className="field mt-1.5" value={code} onChange={e => { setCode(e.target.value); setError(''); }} />
             {error && <p className="mt-2 text-sm text-alert" role="alert">{error}</p>}
-            <button className="btn btn-ink w-full mt-6">Unlock</button>
+            <button className="btn btn-pink w-full mt-6">Unlock</button>
           </>
         ) : (
-          <p className="mt-4 text-ink-soft">Admin is off for this build. Set <code>VITE_ADMIN_PASS_HASH</code> (see <code>.env.example</code>) and rebuild.</p>
+          <p className="mt-4 text-mist">Admin is off for this build. Set <code>VITE_ADMIN_PASS_HASH</code> (see <code>.env.example</code>) and rebuild.</p>
         )}
-        <a href="#/" className="mt-6 block text-sm underline underline-offset-4 text-ink-soft">Back to the rate card</a>
+        <a href="#/" className="mt-6 block text-sm underline underline-offset-4 text-mist">Back to the rate card</a>
       </form>
     </div>
   );

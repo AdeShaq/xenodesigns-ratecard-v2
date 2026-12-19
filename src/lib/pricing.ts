@@ -1,4 +1,7 @@
 import { NGN_PER_USD } from '../data/contact';
+
+/** USD is always derived from naira with one rate, never typed in by hand. */
+export const toUSD = (ngnAmount: number) => Math.round((ngnAmount / NGN_PER_USD) * 100) / 100;
 import { hi, lo } from './money';
 import type { Category, OrderLine, Service } from './types';
 
@@ -34,12 +37,8 @@ export function priceLine(line: OrderLine, service: Service, quoteMode: boolean)
   const opts = (service.options ?? []).filter(o => line.optionIds.includes(o.id));
   let unitNGN = lo(service.priceNGN) + opts.reduce((a, o) => a + lo(o.priceAdjustmentNGN), 0);
   const unitNGNMax = hi(service.priceNGN) + opts.reduce((a, o) => a + hi(o.priceAdjustmentNGN), 0);
-  let unitUSD = lo(service.priceUSD) + opts.reduce((a, o) => a + lo(o.priceAdjustmentUSD), 0);
-
-  if (quoteMode && line.agreedNGN !== undefined) {
-    unitNGN = line.agreedNGN;
-    unitUSD = Math.round((line.agreedNGN / NGN_PER_USD) * 100) / 100;
-  }
+  if (quoteMode && line.agreedNGN !== undefined) unitNGN = line.agreedNGN;
+  const unitUSD = toUSD(unitNGN);
   // In quote mode the agency sets the price, so notes never hold the line back.
   const pending = !quoteMode && line.note.trim().length > 0;
   return {

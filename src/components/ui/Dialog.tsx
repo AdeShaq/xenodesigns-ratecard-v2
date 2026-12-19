@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { gsap } from 'gsap';
 import { prefersReducedMotion } from '../../lib/motion';
+import { pauseScroll } from '../../lib/smooth';
 
 interface DialogProps {
   open: boolean;
@@ -25,6 +26,7 @@ export default function Dialog({ open, onClose, title, children, variant = 'draw
     const prevFocus = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    pauseScroll(true);
     const p = panel.current!;
     p.focus();
 
@@ -50,6 +52,7 @@ export default function Dialog({ open, onClose, title, children, variant = 'draw
     return () => {
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = prevOverflow;
+      pauseScroll(false);
       prevFocus?.focus?.();
     };
   }, [open, variant]);
@@ -58,26 +61,26 @@ export default function Dialog({ open, onClose, title, children, variant = 'draw
   const pos =
     variant === 'drawer'
       ? `right-0 top-0 h-dvh w-full ${wide ? 'sm:max-w-3xl' : 'sm:max-w-lg'}`
-      : 'bottom-0 inset-x-0 max-h-[88dvh] rounded-t-2xl';
+      : 'bottom-0 inset-x-0 max-h-[90dvh] rounded-t-3xl';
 
   return createPortal(
     <div className="fixed inset-0 z-50">
-      <div ref={scrim} className="absolute inset-0 bg-ink/40" onClick={onClose} aria-hidden />
+      <div ref={scrim} className="absolute inset-0 bg-night/70 backdrop-blur-sm" onClick={onClose} aria-hidden />
       <div
         ref={panel}
         role="dialog"
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
-        className={`absolute ${pos} bg-paper flex flex-col outline-none shadow-[0_0_0_1px_var(--color-ink-faint)]`}
+        className={`absolute ${pos} bg-night-2 flex flex-col outline-none border-l border-line`}
       >
         <div className="flex items-center justify-between gap-4 px-6 pt-5 pb-3">
-          <h2 className="font-display text-3xl font-bold">{title}</h2>
-          <button onClick={onClose} className="size-10 -mr-2 grid place-items-center rounded-full hover:bg-ink/10" aria-label="Close">
+          <h2 className="display text-2xl">{title}</h2>
+          <button onClick={onClose} className="size-10 -mr-2 grid place-items-center rounded-full hover:bg-white/10" aria-label="Close">
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 6l12 12M18 6L6 18" /></svg>
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto px-6 pb-6">{children}</div>
+        <div className="flex-1 overflow-y-auto overscroll-contain px-6 pb-6" data-lenis-prevent>{children}</div>
       </div>
     </div>,
     document.body,

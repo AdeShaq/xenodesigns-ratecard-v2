@@ -8,7 +8,7 @@ v2 is a ground-up rebuild of [v1](https://github.com/adeshaq/xenodesigns-rate-ca
 
 ## Stack
 
-React 19 · TypeScript (strict) · Vite · Tailwind CSS v4 · GSAP (+ `@gsap/react`) · [React Bits](https://reactbits.dev) components · jsPDF + html-to-image · Vitest
+React 19 · TypeScript (strict) · Vite · Tailwind CSS v4 · GSAP (+ `@gsap/react`) · Lenis smooth scroll · [React Bits](https://reactbits.dev) components · jsPDF + html-to-image · Vitest
 
 ## v1 → v2: what was evaluated and changed
 
@@ -23,16 +23,30 @@ React 19 · TypeScript (strict) · Vite · Tailwind CSS v4 · GSAP (+ `@gsap/rea
 | **UX flow** | Splash screen blocking ~3 s on every visit, a 4-step onboarding modal, then a payment terms modal, then on checkout a disclaimer modal → client modal → preview modal. `window.confirm` / `alert`. Domain hosting silently added at checkout. | No splash or tour: the page explains itself. Payment terms live on the order slip. Checkout is one drawer with three visible steps and inline validation. Two-tap "Start over". Hosting is suggested on the slip with a real choice (custom domain or free). |
 | **Sharing** | Downloaded a PNG, then `alert()` told the user to attach it manually. | On phones that support it, the Web Share API attaches the invoice image to WhatsApp directly; elsewhere it falls back to download + prefilled chat. |
 | **Accessibility** | Icon-only `+`/`−` without labels, modals without focus handling or Escape, no reduced-motion support. | Labelled controls, `aria-live` quantities, dialogs with focus trap, Escape and focus return, visible focus rings, `prefers-reduced-motion` respected everywhere (GSAP included). |
-| **Design** | Generic glassmorphism on a grey gradient; tier cards in bronze/silver/gold/cyan tints. | A two-colour **risograph** identity: cool paper, riso-blue ink, fluorescent-pink second plate overprinted (multiply) only where the client has made a choice. Packages are garment hang-tags, a nod to the studio's clothing-design work. |
+| **Design** | Generic glassmorphism on a grey gradient; tier cards in bronze/silver/gold/cyan tints; terse copy ("DIAMOND PACKAGE", bare feature lists). | A dark, layered sales page in the brand's ink blue and pink: live grain gradient hero, shuffling package cards, packages that pin and stack as you scroll, a bento overview, hover-lit service cards and a floating glass order dock. Every package and service rewritten with a pitch, who it's for, what you get and a timeline. |
 
-## Motion
+## Interaction and motion
 
-There is one orchestrated moment: on load the blue plate of "Rate card" prints letter by letter (React Bits **SplitText**), then the pink plate slides in and lands slightly off register. Everything else moves only in response to the user:
+- **Hero:** headline lines rise out of a mask on load (GSAP) over a live **Grainient** shader; the four brand packages shuffle in a 3D **CardSwap** stack beside it.
+- **Brand packages:** a **ScrollStack**, so each package pins and the next slides over it, scaling and dimming the one beneath. The featured package sits in a **BorderGlow** frame.
+- **Overview:** a **MagicBento** grid with spotlight, border glow and magnetism; the big tile shows the package price ladder. Tiles scroll to their section.
+- **Service cards:** a cursor-following light, lift on hover, a pink edge once picked, **ClickSpark** on Add, and an **AnimatedContent** stagger as they enter.
+- **Order:** a **GlassSurface** dock slides up after the first pick, with a rolling-digit **Counter** total. It opens a drawer showing the 60/40 split in naira.
+- **Scrolling:** Lenis inertial scrolling on GSAP's ticker; nav links glide to sections. Reduced-motion settings turn all of it off.
 
-- picking a service runs a pink highlighter pass along the row (GSAP)
-- totals tween to their new value (GSAP)
-- the category marker slides under the active tab (GSAP)
-- **ClickSpark** on "Add", **Magnet** on "Get my invoice", **SpotlightCard** on the package tags, **AnimatedContent** reveals the tags once, **Noise** gives the paper its grain
+## Pricing changes in this version
+
+| Service | Before | Now |
+| --- | --- | --- |
+| Spark (was Bronze) | ₦50,000 | ₦60,000 |
+| Launch (was Silver) | ₦80,000 | ₦110,000 |
+| Signature (was Gold) | ₦300,000 | unchanged |
+| Flagship (was Diamond) | ₦600,000 | unchanged |
+| Logo design | ₦35,000 | ₦45,000 |
+| Flyer or poster | ₦15,000–50,000 | ₦20,000–50,000 |
+| New: logo animation, staff ID card, invoice template, monthly social kit | — | ₦80,000 / ₦15,000 / ₦15,000 / ₦150,000 |
+
+Dollar prices are no longer typed in by hand: they are derived from naira with one rate (`NGN_PER_USD` in `src/data/contact.ts`).
 
 ## Run it
 

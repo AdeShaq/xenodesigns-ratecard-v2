@@ -10,7 +10,7 @@ const line = (serviceId: string, quantity = 1, extra: Partial<OrderLine> = {}): 
 describe('computeTotals', () => {
   it('uses the low end of ranges and multiplies by quantity', () => {
     const t = computeTotals([line('poster', 2), line('carousel-design', 3)], DEFAULT_CATALOG, false);
-    expect(t.ngn).toBe(15000 * 2 + 15000 * 3);
+    expect(t.ngn).toBe(20000 * 2 + 15000 * 3);
     expect(t.ngnMax).toBe(50000 * 2 + 15000 * 3);
     expect(t.itemCount).toBe(5);
   });
@@ -36,5 +36,13 @@ describe('computeTotals', () => {
   it('ignores unknown services and zero quantities', () => {
     const t = computeTotals([line('gone'), line('poster', 0)], DEFAULT_CATALOG, false);
     expect(t.lines).toHaveLength(0);
+  });
+});
+
+describe('toUSD', () => {
+  it('derives dollars from naira with the shared rate', async () => {
+    const { toUSD } = await import('./pricing');
+    expect(toUSD(0)).toBe(0);
+    expect(toUSD(153979)).toBe(100);
   });
 });

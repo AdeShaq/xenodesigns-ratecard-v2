@@ -1,25 +1,26 @@
 import ClickSpark from '../reactbits/ClickSpark';
 
 interface StepperProps {
+  big?: boolean;
   value: number;
   onChange: (n: number) => void;
   label: string;
 }
 
 /** Quantity control. The first add is a single "Add" pill; after that it becomes − n +. */
-export default function Stepper({ value, onChange, label }: StepperProps) {
+export default function Stepper({ value, onChange, label, big }: StepperProps) {
   if (value === 0) {
     return (
-      <ClickSpark sparkColor={['#FF4FA3', '#2F4BA0']} sparkCount={10} sparkRadius={22} sparkSize={8} duration={420}>
-        <button onClick={() => onChange(1)} className="btn btn-line py-2 px-5 text-sm" aria-label={`Add ${label}`}>
-          Add
+      <ClickSpark className="!h-auto !w-auto inline-block" sparkColor={['#FF4FA3', '#8EA2FF']} sparkCount={10} sparkRadius={22} sparkSize={8} duration={420}>
+        <button onClick={() => onChange(1)} className={`btn ${big ? 'btn-pink px-6' : 'btn-ghost py-2 px-4 text-sm'}`} aria-label={`Add ${label}`}>
+          {big ? 'Add to order' : 'Add'}
         </button>
       </ClickSpark>
     );
   }
   return (
-    <div className="inline-flex items-center rounded-full bg-ink text-sheet" role="group" aria-label={`${label} quantity`}>
-      <button onClick={() => onChange(value - 1)} className="size-9 grid place-items-center rounded-full hover:bg-white/15" aria-label={value === 1 ? `Remove ${label}` : `One less ${label}`}>
+    <div className={`inline-flex items-center rounded-full bg-snow text-night ${big ? 'p-1' : ''}`} role="group" aria-label={`${label} quantity`}>
+      <button onClick={() => onChange(value - 1)} className="size-9 grid place-items-center rounded-full hover:bg-night/10" aria-label={value === 1 ? `Remove ${label}` : `One less ${label}`}>
         {value === 1 ? (
           <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" /></svg>
         ) : (
@@ -27,7 +28,7 @@ export default function Stepper({ value, onChange, label }: StepperProps) {
         )}
       </button>
       <span className="figure w-7 text-center text-lg" aria-live="polite">{value}</span>
-      <button onClick={() => onChange(value + 1)} className="size-9 grid place-items-center rounded-full hover:bg-white/15" aria-label={`One more ${label}`}>
+      <button onClick={() => onChange(value + 1)} className="size-9 grid place-items-center rounded-full hover:bg-night/10" aria-label={`One more ${label}`}>
         <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M6 12h12M12 6v12" /></svg>
       </button>
     </div>

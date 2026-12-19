@@ -45,7 +45,7 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
     let m = `Hi XENODESIGNS, I'm ${client.name.trim()}${client.company ? ` from ${client.company.trim()}` : ''}.\n`;
     m += `Here's my order (${meta.number}):\n\n`;
     for (const l of totals.lines) {
-      m += `• ${l.service.description}${l.line.quantity > 1 ? ` ×${l.line.quantity}` : ''}: ${l.pending ? 'to discuss' : ngn(l.totalNGN)}\n`;
+      m += `• ${(l.service.tier ? `${l.service.name} package` : l.service.name)}${l.line.quantity > 1 ? ` ×${l.line.quantity}` : ''}: ${l.pending ? 'to discuss' : ngn(l.totalNGN)}\n`;
       if (l.line.note.trim()) m += `   Brief: ${l.line.note.trim()}\n`;
     }
     m += `\n${totals.pendingCount ? 'Subtotal' : 'Total'}: ${ngn(totals.ngn)}\nEmail: ${client.email.trim()}`;
@@ -69,7 +69,7 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
       <ol className="flex gap-2 mb-6" aria-label="Steps">
         {STEPS.map((s, i) => (
           (!quoteMode || i > 0) && (
-            <li key={s} className={`flex-1 border-t-[3px] pt-2 text-sm ${i <= step ? 'border-pink text-ink' : 'border-ink-faint text-ink-soft'}`} aria-current={i === step ? 'step' : undefined}>
+            <li key={s} className={`flex-1 border-t-[3px] pt-2 text-sm ${i <= step ? 'border-pink text-snow' : 'border-ink-faint text-mist'}`} aria-current={i === step ? 'step' : undefined}>
               {s}
             </li>
           )
@@ -79,17 +79,17 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
       {step === 0 && (
         <div className="space-y-5">
           <p className="text-lg">Your total so far is <strong className="figure text-2xl font-normal">{ngn(totals.ngn)}</strong>.</p>
-          <ul className="space-y-3 text-ink-soft">
+          <ul className="space-y-3 text-mist">
             <li>This is an estimate. We confirm a fixed price with you after a short chat about scope.</li>
             <li>Costs outside our control, like domain names, hosting plans or stock assets, can change the total.</li>
             {totals.pendingCount > 0 && <li className="text-alert">{totals.pendingCount} item{totals.pendingCount > 1 ? 's' : ''} with a brief will be priced in that chat.</li>}
             <li>We work 60% upfront to start and 40% on completion.</li>
           </ul>
-          <label className="flex items-start gap-3 cursor-pointer bg-sheet p-4">
-            <input type="checkbox" className="mt-1 size-5 accent-[var(--color-ink)]" checked={agreed} onChange={e => setAgreed(e.target.checked)} />
+          <label className="flex items-start gap-3 cursor-pointer rounded-2xl bg-white/5 p-4">
+            <input type="checkbox" className="mt-1 size-5 accent-[var(--color-pink)]" checked={agreed} onChange={e => setAgreed(e.target.checked)} />
             <span>I understand this is an estimate and agree to the payment terms.</span>
           </label>
-          <button className="btn btn-ink w-full" disabled={!agreed} onClick={() => setStep(1)}>Continue</button>
+          <button className="btn btn-pink w-full" disabled={!agreed} onClick={() => setStep(1)}>Continue</button>
         </div>
       )}
 
@@ -119,8 +119,8 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
             );
           })}
           <div className="flex gap-3 pt-2">
-            {!quoteMode && <button type="button" className="btn btn-line" onClick={() => setStep(0)}>Back</button>}
-            <button type="submit" className="btn btn-ink flex-1">Show invoice</button>
+            {!quoteMode && <button type="button" className="btn btn-ghost" onClick={() => setStep(0)}>Back</button>}
+            <button type="submit" className="btn btn-pink flex-1">Show invoice</button>
           </div>
         </form>
       )}
@@ -131,12 +131,12 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
             <Invoice ref={invoiceRef} totals={totals} client={client} number={meta.number} date={meta.date} quoteMode={quoteMode} />
           </ScaledPreview>
           <div className="mt-6 grid gap-3 sm:grid-cols-[1fr_auto_auto]">
-            <button className="btn btn-ink" disabled={!!busy} onClick={sendWhatsApp}>{busy === 'wa' ? 'Preparing…' : 'Send on WhatsApp'}</button>
-            <button className="btn btn-line" disabled={!!busy} onClick={() => run('pdf', () => savePdf(invoiceRef.current!, `${file}.pdf`))}>{busy === 'pdf' ? 'Saving…' : 'Download PDF'}</button>
-            <button className="btn btn-line" disabled={!!busy} onClick={() => run('png', async () => download(await renderPng(invoiceRef.current!), `${file}.png`))}>{busy === 'png' ? 'Saving…' : 'Download image'}</button>
+            <button className="btn btn-pink" disabled={!!busy} onClick={sendWhatsApp}>{busy === 'wa' ? 'Preparing…' : 'Send on WhatsApp'}</button>
+            <button className="btn btn-ghost" disabled={!!busy} onClick={() => run('pdf', () => savePdf(invoiceRef.current!, `${file}.pdf`))}>{busy === 'pdf' ? 'Saving…' : 'Download PDF'}</button>
+            <button className="btn btn-ghost" disabled={!!busy} onClick={() => run('png', async () => download(await renderPng(invoiceRef.current!), `${file}.png`))}>{busy === 'png' ? 'Saving…' : 'Download image'}</button>
           </div>
-          <p className="mt-3 text-sm text-ink-soft min-h-5" role="status">{status}</p>
-          <button className="mt-2 text-sm underline underline-offset-4 text-ink-soft" onClick={() => setStep(1)}>Edit details</button>
+          <p className="mt-3 text-sm text-mist min-h-5" role="status">{status}</p>
+          <button className="mt-2 text-sm underline underline-offset-4 text-mist" onClick={() => setStep(1)}>Edit details</button>
         </div>
       )}
     </Dialog>
@@ -160,7 +160,7 @@ function ScaledPreview({ children }: { children: React.ReactNode }) {
     return () => ro.disconnect();
   }, []);
   return (
-    <div ref={outer} className="w-full overflow-hidden shadow-[0_0_0_1px_var(--color-ink-faint)]" style={{ height: h }}>
+    <div ref={outer} className="w-full overflow-hidden rounded-xl" style={{ height: h }}>
       <div ref={inner} style={{ transform: `scale(${scale})`, transformOrigin: 'top left', width: 794 }}>{children}</div>
     </div>
   );

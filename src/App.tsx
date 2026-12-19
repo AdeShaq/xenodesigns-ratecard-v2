@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import RateCard from './features/catalog/RateCard';
+import { startSmoothScroll } from './lib/smooth';
 
 const Admin = lazy(() => import('./features/admin/Admin'));
 
@@ -15,6 +16,7 @@ const useHash = () => {
 
 export default function App() {
   const hash = useHash();
+  useEffect(() => startSmoothScroll(), []);
   if (hash.startsWith('#/admin')) {
     return (
       <Suspense fallback={<p className="p-10">Loading admin…</p>}>
