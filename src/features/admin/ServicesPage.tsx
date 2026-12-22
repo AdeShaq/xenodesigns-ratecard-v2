@@ -3,7 +3,9 @@ import { ArrowDown01Icon, ArrowUp01Icon, Copy01Icon, PencilEdit01Icon } from '@h
 import Dialog from '../../components/ui/Dialog';
 import { isCatalog, tidyCatalog } from '../../lib/content';
 import { hi, isRange, lo, ngn, priceLabel } from '../../lib/money';
-import type { Category, Price, Service, ServiceOption, Tier } from '../../lib/types';
+import { trackOf } from '../../lib/routes';
+import { useStore } from '../../lib/store';
+import type { Category, Price, Service, ServiceOption, Tier, Track } from '../../lib/types';
 import { PackageCard } from '../catalog/PackageStack';
 import ServiceCard from '../catalog/ServiceCard';
 import { PageTitle } from './Dashboard';
@@ -16,6 +18,7 @@ const blankService = (): Service => ({ id: newId('svc'), name: '', pitch: '', pr
 const blankPackage = (): Service => ({ ...blankService(), id: newId('pkg'), tier: 'gold', includes: [''], timeline: '', bestFor: '' });
 
 export default function ServicesPage({ draft, edit }: Draft<Category[]>) {
+  const { site } = useStore();
   const [open, setOpen] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [msg, setMsg] = useState('');
@@ -31,7 +34,7 @@ export default function ServicesPage({ draft, edit }: Draft<Category[]>) {
 
   return (
     <>
-      <PageTitle title="Services and packages" intro="Packages get a full-width card on the site. Services get a smaller one.">
+      <PageTitle title="Services and packages" intro="Each section has its own page. Switch on Recommended to feature something on the home page.">
         <button className="btn btn-ghost px-4 py-2.5" onClick={() => {
           const a = document.createElement('a');
           a.href = URL.createObjectURL(new Blob([JSON.stringify(tidyCatalog(draft), null, 2)], { type: 'application/json' }));
@@ -60,10 +63,18 @@ export default function ServicesPage({ draft, edit }: Draft<Category[]>) {
               <details className="group min-w-0 flex-1">
                 <summary className="cursor-pointer list-none">
                   <h2 className="text-xl font-semibold">{c.title || 'Untitled section'}</h2>
+                  <span className="mr-3 text-sm text-mist">{site.tracks[trackOf(c)].name} door</span>
                   <span className="text-sm text-mist underline underline-offset-4 group-open:hidden">Edit section heading</span>
                 </summary>
                 <div className="mt-3 grid gap-3 pb-2">
                   <Field label="Heading" value={c.title} onChange={title => setCat(c.id, x => ({ ...x, title }))} />
+                  <label className="block text-sm">
+                    <span className="text-mist">Behind which door</span>
+                    <select className="field mt-1 text-base" value={trackOf(c)} onChange={e => { const track = e.target.value as Track; setCat(c.id, x => ({ ...x, track })); }}>
+                      <option value="design">{site.tracks.design.name}</option>
+                      <option value="dev">{site.tracks.dev.name}</option>
+                    </select>
+                  </label>
                   <Area label="Intro" value={c.intro} onChange={intro => setCat(c.id, x => ({ ...x, intro }))} />
                   <ConfirmButton label="Delete this section and everything in it" confirm="Tap again to delete the section" className="justify-self-start" onConfirm={() => edit(d => d.filter(x => x.id !== c.id))} />
                 </div>
@@ -78,7 +89,7 @@ export default function ServicesPage({ draft, edit }: Draft<Category[]>) {
                   <button className="flex min-w-0 flex-1 basis-52 items-center gap-3 rounded-lg text-left" onClick={() => setOpen(s.id)}>
                     <span aria-hidden className="size-9 shrink-0 rounded-lg border border-line" style={{ background: LOOKS.find(l => l[0] === s.tier)?.[2] ?? 'transparent' }} />
                     <span className="min-w-0">
-                      <span className="block truncate font-medium">{s.name || 'Untitled'}{s.badge && <span className="ml-2 text-sm text-sky">{s.badge}</span>}</span>
+                      <span className="block truncate font-medium">{s.name || 'Untitled'}{s.featured && <span className="ml-2 text-sm text-sky">Recommended</span>}{s.badge && <span className="ml-2 text-sm text-mist">{s.badge}</span>}</span>
                       <span className="block truncate text-sm text-mist">{s.tier ? 'Package' : 'Service'}, {priceLabel(s.priceNGN, ngn)}{s.includes?.length ? `, ${s.includes.length} deliverables` : ''}</span>
                     </span>
                   </button>
@@ -103,7 +114,7 @@ export default function ServicesPage({ draft, edit }: Draft<Category[]>) {
           </section>
         );
       })}
-      <button className="btn btn-ghost mt-4" onClick={() => edit(d => [...d, { id: newId('cat'), title: 'New section', intro: '', services: [] }])}>Add a section</button>
+      <button className="btn btn-ghost mt-4" onClick={() => edit(d => [...d, { id: newId('cat'), title: 'New section', intro: '', track: 'design', services: [] }])}>Add a section</button>
 
       <Dialog open={!!editing} onClose={() => setOpen(null)} wide title={editing?.name || (editing?.tier ? 'New package' : 'New service')}
         footer={<button className="btn btn-accent w-full" onClick={() => setOpen(null)}>Done</button>}>
@@ -162,7 +173,7 @@ function ServiceForm({ s, sections, section, onChange, onSection, onRemove }: {
             <Field label="Name" value={s.name} onChange={name => set({ name })} placeholder="Signature" />
             <label className="block text-sm">
               <span className="text-mist">Section</span>
-              <select className="field mt-1 text-base [&>option]:text-black" value={section} onChange={e => onSection(e.target.value)}>
+              <select className="field mt-1 text-base" value={section} onChange={e => onSection(e.target.value)}>
                 {sections.map(c => <option key={c.id} value={c.id}>{c.title}</option>)}
               </select>
             </label>
@@ -180,6 +191,11 @@ function ServiceForm({ s, sections, section, onChange, onSection, onRemove }: {
               ))}
             </div>
           </fieldset>
+
+          <div className="flex items-center justify-between gap-4 rounded-2xl border border-line p-4">
+            <div><p className="font-medium">Recommended</p><p className="text-sm text-mist">Features it on the home page and at the top of its door. If nothing is recommended, services with a badge are used.</p></div>
+            <Switch on={!!s.featured} label="Recommended" onChange={on => set({ featured: on || undefined })} />
+          </div>
 
           <PriceFields value={s.priceNGN} onChange={priceNGN => set({ priceNGN })} />
           <ListEditor label="Deliverables: what's included" addLabel="Add a deliverable" placeholder="Business card design" items={s.includes ?? []} onChange={includes => set({ includes })} />

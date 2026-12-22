@@ -1,13 +1,15 @@
 import { useRef, type MouseEvent } from 'react';
 import Stepper from '../../components/ui/Stepper';
-import { hi, isRange, lo, ngn, priceLabel, usd } from '../../lib/money';
+import { ServicePrice } from '../../components/ui/Estimate';
+import { ngn, priceLabel } from '../../lib/money';
+import { fullName } from '../../lib/routes';
 import { useStore } from '../../lib/store';
 import type { Service } from '../../lib/types';
 import { Tick } from './Hero';
 
 /** A service as a card: a soft light follows the cursor, and picking it lights the edge blue. */
 export default function ServiceCard({ s }: { s: Service }) {
-  const { lineFor, dispatch, quoteMode, toUSD } = useStore();
+  const { lineFor, dispatch, quoteMode } = useStore();
   const line = lineFor(s.id);
   const qty = line?.quantity ?? 0;
   const ref = useRef<HTMLDivElement>(null);
@@ -18,10 +20,6 @@ export default function ServiceCard({ s }: { s: Service }) {
     ref.current!.style.setProperty('--my', `${e.clientY - r.top}px`);
   };
 
-  const usdLabel = lo(s.priceNGN) === 0 ? '' : isRange(s.priceNGN)
-    ? `${usd(Math.round(toUSD(lo(s.priceNGN))))}–${usd(Math.round(toUSD(hi(s.priceNGN))))}`
-    : usd(Math.round(toUSD(lo(s.priceNGN))));
-
   return (
     <div
       ref={ref}
@@ -31,7 +29,7 @@ export default function ServiceCard({ s }: { s: Service }) {
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{ background: 'radial-gradient(380px circle at var(--mx) var(--my), rgb(61 116 245 / 0.18), transparent 60%)' }} />
       <div className="relative flex items-start justify-between gap-3">
-        <h3 className="display text-xl leading-tight">{s.name}</h3>
+        <h3 className="display text-xl leading-tight">{fullName(s)}</h3>
         {s.badge && <span className="chip shrink-0 bg-bright/20 text-sky">{s.badge}</span>}
       </div>
       <p className="relative mt-3 text-mist">{s.pitch}</p>
@@ -40,15 +38,13 @@ export default function ServiceCard({ s }: { s: Service }) {
           {s.includes.map(i => <li key={i} className="flex gap-2"><Tick />{i}</li>)}
         </ul>
       )}
-      <div className="relative mt-auto pt-6">
-        <p className="figure whitespace-nowrap text-2xl leading-none">{priceLabel(s.priceNGN, ngn).replace('–', ' – ')}{s.unit && <span className="ml-1.5 font-sans text-sm font-normal text-mist">{s.unit}</span>}</p>
-        <div className="mt-3 flex items-end justify-between gap-4">
-          <div className="text-xs text-mist">
-            {usdLabel && <p>about {usdLabel}{isRange(s.priceNGN) ? ', depending on scope' : ''}</p>}
-            {s.timeline && <p className="mt-0.5">Ready in {s.timeline}</p>}
-          </div>
-          <Stepper value={qty} label={s.name} onChange={n => dispatch({ type: 'qty', serviceId: s.id, quantity: n })} />
+      <div className="@container relative mt-auto pt-6">
+        {/* A long price range pushes the buttons onto their own row instead of off the card. */}
+        <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-3">
+          <ServicePrice s={s} />
+          <div className="ml-auto shrink-0"><Stepper value={qty} label={s.name} onChange={n => dispatch({ type: 'qty', serviceId: s.id, quantity: n })} /></div>
         </div>
+        {s.timeline && <p className="mt-1 text-sm text-mist">Ready in {s.timeline}</p>}
       </div>
 
       {line && (s.options?.length || !quoteMode) ? (

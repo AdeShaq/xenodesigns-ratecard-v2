@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react';
 import Dialog from '../../components/ui/Dialog';
 import Stepper from '../../components/ui/Stepper';
 import { FREE_HOSTING_SERVICE_ID, HOSTING_SERVICE_ID, WEB_SERVICE_IDS } from '../../data/site';
-import { hi, isRange, lo, ngn, usd } from '../../lib/money';
+import { hi, isRange, lo, ngn, priceLabel, usd } from '../../lib/money';
+import { fullName, picksFrom } from '../../lib/routes';
 import { useStore } from '../../lib/store';
 
 export default function OrderDrawer({ open, onClose, onCheckout }: { open: boolean; onClose: () => void; onCheckout: () => void }) {
-  const { totals, order, dispatch, quoteMode, site } = useStore();
+  const { catalog, totals, order, dispatch, quoteMode, site } = useStore();
   const has = (id: string) => order.some(l => l.serviceId === id);
   const needsHosting = WEB_SERVICE_IDS.some(has) && !has(HOSTING_SERVICE_ID) && !has(FREE_HOSTING_SERVICE_ID);
   const [armed, setArmed] = useState(false);
@@ -15,6 +16,11 @@ export default function OrderDrawer({ open, onClose, onCheckout }: { open: boole
     const t = setTimeout(() => setArmed(false), 3000);
     return () => clearTimeout(t);
   }, [armed]);
+  // Up to two recommended services from the sections already in the order, then from anywhere.
+  const inOrder = new Set(catalog.filter(c => c.services.some(s => has(s.id))).map(c => c.id));
+  const packaged = totals.lines.some(l => l.service.tier);
+  const suggestions = picksFrom(catalog).filter(p => !has(p.service.id) && !(packaged && p.service.tier))
+    .sort((a, b) => Number(inOrder.has(b.category.id)) - Number(inOrder.has(a.category.id))).slice(0, 2);
   const empty = totals.lines.length === 0;
 
   return (
@@ -35,7 +41,7 @@ export default function OrderDrawer({ open, onClose, onCheckout }: { open: boole
                   <div className="min-w-0">
                     <p className="font-semibold">{l.service.tier ? `${l.service.name} package` : l.service.name}</p>
                     <p className="text-sm text-mist">
-                      {l.pending ? 'Priced after a short chat' : `${ngn(l.unitNGN)} each`}
+                      {l.pending ? 'Priced after a short chat' : `${quoteMode ? '' : 'Est. '}${ngn(l.unitNGN)} each`}
                       {!l.pending && !quoteMode && isRange(l.service.priceNGN) && ` (up to ${ngn(hi(l.service.priceNGN))})`}
                     </p>
                   </div>
@@ -71,8 +77,22 @@ export default function OrderDrawer({ open, onClose, onCheckout }: { open: boole
             </div>
           )}
 
+          {!quoteMode && suggestions.length > 0 && (
+            <div className="mt-6">
+              <p className="font-semibold">You might also need</p>
+              <ul className="mt-2 space-y-2">
+                {suggestions.map(({ service: s }) => (
+                  <li key={s.id} className="flex items-center justify-between gap-4 rounded-2xl bg-white/5 p-3 pl-4">
+                    <span className="min-w-0"><span className="block truncate font-medium">{fullName(s)}</span><span className="text-sm text-mist">Est. {priceLabel(s.priceNGN, ngn)}</span></span>
+                    <Stepper value={0} label={fullName(s)} onChange={n => dispatch({ type: 'qty', serviceId: s.id, quantity: n })} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <div className="mt-6 border-t border-line pt-5">
-            <p className="text-sm text-mist">{totals.pendingCount ? 'Subtotal, before items we discuss' : quoteMode ? 'Quoted total' : 'Estimated total'}</p>
+            <p className="text-sm text-mist">{totals.pendingCount ? 'Estimated subtotal, before items we discuss' : quoteMode ? 'Quoted total' : 'Estimated total'}</p>
             <p className="figure mt-1 text-5xl">{ngn(totals.ngn)}</p>
             <p className="mt-1 text-mist">about {usd(Math.round(totals.usd))}{totals.ngnMax > totals.ngn && `, up to ${ngn(totals.ngnMax)} depending on scope`}</p>
             <div className="mt-4 grid grid-cols-2 gap-3 text-sm">

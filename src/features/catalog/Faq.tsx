@@ -1,11 +1,12 @@
 import { useStore } from '../../lib/store';
 
-export default function Faq() {
+export default function Faq({ asPage = false }: { asPage?: boolean }) {
+  const Title = asPage ? 'h1' : 'h2';
   const { faq, contact } = useStore().site;
   return (
     <section id="faq" className="mx-auto grid max-w-7xl gap-10 px-5 py-24 sm:px-8 lg:grid-cols-[1fr_1.4fr] scroll-mt-24">
       <div>
-        <h2 className="display text-[clamp(2.25rem,5vw,4rem)]">Questions, answered.</h2>
+        <Title className="display text-[clamp(2.25rem,5vw,4rem)]">Questions, answered.</Title>
         <p className="mt-4 max-w-sm text-lg text-mist">Still unsure? <a className="text-snow underline decoration-bright underline-offset-4" href={contact.whatsappLink} target="_blank" rel="noreferrer">Message us on WhatsApp</a>.</p>
       </div>
       <div className="divide-y divide-line border-y border-line">

@@ -25,4 +25,10 @@ export function scrollToId(id: string, offset = -88) {
   else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + offset, behavior: 'smooth' });
 }
 
+/** Jump to the top without animating, for page changes. */
+export function resetScroll() {
+  if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+  window.scrollTo(0, 0);
+}
+
 export const pauseScroll = (paused: boolean) => (paused ? lenis?.stop() : lenis?.start());

@@ -52,9 +52,9 @@ const Invoice = forwardRef<HTMLDivElement, Props>(({ client, number, date, compa
           <thead>
             <tr className="border-b-2 border-ink text-left">
               <th className="py-2 font-semibold">Service</th>
-              {!compact && <th className="w-32 py-2 text-right font-semibold">Unit</th>}
+              {!compact && <th className="w-32 py-2 text-right font-semibold">{quoteMode ? 'Unit' : 'Est. unit'}</th>}
               {!compact && <th className="w-16 py-2 text-center font-semibold">Qty</th>}
-              <th className={`py-2 text-right font-semibold ${compact ? '' : 'w-36'}`}>Amount</th>
+              <th className={`py-2 text-right font-semibold ${compact ? '' : 'w-36'}`}>{quoteMode ? 'Amount' : 'Estimate'}</th>
             </tr>
           </thead>
           <tbody>
@@ -89,7 +89,7 @@ const Invoice = forwardRef<HTMLDivElement, Props>(({ client, number, date, compa
           {!quoteMode && <p className="mt-3 text-sm text-ink-soft">{invoice.note}</p>}
         </div>
         <div className={`rounded-2xl bg-ink text-white ${compact ? 'p-5' : 'min-w-[320px] p-6 text-right'}`}>
-          <p>{totals.pendingCount ? 'Subtotal, before items to discuss' : 'Total'}</p>
+          <p>{totals.pendingCount ? 'Estimated subtotal, before items to discuss' : quoteMode ? 'Total' : 'Estimated total'}</p>
           <p className="figure mt-1 text-[44px] leading-none">{ngn(totals.ngn)}</p>
           <p className="mt-2 text-sm">about {usd(Math.round(totals.usd))}</p>
           {!quoteMode && totals.ngnMax > totals.ngn && <p className="text-sm">up to {ngn(totals.ngnMax)} depending on scope</p>}

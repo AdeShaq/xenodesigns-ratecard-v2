@@ -4,7 +4,9 @@
 
 **Live:** [xenodesigns-ratecard-v2.vercel.app](https://xenodesigns-ratecard-v2.vercel.app) · **Status:** live
 
-![Rate card](docs/screenshots/hero.webp)
+![Two doors: design or development](docs/screenshots/gate.webp)
+
+![Home page](docs/screenshots/hero.webp)
 
 ## Why it exists
 
@@ -26,7 +28,7 @@ Most client conversations used to start with "What do you do?" and "How much doe
 - A quote mode to set agreed prices for a specific client.
 
 **How it feels**
-A dark, layered page in the studio's blue, black and white: a living gradient behind the hero, package cards that shuffle, packages that pin and stack as you scroll, cards that light up under the cursor, and an order dock that floats in after your first pick. On a phone everything is a single column, and visitors who prefer reduced motion get a calm version.
+A visitor lands on one question: design or development? The door they pick swings open and leads to the services that fit. Each category has its own page, recommended picks sit up front, every price is marked as an estimate, and the order ends in an invoice sent by WhatsApp or email. It is all in the studio's blue, black and white, with one moving background behind every page. Visitors who prefer reduced motion get a calm version.
 
 | Brand packages | Single services |
 | --- | --- |

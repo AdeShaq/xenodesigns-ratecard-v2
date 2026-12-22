@@ -27,14 +27,21 @@ export interface Service {
   options?: ServiceOption[];
   /** Kept in the admin but left off the public page. */
   hidden?: boolean;
+  /** Shown on the home page as a recommended pick. */
+  featured?: boolean;
   tier?: Tier;
 }
+
+/** The two doors a visitor can walk through. */
+export type Track = 'design' | 'dev';
 
 export interface Category {
   id: string;
   title: string;
   /** One-line case for the category, shown under its heading. */
   intro: string;
+  /** Which door leads here. Older saved content has none; see trackOf(). */
+  track?: Track;
   services: Service[];
 }
 

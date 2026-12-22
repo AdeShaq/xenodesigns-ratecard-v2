@@ -19,5 +19,6 @@ export function writeJSON(key: string, value: unknown, store: Storage = localSto
 export const KEYS = {
   content: 'xeno.v2.content',
   order: 'xeno.v2.order',
+  entered: 'xeno.v2.entered',
   quote: 'xeno.v2.quote-mode',
 } as const;

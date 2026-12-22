@@ -4,13 +4,32 @@ import { PageTitle } from './Dashboard';
 import { Area, ConfirmButton, Field, IconButton, move, Panel, removeAt, replaceAt, type Draft } from './fields';
 
 export default function ContentPage({ draft: d, edit }: Draft<SiteContent>) {
-  const set = <K extends 'hero' | 'overview' | 'cta'>(key: K, patch: Partial<SiteContent[K]>) => edit(cur => ({ ...cur, [key]: { ...cur[key], ...patch } }));
+  const set = <K extends 'hero' | 'gate' | 'picks' | 'overview' | 'cta'>(key: K, patch: Partial<SiteContent[K]>) => edit(cur => ({ ...cur, [key]: { ...cur[key], ...patch } }));
 
   return (
     <>
       <PageTitle title="Page text" intro="The words around your services, from top to bottom of the page." />
       <div className="space-y-4">
-        <Panel title="Top of the page">
+        <Panel title="The two doors" hint="The first thing a visitor sees, and the page behind each door.">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Field label="Question" value={d.gate.heading} onChange={heading => set('gate', { heading })} />
+            <Field label="Link to skip the question" value={d.gate.skip} onChange={skip => set('gate', { skip })} />
+            <Area label="Text under the question" className="sm:col-span-2" value={d.gate.intro} onChange={intro => set('gate', { intro })} />
+            {(['design', 'dev'] as const).map(k => {
+              const t = d.tracks[k];
+              const door = (patch: Partial<typeof t>) => edit(cur => ({ ...cur, tracks: { ...cur.tracks, [k]: { ...cur.tracks[k], ...patch } } }));
+              return (
+                <div key={k} className="grid content-start gap-3 rounded-2xl border border-line p-4">
+                  <Field label={k === 'design' ? 'First door' : 'Second door'} value={t.name} onChange={name => door({ name })} />
+                  <Area label="Text on the door" value={t.door} onChange={v => door({ door: v })} />
+                  <Area label="Heading on its page" value={t.heading} onChange={heading => door({ heading })} />
+                  <Area label="Intro on its page" value={t.intro} onChange={intro => door({ intro })} />
+                </div>
+              );
+            })}
+          </div>
+        </Panel>
+        <Panel title="Top of the home page">
           <div className="grid gap-3 sm:grid-cols-2">
             <Area label="Headline, one line per row" rows={3} className="sm:col-span-2" value={d.hero.headline.join('\n')} onChange={v => set('hero', { headline: v.split('\n') })} />
             <Area label="Intro" rows={3} className="sm:col-span-2" value={d.hero.intro} onChange={intro => set('hero', { intro })} />
@@ -28,20 +47,12 @@ export default function ContentPage({ draft: d, edit }: Draft<SiteContent>) {
             ))}
           </div>
         </Panel>
-        <Panel title="Overview tiles">
+        <Panel title="Home page headings">
           <div className="grid gap-3 sm:grid-cols-2">
-            <Field label="Heading" value={d.overview.heading} onChange={heading => set('overview', { heading })} />
-            <Field label="Intro" value={d.overview.intro} onChange={intro => set('overview', { intro })} />
-            {d.overview.tiles.map((t, i) => {
-              const tile = (patch: Partial<typeof t>) => set('overview', { tiles: replaceAt(d.overview.tiles, i, { ...t, ...patch }) });
-              return (
-                <div key={i} className="grid content-start gap-3 rounded-2xl border border-line p-4">
-                  <Field label="Label" value={t.label} onChange={label => tile({ label })} />
-                  <Field label="Title" value={t.title} onChange={title => tile({ title })} />
-                  <Area label="Text" value={t.text} onChange={text => tile({ text })} />
-                </div>
-              );
-            })}
+            <Field label="Recommended picks: heading" value={d.picks.heading} onChange={heading => set('picks', { heading })} />
+            <Field label="Recommended picks: text" value={d.picks.intro} onChange={intro => set('picks', { intro })} />
+            <Field label="Categories: heading" value={d.overview.heading} onChange={heading => set('overview', { heading })} />
+            <Field label="Categories: text" value={d.overview.intro} onChange={intro => set('overview', { intro })} />
           </div>
         </Panel>
         <Panel title="Questions and answers">

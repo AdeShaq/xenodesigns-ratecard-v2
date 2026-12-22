@@ -4,6 +4,7 @@ import type { Category } from '../lib/types';
 export const DEFAULT_CATALOG: Category[] = [
   {
     id: 'brand',
+    track: 'design',
     title: 'Brand identity',
     intro: 'Your brand is the first thing people judge. Pick the level of polish that matches where you are going, not just where you are.',
     services: [
@@ -59,6 +60,7 @@ export const DEFAULT_CATALOG: Category[] = [
   },
   {
     id: 'graphics',
+    track: 'design',
     title: 'Graphic design',
     intro: 'Scroll-stopping visuals for your feed, your events and your promotions.',
     services: [
@@ -69,6 +71,7 @@ export const DEFAULT_CATALOG: Category[] = [
   },
   {
     id: 'clothing',
+    track: 'design',
     title: 'Clothing design',
     intro: 'From a quick mockup to a factory-ready tech pack. Show it, sell it, then make it.',
     services: [
@@ -88,6 +91,7 @@ export const DEFAULT_CATALOG: Category[] = [
   },
   {
     id: 'web',
+    track: 'dev',
     title: 'Websites',
     intro: 'Fast, responsive sites that make you easy to find, easy to trust and easy to pay.',
     services: [

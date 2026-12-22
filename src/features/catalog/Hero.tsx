@@ -2,9 +2,10 @@ import { useRef } from 'react';
 import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
 import CardSwap, { Card } from '../../components/reactbits/CardSwap';
+import { EstimateTag } from '../../components/ui/Estimate';
 import { lo, ngn } from '../../lib/money';
+import { categoryHref, fullName, picksFrom, trackHref } from '../../lib/routes';
 import { prefersReducedMotion } from '../../lib/motion';
-import { scrollToId } from '../../lib/smooth';
 import { useStore } from '../../lib/store';
 
 const TIER_TINT: Record<string, string> = {
@@ -16,15 +17,15 @@ const TIER_TINT: Record<string, string> = {
 
 export default function Hero() {
   const { catalog, site } = useStore();
-  const packages = catalog.map(c => c.services.filter(s => s.tier)).find(l => l.length > 0) ?? [];
-  const target = catalog.find(c => c.services.some(s => s.tier))?.id ?? 'services';
+  const picks = picksFrom(catalog).slice(0, 4);
+  const prices = catalog.flatMap(c => c.services.map(x => lo(x.priceNGN))).filter(n => n > 0);
   const root = useRef<HTMLElement>(null);
 
   // One load sequence: headline lines rise out of a mask, then copy and buttons follow.
   useGSAP(() => {
     if (prefersReducedMotion()) return;
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-    tl.from('[data-line] > span', { yPercent: 110, duration: 1.1, stagger: 0.09, delay: 0.15 })
+    tl.from('[data-line] > span', { yPercent: 110, duration: 1.1, stagger: 0.09, delay: 0.35 })
       .from('[data-fade]', { opacity: 0, y: 18, duration: 0.8, stagger: 0.08 }, '-=0.7')
       .from('[data-cards]', { opacity: 0, x: 60, duration: 1.2 }, '-=0.9');
   }, { scope: root });
@@ -45,28 +46,28 @@ export default function Hero() {
             {site.hero.intro}
           </p>
           <div data-fade className="mt-8 flex flex-wrap gap-3">
-            <button className="btn btn-accent" onClick={() => scrollToId(target)}>See brand packages</button>
-            <button className="btn btn-ghost" onClick={() => scrollToId('services')}>Browse all services</button>
+            <a className="btn btn-accent" href={trackHref('design')}>{site.tracks.design.name} services</a>
+            <a className="btn btn-ghost" href={trackHref('dev')}>{site.tracks.dev.name} services</a>
           </div>
           <dl data-fade className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-line pt-6 text-sm sm:gap-6">
-            <div><dt className="text-mist">Packages from</dt><dd className="figure mt-1 text-base sm:text-xl">{ngn(packages.length ? Math.min(...packages.map(p => lo(p.priceNGN))) : 0)}</dd></div>
+            <div><dt className="text-mist">Estimates from</dt><dd className="figure mt-1 text-base sm:text-xl">{ngn(prices.length ? Math.min(...prices) : 0)}</dd></div>
             <div><dt className="text-mist">Delivered in</dt><dd className="figure mt-1 text-base sm:text-xl">{site.hero.delivery}</dd></div>
             <div><dt className="text-mist">To start</dt><dd className="figure mt-1 text-base sm:text-xl">{site.payment[0]?.share ?? 0}% upfront</dd></div>
           </dl>
         </div>
 
-        {packages.length > 1 && <div data-cards className="relative hidden h-[480px] lg:block">
+        {picks.length > 1 && <div data-cards className="relative hidden h-[480px] lg:block">
           <CardSwap width={400} height={460} cardDistance={46} verticalDistance={56} delay={4200} pauseOnHover skewAmount={4} theme="dark" cardRadius={28}
-            onCardClick={() => scrollToId(target)}>
-            {packages.map(p => (
-              <Card key={p.id} className={p.tier === 'diamond' ? 'on-white' : ''} style={{ background: TIER_TINT[p.tier!], color: 'var(--color-snow)' }}>
+            onCardClick={i => { const p = picks[i]; if (p) window.location.hash = categoryHref(p.category.id); }}>
+            {picks.map(({ service: p }) => (
+              <Card key={p.id} className={p.tier === 'diamond' ? 'on-white' : ''} style={{ background: TIER_TINT[p.tier ?? 'bronze'], color: 'var(--color-snow)' }}>
                 <div className="flex h-full flex-col p-7">
                   <div className="flex items-center justify-between">
                     {p.timeline ? <span className="chip bg-current/10">{p.timeline}</span> : <span />}
                     {p.badge && <span className="chip bg-snow text-night">{p.badge}</span>}
                   </div>
-                  <p className="display mt-auto text-5xl">{p.name}</p>
-                  <p className="figure mt-2 text-3xl">{ngn(lo(p.priceNGN))}</p>
+                  <p className={`display mt-auto ${p.name.length > 12 ? 'text-3xl' : 'text-5xl'}`}>{fullName(p).replace(/ package$/, '')}</p>
+                  <p className="figure mt-3 flex items-center gap-3 text-3xl">{ngn(lo(p.priceNGN))}<EstimateTag /></p>
                   <ul className="mt-5 space-y-1.5 text-[15px] opacity-90">
                     {p.includes?.slice(0, 4).map(i => <li key={i} className="flex gap-2"><Tick />{i}</li>)}
                   </ul>

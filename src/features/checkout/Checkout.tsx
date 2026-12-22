@@ -8,14 +8,13 @@ import type { ClientInfo } from '../../lib/types';
 import { download, pngBlob, renderPng, savePdf } from './export';
 import Invoice from './Invoice';
 
-const STEPS = ['Check', 'Your details', 'Invoice'] as const;
+const STEPS = ['Your details', 'Your invoice'] as const;
 const emailOk = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim());
 
 export default function Checkout({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { totals, quoteMode, site } = useStore();
   const phone = usePhone();
-  const [step, setStep] = useState(quoteMode ? 1 : 0);
-  const [agreed, setAgreed] = useState(false);
+  const [step, setStep] = useState(0);
   const [client, setClient] = useState<ClientInfo>({ name: '', company: '', email: '', phone: '' });
   const [touched, setTouched] = useState(false);
   const [meta, setMeta] = useState(() => ({ id: crypto.randomUUID(), number: makeInvoiceNumber(), date: new Date() }));
@@ -25,8 +24,8 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
 
   // New checkout = new invoice number; it stays fixed while the dialog is open.
   useEffect(() => {
-    if (open) { setStep(quoteMode ? 1 : 0); setSent(false); setMeta({ id: crypto.randomUUID(), number: makeInvoiceNumber(), date: new Date() }); setStatus(''); }
-  }, [open, quoteMode]);
+    if (open) { setStep(0); setSent(false); setMeta({ id: crypto.randomUUID(), number: makeInvoiceNumber(), date: new Date() }); setStatus(''); }
+  }, [open]);
 
   const errors = {
     name: client.name.trim() ? '' : 'Add your name so we know who to reply to.',
@@ -56,7 +55,7 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
       m += `• ${(l.service.tier ? `${l.service.name} package` : l.service.name)}${l.line.quantity > 1 ? ` ×${l.line.quantity}` : ''}: ${l.pending ? 'to discuss' : ngn(l.totalNGN)}\n`;
       if (l.line.note.trim()) m += `   Brief: ${l.line.note.trim()}\n`;
     }
-    m += `\n${totals.pendingCount ? 'Subtotal' : 'Total'}: ${ngn(totals.ngn)}\nEmail: ${client.email.trim()}`;
+    m += `\n${quoteMode ? 'Total' : totals.pendingCount ? 'Estimated subtotal' : 'Estimated total'}: ${ngn(totals.ngn)}\nEmail: ${client.email.trim()}`;
     return m;
   };
 
@@ -72,22 +71,32 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
     setStatus('Invoice image saved. Attach it to the WhatsApp chat that just opened.');
   });
 
+  // Email links can't carry files, so the PDF is saved for the client to attach.
+  const sendEmail = () => run('mail', async () => {
+    await savePdf(invoiceRef.current!, `${file}.pdf`);
+    window.location.href = `mailto:${site.contact.email}?subject=${encodeURIComponent(`Order ${meta.number} from ${client.name.trim()}`)}&body=${encodeURIComponent(message())}`;
+    setStatus('Invoice saved as a PDF and your email app opened. Attach the PDF, then send.');
+  });
+
   return (
-    <Dialog open={open} onClose={onClose} title={step === 2 ? 'Your invoice' : 'Get your invoice'} wide={step === 2}
-      footer={step === 2 && (
+    <Dialog open={open} onClose={onClose} title={step === 1 ? 'Your invoice' : 'Get your invoice'} wide={step === 1}
+      footer={step === 1 && (
         <>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-[1fr_auto_auto_auto]">
-            <button className="btn btn-accent col-span-2 sm:col-span-1" disabled={!!busy} onClick={sendWhatsApp}>{busy === 'wa' ? 'Preparing…' : 'Send on WhatsApp'}</button>
-            <button className="btn btn-ghost" disabled={!!busy} onClick={() => run('pdf', () => savePdf(invoiceRef.current!, `${file}.pdf`))}>{busy === 'pdf' ? 'Saving…' : 'PDF'}</button>
-            <button className="btn btn-ghost" disabled={!!busy} onClick={() => run('png', async () => download(await renderPng(invoiceRef.current!), `${file}.png`))}>{busy === 'png' ? 'Saving…' : 'Image'}</button>
-            <button className="btn col-span-2 !py-1 text-sm text-mist underline underline-offset-4 sm:col-span-1" onClick={() => setStep(1)}>Edit details</button>
+          <div className="grid grid-cols-2 gap-2">
+            <button className="btn btn-accent col-span-2 py-3.5 sm:col-span-1" disabled={!!busy} onClick={sendWhatsApp}>{busy === 'wa' ? 'Preparing…' : 'Send on WhatsApp'}</button>
+            <button className="btn btn-ghost col-span-2 sm:col-span-1" disabled={!!busy} onClick={sendEmail}>{busy === 'mail' ? 'Preparing…' : 'Send by email'}</button>
+          </div>
+          <div className="mt-2 flex justify-center gap-5 text-sm text-mist">
+            <button className="py-1 underline underline-offset-4 hover:text-snow" disabled={!!busy} onClick={() => run('pdf', () => savePdf(invoiceRef.current!, `${file}.pdf`))}>{busy === 'pdf' ? 'Saving…' : 'Save PDF'}</button>
+            <button className="py-1 underline underline-offset-4 hover:text-snow" disabled={!!busy} onClick={() => run('png', async () => download(await renderPng(invoiceRef.current!), `${file}.png`))}>{busy === 'png' ? 'Saving…' : 'Save image'}</button>
+            <button className="py-1 underline underline-offset-4 hover:text-snow" onClick={() => setStep(0)}>Edit details</button>
           </div>
           <p className={`text-sm text-mist ${status ? 'mt-2' : ''}`} role="status">{status}</p>
         </>
       )}>
       <ol className="flex gap-2 mb-6" aria-label="Steps">
         {STEPS.map((s, i) => (
-          (!quoteMode || i > 0) && (
+          (
             <li key={s} className={`flex-1 border-t-[3px] pt-2 text-sm ${i <= step ? 'border-bright text-snow' : 'border-line text-mist'}`} aria-current={i === step ? 'step' : undefined}>
               {s}
             </li>
@@ -96,24 +105,7 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
       </ol>
 
       {step === 0 && (
-        <div className="space-y-5">
-          <p className="text-lg">Your total so far is <strong className="figure text-2xl font-normal">{ngn(totals.ngn)}</strong>.</p>
-          <ul className="space-y-3 text-mist">
-            <li>This is an estimate. We confirm a fixed price with you after a short chat about scope.</li>
-            <li>Costs outside our control, like domain names, hosting plans or stock assets, can change the total.</li>
-            {totals.pendingCount > 0 && <li className="text-sky">{totals.pendingCount} item{totals.pendingCount > 1 ? 's' : ''} with a brief will be priced in that chat.</li>}
-            {site.payment.map((p, i) => <li key={i}>{p.share}% {p.when}: {ngn(totals.ngn * p.share / 100)}.</li>)}
-          </ul>
-          <label className="flex items-start gap-3 cursor-pointer rounded-2xl bg-white/5 p-4">
-            <input type="checkbox" className="mt-1 size-5 accent-[var(--color-bright)]" checked={agreed} onChange={e => setAgreed(e.target.checked)} />
-            <span>I understand this is an estimate and agree to the payment terms.</span>
-          </label>
-          <button className="btn btn-accent w-full" disabled={!agreed} onClick={() => setStep(1)}>Continue</button>
-        </div>
-      )}
-
-      {step === 1 && (
-        <form className="space-y-4" noValidate onSubmit={e => { e.preventDefault(); setTouched(true); if (detailsOk) { setStep(2); void record(); } }}>
+        <form className="space-y-4" noValidate onSubmit={e => { e.preventDefault(); setTouched(true); if (detailsOk) { setStep(1); void record(); } }}>
           {([
             ['name', 'Your name', 'text', 'name'],
             ['company', 'Company or brand (optional)', 'text', 'organization'],
@@ -139,15 +131,17 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
               </div>
             );
           })}
-          <p className="text-sm text-mist">We keep these details with your order so we can follow up. They are only seen by the studio.</p>
-          <div className="flex gap-3 pt-2">
-            {!quoteMode && <button type="button" className="btn btn-ghost" onClick={() => setStep(0)}>Back</button>}
-            <button type="submit" className="btn btn-accent flex-1">Show invoice</button>
+          <div className="rounded-2xl bg-white/5 p-4 text-sm text-mist">
+            <p className="flex items-baseline justify-between gap-4 text-base text-snow"><span>{quoteMode ? 'Total' : 'Estimated total'}</span><span className="figure text-2xl">{ngn(totals.ngn)}</span></p>
+            {!quoteMode && <p className="mt-2">This is an estimate, not a bill. We agree the final price with you before any work starts, then it is {site.payment.map(p => `${p.share}% ${p.when}`).join(' and ')}.</p>}
+            {totals.pendingCount > 0 && <p className="mt-2 text-sky">{totals.pendingCount} item{totals.pendingCount > 1 ? 's' : ''} with a note will be priced with you.</p>}
           </div>
+          <button type="submit" className="btn btn-accent w-full py-4 text-base">Show my invoice</button>
+          <p className="text-center text-sm text-mist">No payment now. We keep these details to follow up, and only the studio sees them.</p>
         </form>
       )}
 
-      {step === 2 && (phone ? (
+      {step === 1 && (phone ? (
         <>
           <div className="overflow-hidden rounded-xl"><Invoice compact client={client} number={meta.number} date={meta.date} /></div>
           {/* The full-size sheet that gets exported. */}

@@ -1,14 +1,18 @@
 import { useEffect, useState } from 'react';
 import GlassSurface from '../../components/reactbits/GlassSurface';
-import { scrollToId } from '../../lib/smooth';
+import { categoryHref, trackHref, trackOf, type Route } from '../../lib/routes';
 import { useStore } from '../../lib/store';
 
 /** Floating glass bar. Turns solid-ish once you scroll past the hero. */
-export default function Nav() {
+export default function Nav({ route, onReopenGate }: { route: Route; onReopenGate: () => void }) {
   const [scrolled, setScrolled] = useState(false);
   const { catalog, site } = useStore();
   const [menu, setMenu] = useState(false);
-  const links = [...catalog.slice(0, 5).map(c => [c.id, c.title]), ['faq', 'FAQ']];
+  const here = window.location.hash;
+  // A track with one category is that category, so it gets a single link.
+  const groups = (['design', 'dev'] as const).map(t => ({ t, name: site.tracks[t].name, cats: catalog.filter(c => trackOf(c) === t) })).filter(g => g.cats.length);
+  const links = [...groups.flatMap(g => g.cats.length === 1 ? [[trackHref(g.t), g.cats[0].title]] : g.cats.map(c => [categoryHref(c.id), c.title])).slice(0, 5), ['#/faq', 'FAQ']];
+  useEffect(() => setMenu(false), [route.page, here]);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 40);
     on();
@@ -31,7 +35,7 @@ export default function Nav() {
           <ul className="hidden md:flex items-center gap-1 text-sm">
             {links.map(([id, label]) => (
               <li key={id}>
-                <button onClick={() => scrollToId(id)} className="whitespace-nowrap rounded-full px-3 py-1.5 text-mist hover:text-snow hover:bg-white/10 transition-colors">{label}</button>
+                <a href={id} aria-current={here === id ? 'page' : undefined} className={`whitespace-nowrap rounded-full px-3 py-1.5 transition-colors hover:bg-white/10 hover:text-snow ${here === id ? 'bg-white/10 text-snow' : 'text-mist'}`}>{label}</a>
               </li>
             ))}
           </ul>
@@ -44,8 +48,9 @@ export default function Nav() {
       {menu && (
         <ul className="pointer-events-auto absolute inset-x-3 top-[68px] rounded-3xl border border-line bg-night/95 p-2 md:hidden">
           {links.map(([id, label]) => (
-            <li key={id}><button className="w-full rounded-2xl px-4 py-3 text-left text-lg font-medium hover:bg-white/10" onClick={() => { setMenu(false); scrollToId(id); }}>{label}</button></li>
+            <li key={id}><a href={id} className="block w-full rounded-2xl px-4 py-3 text-left text-lg font-medium hover:bg-white/10">{label}</a></li>
           ))}
+          <li><button className="w-full rounded-2xl px-4 py-3 text-left text-mist hover:bg-white/10" onClick={onReopenGate}>Choose again: {site.tracks.design.name.toLowerCase()} or {site.tracks.dev.name.toLowerCase()}</button></li>
         </ul>
       )}
     </div>

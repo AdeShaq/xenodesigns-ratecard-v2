@@ -1,7 +1,7 @@
 import BorderGlow from '../../components/reactbits/BorderGlow';
 import ScrollStack, { ScrollStackItem } from '../../components/reactbits/ScrollStack';
+import { ServicePrice } from '../../components/ui/Estimate';
 import Stepper from '../../components/ui/Stepper';
-import { lo, ngn, priceLabel, usd } from '../../lib/money';
 import { useStore } from '../../lib/store';
 import type { Service } from '../../lib/types';
 import { Tick } from './Hero';
@@ -14,9 +14,8 @@ const TIER_BG: Record<string, string> = {
 };
 
 export function PackageCard({ s, index, total }: { s: Service; index: number; total: number }) {
-  const { lineFor, dispatch, toUSD } = useStore();
+  const { lineFor, dispatch } = useStore();
   const qty = lineFor(s.id)?.quantity ?? 0;
-  const price = lo(s.priceNGN);
 
   const body = (
     <div className={`${s.tier === 'diamond' ? 'on-white' : ''} ${s.tier === 'gold' ? '[--color-mist:#dbe6ff]' : ''} grid h-full gap-8 p-6 sm:p-10 @4xl:min-h-[540px] @4xl:grid-cols-[1.1fr_1fr]`} style={{ background: TIER_BG[s.tier ?? 'bronze'], borderRadius: 32 }}>
@@ -30,10 +29,7 @@ export function PackageCard({ s, index, total }: { s: Service; index: number; to
         <p className="mt-4 max-w-md text-lg text-snow/90">{s.pitch}</p>
         {s.bestFor && <p className="mt-4 max-w-md text-mist"><span className="text-snow">Best for:</span> {s.bestFor}</p>}
         <div className="mt-auto pt-8 flex flex-wrap items-end gap-x-6 gap-y-4">
-          <div>
-            <p className="figure text-[clamp(1.75rem,4.5vw,3rem)] leading-none">{priceLabel(s.priceNGN, ngn).replace('–', ' – ')}</p>
-            <p className="mt-1 text-sm text-mist">about {usd(Math.round(toUSD(price)))}{s.unit ? ` ${s.unit}` : ', one-off'}</p>
-          </div>
+          <ServicePrice s={s} big />
           <Stepper big inverse={s.tier === 'gold'} value={qty} label={`${s.name} package`} onChange={n => dispatch({ type: 'qty', serviceId: s.id, quantity: n })} />
         </div>
       </div>

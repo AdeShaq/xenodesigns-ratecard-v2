@@ -45,6 +45,10 @@
     padding: 0.7rem 0.9rem; border-radius: 12px; transition: border-color 0.15s, background 0.15s;
   }
   .field:focus { outline: none; border-color: var(--color-bright); background: rgb(255 255 255 / 0.07); }
+  /* The open list is drawn by the browser, so it needs its own colours. */
+  select.field { background-color: #242424; }
+  select.field option { background-color: #242424; color: #f5f5f5; }
+  select.field option:checked { background-color: #1e3fd8; color: #fff; }
   .field::placeholder { color: var(--color-mist); opacity: 0.7; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; white-space: nowrap;

@@ -2,7 +2,11 @@
 export interface SiteContent {
   hero: { badge: string; headline: string[]; intro: string; delivery: string };
   steps: { title: string; text: string }[];
-  overview: { heading: string; intro: string; tiles: { label: string; title: string; text: string }[] };
+  /** The question every visitor answers first, and the page behind each door. */
+  gate: { heading: string; intro: string; skip: string };
+  tracks: Record<'design' | 'dev', { name: string; door: string; heading: string; intro: string }>;
+  picks: { heading: string; intro: string };
+  overview: { heading: string; intro: string };
   faq: { q: string; a: string }[];
   cta: { heading: string; text: string };
   contact: {
@@ -30,18 +34,32 @@ export const DEFAULT_SITE: SiteContent = {
     { title: 'Tell us the details', text: 'Leave a note on anything specific. Items with notes get priced with you, never guessed.' },
     { title: 'Send your invoice', text: 'Get a PDF or image in one tap and send it to us on WhatsApp. We confirm and start.' },
   ],
+  gate: {
+    heading: 'What are you here for?',
+    intro: 'Pick a door and we will take you straight to the services and packages that fit.',
+    skip: 'Just looking around',
+  },
+  tracks: {
+    design: {
+      name: 'Design',
+      door: 'Logos, brand identity, flyers, social posts and clothing.',
+      heading: 'Design that makes people take you seriously.',
+      intro: 'Start with a recommended pick, or choose the kind of design you need.',
+    },
+    dev: {
+      name: 'Development',
+      door: 'Websites, landing pages, backends and hosting.',
+      heading: 'Websites that bring you customers.',
+      intro: 'Pick what you need. Add it to your order and see your estimate straight away.',
+    },
+  },
+  picks: {
+    heading: 'Most picked and recommended',
+    intro: 'Not sure where to start? These are the ones we point most people to.',
+  },
   overview: {
-    heading: 'Everything a growing brand needs, priced up front.',
-    intro: 'Tap a card to jump straight to it.',
-    tiles: [
-      { label: 'Brand identity', title: 'Four packages, one clear upgrade path', text: 'From a first logo to a full identity with motion. Start small and grow into it.' },
-      { label: 'Graphics', title: 'Flyers, carousels, monthly kits', text: 'Keep your page active without hiring in-house.' },
-      { label: 'Clothing', title: 'Mockups to tech packs', text: 'Show it, sell it, then manufacture it.' },
-      { label: 'Websites', title: 'One page to full platforms', text: 'Fast sites that turn visitors into enquiries.' },
-      { label: 'Fast starts', title: 'Work begins on deposit', text: '60% to start, 40% on delivery. No retainers.' },
-      { label: 'Clear quotes', title: 'Invoice in one tap', text: 'PDF, image or straight to WhatsApp.' },
-      { label: 'Your files', title: 'Every format, handed over', text: 'PNG and SVG for screens, PDF for print, source files where the package includes them.' },
-    ],
+    heading: 'Everything we do, in its own place.',
+    intro: 'Open a page to see what is included, how long it takes and what it is likely to cost.',
   },
   faq: [
     { q: 'Are these prices final?', a: 'They are our real starting prices. Where you see a range, the final figure depends on scope, and we agree it with you before any work starts. Nothing is added later without your okay.' },

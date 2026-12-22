@@ -102,7 +102,7 @@ function OrderDialog({ o, open, onClose, setOrders }: { o: Order; open: boolean;
       <p className="text-mist">{day(o.created_at)}{o.is_quote ? ', quote you created' : ''}</p>
       <label className="mt-4 block text-sm">
         <span className="text-mist">Status</span>
-        <select className="field mt-1 text-base [&>option]:text-black" value={o.status} onChange={e => void patch({ status: e.target.value as Status })}>
+        <select className="field mt-1 text-base" value={o.status} onChange={e => void patch({ status: e.target.value as Status })}>
           {STATUSES.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
         </select>
       </label>

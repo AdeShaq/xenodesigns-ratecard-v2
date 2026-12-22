@@ -15,7 +15,7 @@ const optStr = (v: unknown) => v === undefined || typeof v === 'string';
 
 const isService = (s: any): s is Service =>
   !!s && typeof s.id === 'string' && typeof s.name === 'string' && typeof s.pitch === 'string' && isPrice(s.priceNGN)
-  && (s.hidden === undefined || typeof s.hidden === 'boolean')
+  && [s.hidden, s.featured].every(v => v === undefined || typeof v === 'boolean')
   && [s.bestFor, s.timeline, s.badge, s.unit].every(optStr)
   && (s.tier === undefined || ['bronze', 'silver', 'gold', 'diamond'].includes(s.tier))
   && (s.includes === undefined || (Array.isArray(s.includes) && s.includes.every((i: unknown) => typeof i === 'string')))
@@ -24,6 +24,7 @@ const isService = (s: any): s is Service =>
 
 export const isCatalog = (x: unknown): x is Category[] =>
   Array.isArray(x) && x.every((c: any) => c && typeof c.id === 'string' && typeof c.title === 'string' && typeof c.intro === 'string'
+    && (c.track === undefined || c.track === 'design' || c.track === 'dev')
     && Array.isArray(c.services) && c.services.every(isService));
 
 /** Takes `value` wherever it has the same shape as `base`; anything missing or malformed falls back. */
@@ -60,6 +61,7 @@ export const tidyCatalog = (catalog: Category[]): Category[] =>
         priceNGN: tidyPrice(s.priceNGN),
         bestFor: text(s.bestFor), timeline: text(s.timeline), badge: text(s.badge), unit: text(s.unit),
         hidden: s.hidden || undefined,
+        featured: s.featured || undefined,
         includes: includes?.length ? includes : undefined,
         options: options?.length ? options : undefined,
       };
