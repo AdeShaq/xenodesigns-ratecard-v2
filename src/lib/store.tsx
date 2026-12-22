@@ -54,6 +54,8 @@ type Sync = 'loading' | 'live' | 'offline';
 
 interface Ctx {
   catalog: Category[];
+  /** Including hidden services. For the admin only. */
+  fullCatalog: Category[];
   site: SiteContent;
   sync: Sync;
   refresh: () => Promise<void>;
@@ -74,8 +76,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   // Start from the last copy this browser saw, so returning visitors never see old prices flash.
   const [content, setContent] = useState<Content>(() => parseContent(readJSON(KEYS.content, {})));
   const [sync, setSync] = useState<Sync>('loading');
-  const { catalog, site } = content;
+  const { site } = content;
+  /** What visitors see: hidden services and empty sections removed. */
+  const catalog = useMemo(() => content.catalog
+    .map(c => ({ ...c, services: c.services.filter(s => !s.hidden) }))
+    .filter(c => c.services.length > 0), [content.catalog]);
   const latest = useRef(0);
+  const current = useRef(content);
+  current.current = content;
 
   useEffect(() => writeJSON(KEYS.content, content), [content]);
 
@@ -103,7 +111,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [refresh]);
 
   const save = useCallback<Ctx['save']>(async (id, value) => {
-    await saveContent(id, value);
+    await saveContent(id, value, current.current[id]);
     latest.current++; // ignore any read that started before this save
     setContent(cur => ({ ...cur, [id]: value }));
   }, []);
@@ -126,6 +134,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const value: Ctx = {
     catalog,
+    fullCatalog: content.catalog,
     site,
     sync,
     refresh,

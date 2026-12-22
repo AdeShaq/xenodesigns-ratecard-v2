@@ -25,6 +25,8 @@ export interface Service {
   unit?: string;
   priceNGN: Price;
   options?: ServiceOption[];
+  /** Kept in the admin but left off the public page. */
+  hidden?: boolean;
   tier?: Tier;
 }
 
@@ -33,8 +35,6 @@ export interface Category {
   title: string;
   /** One-line case for the category, shown under its heading. */
   intro: string;
-  /** 'stack' = full-width pinned package cards; 'grid' = card grid. */
-  layout: 'stack' | 'grid';
   services: Service[];
 }
 
@@ -54,4 +54,5 @@ export interface ClientInfo {
   name: string;
   company: string;
   email: string;
+  phone: string;
 }

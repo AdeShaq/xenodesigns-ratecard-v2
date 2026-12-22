@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Dialog from '../../components/ui/Dialog';
 import { ngn } from '../../lib/money';
+import { submitOrder } from '../../lib/orders';
 import { makeInvoiceNumber } from '../../lib/pricing';
 import { useStore } from '../../lib/store';
 import type { ClientInfo } from '../../lib/types';
@@ -15,15 +16,16 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
   const phone = usePhone();
   const [step, setStep] = useState(quoteMode ? 1 : 0);
   const [agreed, setAgreed] = useState(false);
-  const [client, setClient] = useState<ClientInfo>({ name: '', company: '', email: '' });
+  const [client, setClient] = useState<ClientInfo>({ name: '', company: '', email: '', phone: '' });
   const [touched, setTouched] = useState(false);
-  const [meta, setMeta] = useState(() => ({ number: makeInvoiceNumber(), date: new Date() }));
+  const [meta, setMeta] = useState(() => ({ id: crypto.randomUUID(), number: makeInvoiceNumber(), date: new Date() }));
   const [busy, setBusy] = useState<string | null>(null);
   const [status, setStatus] = useState('');
+  const [sent, setSent] = useState(false);
 
   // New checkout = new invoice number; it stays fixed while the dialog is open.
   useEffect(() => {
-    if (open) { setStep(quoteMode ? 1 : 0); setMeta({ number: makeInvoiceNumber(), date: new Date() }); setStatus(''); }
+    if (open) { setStep(quoteMode ? 1 : 0); setSent(false); setMeta({ id: crypto.randomUUID(), number: makeInvoiceNumber(), date: new Date() }); setStatus(''); }
   }, [open, quoteMode]);
 
   const errors = {
@@ -34,9 +36,15 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
   const file = `${meta.number}`;
   const invoiceRef = useRef<HTMLDivElement>(null);
 
+  // Never blocks the invoice: if this fails it is tried again when they send or download it.
+  const record = async () => {
+    try { await submitOrder(meta.id, meta.number, client, totals, quoteMode); setSent(true); } catch { setSent(false); }
+  };
+
   const run = async (label: string, fn: () => Promise<void>) => {
     if (!invoiceRef.current) return;
     setBusy(label); setStatus('');
+    if (!sent) void record();
     try { await fn(); } catch { setStatus('Export failed. Try again, or take a screenshot of the invoice.'); }
     finally { setBusy(null); }
   };
@@ -105,13 +113,14 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
       )}
 
       {step === 1 && (
-        <form className="space-y-4" noValidate onSubmit={e => { e.preventDefault(); setTouched(true); if (detailsOk) setStep(2); }}>
+        <form className="space-y-4" noValidate onSubmit={e => { e.preventDefault(); setTouched(true); if (detailsOk) { setStep(2); void record(); } }}>
           {([
             ['name', 'Your name', 'text', 'name'],
             ['company', 'Company or brand (optional)', 'text', 'organization'],
             ['email', 'Email', 'email', 'email'],
+            ['phone', 'WhatsApp number (optional)', 'tel', 'tel'],
           ] as const).map(([key, label, type, ac]) => {
-            const err = touched && key !== 'company' ? errors[key] : '';
+            const err = touched && (key === 'name' || key === 'email') ? errors[key] : '';
             return (
               <div key={key}>
                 <label htmlFor={`c-${key}`} className="font-medium">{label}</label>
@@ -119,6 +128,7 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
                   id={`c-${key}`}
                   type={type}
                   autoComplete={ac}
+                  maxLength={key === 'phone' ? 40 : 120}
                   className={`field mt-1.5 ${err ? '!border-alert' : ''}`}
                   value={client[key]}
                   aria-invalid={!!err}
@@ -129,6 +139,7 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
               </div>
             );
           })}
+          <p className="text-sm text-mist">We keep these details with your order so we can follow up. They are only seen by the studio.</p>
           <div className="flex gap-3 pt-2">
             {!quoteMode && <button type="button" className="btn btn-ghost" onClick={() => setStep(0)}>Back</button>}
             <button type="submit" className="btn btn-accent flex-1">Show invoice</button>

@@ -1,0 +1,94 @@
+import type { Totals } from './pricing';
+import { getSupabase } from './supabase';
+import type { ClientInfo } from './types';
+
+export const STATUSES = [
+  ['new', 'New'],
+  ['contacted', 'Contacted'],
+  ['in_progress', 'In progress'],
+  ['completed', 'Completed'],
+  ['declined', 'Declined'],
+] as const;
+export type Status = (typeof STATUSES)[number][0];
+
+export interface SavedLine {
+  name: string;
+  quantity: number;
+  unit_ngn: number;
+  pending: boolean;
+  extras: string[];
+  note: string;
+}
+
+export interface Order {
+  id: string;
+  number: string;
+  status: Status;
+  is_quote: boolean;
+  client_name: string;
+  company: string;
+  email: string;
+  phone: string;
+  lines: SavedLine[];
+  total_ngn: number;
+  max_ngn: number;
+  pending_count: number;
+  admin_note: string;
+  created_at: string;
+}
+
+/** Sends the order to the studio's inbox. Same id = same order, so going back to fix a detail doesn't duplicate it. */
+export async function submitOrder(id: string, number: string, client: ClientInfo, totals: Totals, isQuote: boolean) {
+  const lines: SavedLine[] = totals.lines.map(l => ({
+    name: l.service.tier ? `${l.service.name} package` : l.service.name,
+    quantity: l.line.quantity,
+    unit_ngn: l.unitNGN,
+    pending: l.pending,
+    extras: (l.service.options ?? []).filter(o => l.line.optionIds.includes(o.id)).map(o => o.label),
+    note: l.line.note.trim().slice(0, 1000),
+  }));
+  const { error } = await (await getSupabase()).rpc('submit_order', {
+    p_id: id,
+    p_order: {
+      number, is_quote: isQuote, client_name: client.name, company: client.company, email: client.email, phone: client.phone,
+      lines, total_ngn: totals.ngn, max_ngn: totals.ngnMax, pending_count: totals.pendingCount,
+    },
+  });
+  if (error) throw error;
+}
+
+export async function fetchOrders(): Promise<Order[]> {
+  const { data, error } = await (await getSupabase()).from('orders').select('*').order('created_at', { ascending: false }).limit(500);
+  if (error) throw error;
+  return data as Order[];
+}
+
+export async function updateOrder(id: string, patch: Partial<Pick<Order, 'status' | 'admin_note'>>) {
+  const { error } = await (await getSupabase()).from('orders').update(patch).eq('id', id);
+  if (error) throw error;
+}
+
+export async function deleteOrder(id: string) {
+  const { error } = await (await getSupabase()).from('orders').delete().eq('id', id);
+  if (error) throw error;
+}
+
+export async function watchOrders(onChange: () => void) {
+  const db = await getSupabase();
+  const channel = db.channel('orders')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'orders' }, onChange)
+    .subscribe(s => { if (s === 'SUBSCRIBED') onChange(); });
+  return () => { void db.removeChannel(channel); };
+}
+
+/** Quotes every cell, and defuses text a spreadsheet would run as a formula. */
+const cell = (v: string | number) => {
+  const s = String(v);
+  return `"${(typeof v === 'string' && /^[=+\-@\t\r]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`;
+};
+
+export const ordersCsv = (orders: Order[]) => [
+  ['Date', 'Invoice', 'Status', 'Name', 'Company', 'Email', 'WhatsApp', 'Items', 'Total NGN', 'Notes'],
+  ...orders.map(o => [o.created_at.slice(0, 10), o.number, o.status, o.client_name, o.company, o.email, o.phone,
+    o.lines.map(l => `${l.quantity} x ${l.name}`).join('; '), Number(o.total_ngn), o.admin_note]),
+].map(r => r.map(cell).join(',')).join('\r\n');

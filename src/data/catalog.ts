@@ -6,7 +6,6 @@ export const DEFAULT_CATALOG: Category[] = [
     id: 'brand',
     title: 'Brand identity',
     intro: 'Your brand is the first thing people judge. Pick the level of polish that matches where you are going, not just where you are.',
-    layout: 'stack',
     services: [
       {
         id: 'brand-bronze-package',
@@ -62,7 +61,6 @@ export const DEFAULT_CATALOG: Category[] = [
     id: 'graphics',
     title: 'Graphic design',
     intro: 'Scroll-stopping visuals for your feed, your events and your promotions.',
-    layout: 'grid',
     services: [
       { id: 'poster', name: 'Flyer or poster', pitch: 'One striking design for an event, sale or announcement, sized for print and social.', priceNGN: [20000, 50000] },
       { id: 'carousel-design', name: 'Carousel slide', unit: 'per slide', pitch: 'Swipeable slides that teach, sell or tell a story, designed as one set.', priceNGN: 15000 },
@@ -73,7 +71,6 @@ export const DEFAULT_CATALOG: Category[] = [
     id: 'clothing',
     title: 'Clothing design',
     intro: 'From a quick mockup to a factory-ready tech pack. Show it, sell it, then make it.',
-    layout: 'grid',
     services: [
       { id: 'regular-mockup', name: 'Mockup', pitch: 'Your existing artwork on a realistic garment, ready to post or pitch.', priceNGN: 35000 },
       { id: 'regular-plus', name: 'Mockup + tech pack', pitch: 'A mockup plus the measurements and specs a manufacturer needs to quote you.', priceNGN: [45000, 60000] },
@@ -93,7 +90,6 @@ export const DEFAULT_CATALOG: Category[] = [
     id: 'web',
     title: 'Websites',
     intro: 'Fast, responsive sites that make you easy to find, easy to trust and easy to pay.',
-    layout: 'grid',
     services: [
       { id: 'single-page-no-backend', name: 'One-page site', pitch: 'A sharp single page that explains what you do and gets people to contact you.', timeline: '5–7 days', priceNGN: [60000, 100000] },
       { id: 'single-page-with-backend', name: 'One-page site with backend', pitch: 'A single page that stores data: sign-ups, bookings or orders.', priceNGN: [150000, 300000] },

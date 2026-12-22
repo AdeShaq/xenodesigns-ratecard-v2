@@ -22,14 +22,14 @@ const TILES: (Omit<MagicBentoItem, 'target'> & { goTo: string })[] = [
 /** Mini price ladder shown inside the big branding tile. */
 function Ladder() {
   const { catalog } = useStore();
-  const tiers = (catalog.find(c => c.layout === 'stack')?.services.filter(s => s.tier) ?? []).sort((a, b) => lo(a.priceNGN) - lo(b.priceNGN));
+  const tiers = (catalog.map(c => c.services.filter(s => s.tier)).find(l => l.length > 0) ?? []).slice(0, 5);
   return (
     <div className="flex h-full items-end gap-3 px-1 pb-2">
       {tiers.map((t, i) => (
-        <div key={t.id} className="flex flex-1 flex-col justify-end">
-          <p className="text-sm font-semibold">{t.name}</p>
-          <p className="figure text-xs text-mist">{ngn(lo(t.priceNGN))}</p>
-          <div className="mt-2 rounded-xl" style={{ height: `${36 + i * 30}px`, background: i === 2 ? 'linear-gradient(180deg,#3d74f5,#1e3fd8)' : 'linear-gradient(180deg,#4a5468,#2a303c)' }} />
+        <div key={t.id} className="flex min-w-0 flex-1 flex-col justify-end">
+          <p className="truncate text-sm font-semibold">{t.name}</p>
+          <p className="figure truncate text-[11px] text-mist sm:text-xs">{ngn(lo(t.priceNGN))}</p>
+          <div className="mt-2 rounded-xl" style={{ height: `${36 + i * (90 / Math.max(1, tiers.length - 1))}px`, background: t.badge ? 'linear-gradient(180deg,#3d74f5,#1e3fd8)' : 'linear-gradient(180deg,#4a5468,#2a303c)' }} />
         </div>
       ))}
     </div>

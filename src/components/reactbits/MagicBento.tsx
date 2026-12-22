@@ -119,7 +119,7 @@ type Spring = ['rx' | 'ry' | 'tx' | 'ty', 'vrx' | 'vry' | 'vtx' | 'vty'];
 
 const THEMES: Record<'dark' | 'light', Record<string, string | number>> = {
   dark: {
-    '--mb-surface': 'linear-gradient(180deg, #1d1d1d 0%, #141414 100%)',
+    '--mb-surface': 'rgba(20, 20, 20, 0.82)',
     '--mb-edge': 'rgba(255, 255, 255, 0.07)',
     '--mb-highlight': 'rgba(255, 255, 255, 0.06)',
     '--mb-shadow': '0 24px 48px -28px rgba(0, 0, 0, 0.85), 0 8px 18px -12px rgba(0, 0, 0, 0.6)',

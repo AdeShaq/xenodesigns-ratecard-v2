@@ -37,6 +37,7 @@ const Invoice = forwardRef<HTMLDivElement, Props>(({ client, number, date, compa
           <p className="mt-0.5 text-lg font-semibold">{client.name}</p>
           {client.company && <p>{client.company}</p>}
           <p className="break-words">{client.email}</p>
+          {client.phone && <p>{client.phone}</p>}
         </div>
         <div>
           <p className="text-sm text-ink-soft">From</p>
@@ -63,7 +64,7 @@ const Invoice = forwardRef<HTMLDivElement, Props>(({ client, number, date, compa
               return (
                 <tr key={l.service.id} className="border-b border-ink-faint align-top">
                   <td className="py-3.5 pr-4">
-                    <p className="text-[17px] font-semibold leading-snug">{l.service.tier ? `${l.service.name} brand package` : l.service.name}</p>
+                    <p className="text-[17px] font-semibold leading-snug">{l.service.tier ? `${l.service.name} package` : l.service.name}</p>
                     {compact && l.line.quantity > 1 && <p className="text-sm">{l.line.quantity} × {l.pending ? 'to discuss' : ngn(l.unitNGN)}</p>}
                     <p className="mt-1 text-sm leading-snug text-ink-soft">{contents.join(', ')}</p>
                     {extras.map(o => <p key={o.id} className="mt-1 text-sm">+ {o.label}</p>)}

@@ -15,6 +15,7 @@ const optStr = (v: unknown) => v === undefined || typeof v === 'string';
 
 const isService = (s: any): s is Service =>
   !!s && typeof s.id === 'string' && typeof s.name === 'string' && typeof s.pitch === 'string' && isPrice(s.priceNGN)
+  && (s.hidden === undefined || typeof s.hidden === 'boolean')
   && [s.bestFor, s.timeline, s.badge, s.unit].every(optStr)
   && (s.tier === undefined || ['bronze', 'silver', 'gold', 'diamond'].includes(s.tier))
   && (s.includes === undefined || (Array.isArray(s.includes) && s.includes.every((i: unknown) => typeof i === 'string')))
@@ -23,7 +24,7 @@ const isService = (s: any): s is Service =>
 
 export const isCatalog = (x: unknown): x is Category[] =>
   Array.isArray(x) && x.every((c: any) => c && typeof c.id === 'string' && typeof c.title === 'string' && typeof c.intro === 'string'
-    && (c.layout === 'stack' || c.layout === 'grid') && Array.isArray(c.services) && c.services.every(isService));
+    && Array.isArray(c.services) && c.services.every(isService));
 
 /** Takes `value` wherever it has the same shape as `base`; anything missing or malformed falls back. */
 export function conform<T>(base: T, value: unknown): T {
@@ -51,13 +52,14 @@ const text = (s?: string) => s?.trim() || undefined;
 export const tidyCatalog = (catalog: Category[]): Category[] =>
   catalog.map(c => ({
     ...c,
-    services: c.services.map(s => {
+    services: c.services.filter(s => s.name.trim() || s.pitch.trim()).map(s => {
       const includes = s.includes?.map(i => i.trim()).filter(Boolean);
       const options = s.options?.filter(o => o.label.trim()).map(o => ({ ...o, priceAdjustmentNGN: tidyPrice(o.priceAdjustmentNGN ?? 0) }));
       const next: Service = {
         ...s,
         priceNGN: tidyPrice(s.priceNGN),
         bestFor: text(s.bestFor), timeline: text(s.timeline), badge: text(s.badge), unit: text(s.unit),
+        hidden: s.hidden || undefined,
         includes: includes?.length ? includes : undefined,
         options: options?.length ? options : undefined,
       };
@@ -73,8 +75,11 @@ export async function fetchContent(): Promise<Content> {
 }
 
 /** Rejected by the database unless the signed-in user is the owner. */
-export async function saveContent<K extends keyof Content>(id: K, value: Content[K]) {
+export async function saveContent<K extends keyof Content>(id: K, value: Content[K], previous: Content[K]) {
   const db = await getSupabase();
+  // Before the very first save, store what was showing, so history can bring the original back.
+  const first = await db.from('site_content').upsert({ id, value: previous }, { ignoreDuplicates: true });
+  if (first.error) throw first.error;
   const { error } = await db.from('site_content').upsert({ id, value });
   if (error) throw error;
 }

@@ -1,16 +1,15 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { getSupabase, SUPABASE_KEY, SUPABASE_URL } from '../../lib/supabase';
 import { useStore } from '../../lib/store';
-import CatalogEditor from './CatalogEditor';
+import Dashboard from './Dashboard';
 import { Field } from './fields';
-import SiteEditor from './SiteEditor';
 
 type Access = 'checking' | 'signed-out' | 'not-owner' | 'owner' | 'unreachable';
 
 const setupCode = () => new URLSearchParams(location.hash.split('?')[1] ?? '').get('setup');
 
 /** The screen only decides what to show. The database is what refuses writes from anyone but the owner. */
-export default function Admin() {
+export default function Admin({ path }: { path: string }) {
   const [access, setAccess] = useState<Access>('checking');
   const { setQuoteMode } = useStore();
 
@@ -49,7 +48,7 @@ export default function Admin() {
       </Shell>
     );
   }
-  if (access === 'owner') return <Dashboard onSignOut={signOut} />;
+  if (access === 'owner') return <Dashboard path={path} onSignOut={signOut} />;
   if (access === 'not-owner') {
     return (
       <Shell>
@@ -110,70 +109,5 @@ function SignIn({ code }: { code: string | null }) {
         <button className="btn btn-accent w-full" disabled={busy}>{busy ? 'One moment…' : code ? 'Create login' : 'Sign in'}</button>
       </form>
     </Shell>
-  );
-}
-
-const TABS = [['catalog', 'Services and prices'], ['site', 'Page text'], ['account', 'Account']] as const;
-
-function Dashboard({ onSignOut }: { onSignOut: () => void }) {
-  const { sync, refresh, quoteMode, setQuoteMode } = useStore();
-  const [tab, setTab] = useState<(typeof TABS)[number][0]>('catalog');
-
-  return (
-    <div className="mx-auto max-w-5xl px-5 py-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="display text-4xl">Edit the rate card</h1>
-          <p className="mt-2 text-sm text-mist">Saving updates the live site straight away, including pages people already have open.</p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <button className="btn btn-ghost py-2" onClick={() => { setQuoteMode(!quoteMode); if (!quoteMode) location.hash = '#/'; }}>
-            {quoteMode ? 'Turn quote mode off' : 'Start a client quote'}
-          </button>
-          <a href="#/" className="btn btn-ghost py-2">View site</a>
-          <button className="btn btn-ghost py-2" onClick={onSignOut}>Sign out</button>
-        </div>
-      </div>
-
-      <div className="mt-8 flex gap-1 overflow-x-auto no-scrollbar" role="tablist">
-        {TABS.map(([id, label]) => (
-          <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
-            className={`shrink-0 rounded-full px-4 py-2 font-medium ${tab === id ? 'bg-snow text-night' : 'text-mist hover:text-snow'}`}>{label}</button>
-        ))}
-      </div>
-
-      {/* Never edit from a stale copy: saving it would overwrite the real content. */}
-      {sync === 'loading' && <p className="mt-8 text-mist">Loading the live content…</p>}
-      {sync === 'offline' && (
-        <div className="card mt-8 p-6">
-          <p>Can't reach the database, so editing is paused to protect the live content.</p>
-          <button className="btn btn-accent mt-4" onClick={() => void refresh()}>Try again</button>
-        </div>
-      )}
-      <div hidden={sync === 'offline'}>
-        {/* Both editors stay mounted so switching tabs never drops unsaved work. */}
-        {sync !== 'loading' && <div hidden={tab !== 'catalog'}><CatalogEditor /></div>}
-        {sync !== 'loading' && <div hidden={tab !== 'site'}><SiteEditor /></div>}
-      </div>
-      {tab === 'account' && <Account />}
-    </div>
-  );
-}
-
-function Account() {
-  const [password, setPassword] = useState('');
-  const [msg, setMsg] = useState('');
-  return (
-    <form className="card mt-8 max-w-md space-y-4 p-6" onSubmit={async e => {
-      e.preventDefault(); setMsg('');
-      const { error } = await (await getSupabase()).auth.updateUser({ password });
-      setMsg(error ? error.message : 'Password changed.');
-      if (!error) setPassword('');
-    }}>
-      <h2 className="display text-2xl">Change password</h2>
-      <Field label="New password (10 characters or more)" type="password" autoComplete="new-password" minLength={10} required value={password} onChange={setPassword} />
-      <button className="btn btn-accent">Change password</button>
-      <p className="min-h-5 text-sm text-mist" role="status">{msg}</p>
-    </form>
   );
 }

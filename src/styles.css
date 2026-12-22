@@ -38,7 +38,8 @@
   /* Wide, heavy display cut of Archivo; the width axis is what gives it presence. */
   .display { font-family: var(--font-display); font-stretch: 125%; font-weight: 800; letter-spacing: -0.02em; line-height: 0.95; }
   .figure { font-family: var(--font-display); font-stretch: 112%; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
-  .card { background: linear-gradient(180deg, var(--color-night-2), color-mix(in srgb, var(--color-night-2) 70%, var(--color-night))); border: 1px solid var(--color-line); border-radius: 24px; }
+  /* Slightly see-through so the shared background carries through every section. */
+  .card { background: rgb(20 20 20 / 0.82); border: 1px solid var(--color-line); border-radius: 24px; }
   .field {
     width: 100%; background: rgb(255 255 255 / 0.04); border: 1px solid var(--color-line);
     padding: 0.7rem 0.9rem; border-radius: 12px; transition: border-color 0.15s, background 0.15s;

@@ -2,7 +2,6 @@ import { useRef } from 'react';
 import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
 import CardSwap, { Card } from '../../components/reactbits/CardSwap';
-import Grainient from '../../components/reactbits/Grainient';
 import { lo, ngn } from '../../lib/money';
 import { prefersReducedMotion } from '../../lib/motion';
 import { scrollToId } from '../../lib/smooth';
@@ -17,7 +16,8 @@ const TIER_TINT: Record<string, string> = {
 
 export default function Hero() {
   const { catalog, site } = useStore();
-  const packages = catalog.find(c => c.layout === 'stack')?.services.filter(s => s.tier) ?? [];
+  const packages = catalog.map(c => c.services.filter(s => s.tier)).find(l => l.length > 0) ?? [];
+  const target = catalog.find(c => c.services.some(s => s.tier))?.id ?? 'services';
   const root = useRef<HTMLElement>(null);
 
   // One load sequence: headline lines rise out of a mask, then copy and buttons follow.
@@ -30,12 +30,7 @@ export default function Hero() {
   }, { scope: root });
 
   return (
-    <section ref={root} className="relative isolate min-h-[100svh] overflow-hidden">
-      <div className="absolute inset-0 -z-10">
-        <Grainient colors={['#0d0d0d', '#0d0d0d', '#1e3fd8', '#3d74f5']} angle={135} speed={0.25} grainAmount={0.09} softness={0.8} saturation={1.05} />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-night" />
-      </div>
-
+    <section ref={root} className="relative overflow-hidden lg:min-h-[100svh]">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 pt-32 pb-20 sm:px-8 lg:min-h-[100svh] lg:grid-cols-[1.1fr_1fr] lg:pt-24">
         <div>
           <p data-fade className="chip bg-white/10 text-mist">
@@ -50,19 +45,19 @@ export default function Hero() {
             {site.hero.intro}
           </p>
           <div data-fade className="mt-8 flex flex-wrap gap-3">
-            <button className="btn btn-accent" onClick={() => scrollToId('brand')}>See brand packages</button>
+            <button className="btn btn-accent" onClick={() => scrollToId(target)}>See brand packages</button>
             <button className="btn btn-ghost" onClick={() => scrollToId('services')}>Browse all services</button>
           </div>
-          <dl data-fade className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-line pt-6 text-sm">
-            <div><dt className="text-mist">Packages from</dt><dd className="figure mt-1 text-xl">{ngn(packages.length ? Math.min(...packages.map(p => lo(p.priceNGN))) : 0)}</dd></div>
-            <div><dt className="text-mist">Delivered in</dt><dd className="figure mt-1 text-xl">{site.hero.delivery}</dd></div>
-            <div><dt className="text-mist">To start</dt><dd className="figure mt-1 text-xl">{site.payment[0]?.share ?? 0}% upfront</dd></div>
+          <dl data-fade className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-line pt-6 text-sm sm:gap-6">
+            <div><dt className="text-mist">Packages from</dt><dd className="figure mt-1 text-base sm:text-xl">{ngn(packages.length ? Math.min(...packages.map(p => lo(p.priceNGN))) : 0)}</dd></div>
+            <div><dt className="text-mist">Delivered in</dt><dd className="figure mt-1 text-base sm:text-xl">{site.hero.delivery}</dd></div>
+            <div><dt className="text-mist">To start</dt><dd className="figure mt-1 text-base sm:text-xl">{site.payment[0]?.share ?? 0}% upfront</dd></div>
           </dl>
         </div>
 
-        <div data-cards className="relative hidden h-[480px] lg:block">
+        {packages.length > 1 && <div data-cards className="relative hidden h-[480px] lg:block">
           <CardSwap width={400} height={460} cardDistance={46} verticalDistance={56} delay={4200} pauseOnHover skewAmount={4} theme="dark" cardRadius={28}
-            onCardClick={() => scrollToId('brand')}>
+            onCardClick={() => scrollToId(target)}>
             {packages.map(p => (
               <Card key={p.id} className={p.tier === 'diamond' ? 'on-white' : ''} style={{ background: TIER_TINT[p.tier!], color: 'var(--color-snow)' }}>
                 <div className="flex h-full flex-col p-7">
@@ -79,7 +74,7 @@ export default function Hero() {
               </Card>
             ))}
           </CardSwap>
-        </div>
+        </div>}
       </div>
     </section>
   );

@@ -42,7 +42,7 @@ export default function RateCard() {
               <h2 className="display text-[clamp(2.5rem,6vw,4.75rem)]">{c.title}</h2>
               <p className="mt-4 max-w-2xl text-lg text-mist">{c.intro}</p>
             </div>
-            {c.layout === 'stack' && tiers.length > 0 && (
+            {tiers.length > 0 && (
               <div className="mx-auto mt-10 max-w-6xl px-3 sm:px-8">
                 <PackageStack services={tiers} />
               </div>

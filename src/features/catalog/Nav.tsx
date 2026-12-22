@@ -7,6 +7,7 @@ import { useStore } from '../../lib/store';
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const { catalog, site } = useStore();
+  const [menu, setMenu] = useState(false);
   const links = [...catalog.slice(0, 5).map(c => [c.id, c.title]), ['faq', 'FAQ']];
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 40);
@@ -34,9 +35,19 @@ export default function Nav() {
               </li>
             ))}
           </ul>
-          <a href={site.contact.whatsappLink} target="_blank" rel="noreferrer" className="btn btn-ghost py-2 px-4 text-sm">Talk to us</a>
+          <a href={site.contact.whatsappLink} target="_blank" rel="noreferrer" className="btn btn-ghost ml-auto py-2 px-4 text-sm md:ml-0">Talk to us</a>
+          <button className="grid size-10 place-items-center rounded-full bg-white/10 md:hidden" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(m => !m)}>
+            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2"><path d={menu ? 'M6 6l12 12M18 6L6 18' : 'M4 8h16M4 16h16'} /></svg>
+          </button>
         </nav>
       </GlassSurface>
+      {menu && (
+        <ul className="pointer-events-auto absolute inset-x-3 top-[68px] rounded-3xl border border-line bg-night/95 p-2 md:hidden">
+          {links.map(([id, label]) => (
+            <li key={id}><button className="w-full rounded-2xl px-4 py-3 text-left text-lg font-medium hover:bg-white/10" onClick={() => { setMenu(false); scrollToId(id); }}>{label}</button></li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

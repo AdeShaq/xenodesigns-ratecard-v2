@@ -19,7 +19,7 @@ describe('parseContent', () => {
 describe('tidyCatalog', () => {
   it('leaves the default catalog valid', () => expect(isCatalog(tidyCatalog(DEFAULT_CATALOG))).toBe(true));
   it('orders ranges, collapses equal ends and drops blanks', () => {
-    const [c] = tidyCatalog([{ id: 'c', title: 'C', intro: '', layout: 'grid', services: [
+    const [c] = tidyCatalog([{ id: 'c', title: 'C', intro: '', services: [
       { id: 'a', name: 'A', pitch: '', priceNGN: [500, 100], includes: ['x', ' '], badge: ' ' },
       { id: 'b', name: 'B', pitch: '', priceNGN: [100, 100], includes: [''] },
     ] }]);
