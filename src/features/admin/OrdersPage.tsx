@@ -112,6 +112,7 @@ function OrderDialog({ o, open, onClose, setOrders }: { o: Order; open: boolean;
           <div key={k} className="contents"><dt className="text-mist">{k}</dt><dd className="min-w-0 break-words">{v}</dd></div>
         ))}
       </dl>
+      <p className="mt-4 text-sm text-mist">{o.terms_accepted_at ? `Accepted your terms (${o.terms?.updated ? `version ${o.terms.updated}` : 'copy saved'}) on ${day(o.terms_accepted_at)}.` : 'No record of accepting your terms. Get a yes in writing before you start.'}</p>
       <ul className="mt-5 border-y border-line">
         {o.lines.map((l, i) => (
           <li key={i} className="border-t border-line py-3 first:border-t-0">

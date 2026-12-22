@@ -1,0 +1,615 @@
+{
+ "catalog": [
+  {
+   "id": "brand",
+   "track": "design",
+   "title": "Brand identity",
+   "intro": "Your brand is the first thing people judge. Pick the level of polish that matches where you are going, not just where you are.",
+   "services": [
+    {
+     "id": "brand-bronze-package",
+     "tier": "bronze",
+     "name": "Spark",
+     "pitch": "A clean, original logo so you can stop using a placeholder and start posting with confidence.",
+     "bestFor": "New pages, side businesses and anyone testing an idea",
+     "includes": [
+      "Original logo design",
+      "Colour palette",
+      "2 realistic mockups",
+      "PNG, SVG and PDF files",
+      "2 rounds of changes"
+     ],
+     "timeline": "3 days",
+     "priceNGN": 80000
+    },
+    {
+     "id": "brand-silver-package",
+     "tier": "silver",
+     "name": "Launch",
+     "pitch": "Look established from day one, online and on paper, with the pieces you will hand out first.",
+     "bestFor": "Small businesses opening their doors or going online",
+     "includes": [
+      "Logo with alternate versions",
+      "Colour and font pairing",
+      "3 realistic mockups",
+      "Business card design",
+      "Letterhead design",
+      "1 launch flyer",
+      "3 rounds of changes"
+     ],
+     "timeline": "5 days",
+     "featured": true,
+     "priceNGN": 180000
+    },
+    {
+     "id": "brand-gold-package",
+     "tier": "gold",
+     "name": "Signature",
+     "badge": "Recommended",
+     "pitch": "A complete identity with a guide book, so every flyer, invoice and post looks like it came from the same company.",
+     "bestFor": "Growing teams that need everyone using the brand the same way",
+     "includes": [
+      "Full logo suite",
+      "Brand guide book (PDF)",
+      "5 premium mockups",
+      "Business card and letterhead",
+      "Staff ID card",
+      "Invoice template",
+      "3 social flyers",
+      "5 rounds of changes"
+     ],
+     "timeline": "7 days",
+     "featured": true,
+     "priceNGN": 350000
+    },
+    {
+     "id": "brand-diamond-package",
+     "tier": "diamond",
+     "name": "Flagship",
+     "pitch": "Everything in Signature, plus your logo in motion and enough launch content to own your first month.",
+     "bestFor": "Launches, rebrands and companies pitching to investors or big clients",
+     "includes": [
+      "Everything in Signature",
+      "Animated logo intro (video)",
+      "7+ photorealistic mockups",
+      "7 social flyers",
+      "Unlimited changes within the agreed brief",
+      "Priority turnaround"
+     ],
+     "timeline": "14 days",
+     "priceNGN": 650000
+    },
+    {
+     "id": "logo-standalone",
+     "name": "Logo design",
+     "pitch": "One original logo concept, refined with you and delivered in every format you need.",
+     "includes": [
+      "PNG, SVG and PDF",
+      "2 rounds of changes"
+     ],
+     "priceNGN": 60000
+    },
+    {
+     "id": "brand-guide",
+     "name": "Brand guide book",
+     "pitch": "A PDF rulebook for your logo, colours and type, so anyone can design for you without guessing.",
+     "priceNGN": 120000
+    },
+    {
+     "id": "logo-animation",
+     "name": "Logo animation",
+     "pitch": "A short animated intro for your videos, reels and presentations.",
+     "priceNGN": 90000
+    },
+    {
+     "id": "business-card",
+     "name": "Business card",
+     "pitch": "A print-ready card, front and back, that people keep.",
+     "priceNGN": 25000
+    },
+    {
+     "id": "letterhead",
+     "name": "Letterhead",
+     "pitch": "An official letterhead for quotes, letters and contracts.",
+     "priceNGN": 20000
+    },
+    {
+     "id": "id-card",
+     "name": "Staff ID card",
+     "pitch": "A branded ID card template for your team.",
+     "priceNGN": 20000
+    },
+    {
+     "id": "invoice-design",
+     "name": "Invoice template",
+     "pitch": "An editable invoice that makes getting paid look professional.",
+     "priceNGN": 20000
+    }
+   ]
+  },
+  {
+   "id": "graphics",
+   "track": "design",
+   "title": "Graphic design",
+   "intro": "Scroll-stopping visuals for your feed, your events and your promotions.",
+   "services": [
+    {
+     "id": "poster",
+     "name": "Flyer or poster",
+     "pitch": "One striking design for an event, sale or announcement, sized for print and social.",
+     "priceNGN": [
+      25000,
+      60000
+     ]
+    },
+    {
+     "id": "carousel-design",
+     "name": "Carousel slide",
+     "unit": "per slide",
+     "pitch": "Swipeable slides that teach, sell or tell a story, designed as one set.",
+     "priceNGN": 12000
+    },
+    {
+     "id": "social-kit",
+     "name": "Monthly social kit",
+     "badge": "Best value",
+     "pitch": "12 on-brand posts for the month, planned around your content, so your page never goes quiet.",
+     "includes": [
+      "12 post designs",
+      "Matching story versions",
+      "1 round of changes per post"
+     ],
+     "featured": true,
+     "priceNGN": 180000
+    }
+   ]
+  },
+  {
+   "id": "clothing",
+   "track": "design",
+   "title": "Clothing design",
+   "intro": "From a quick mockup to a factory-ready tech pack. Show it, sell it, then make it.",
+   "services": [
+    {
+     "id": "regular-mockup",
+     "name": "Mockup",
+     "pitch": "Your existing artwork on a realistic garment, ready to post or pitch.",
+     "priceNGN": 40000
+    },
+    {
+     "id": "regular-plus",
+     "name": "Mockup + tech pack",
+     "pitch": "A mockup plus the measurements and specs a manufacturer needs to quote you.",
+     "priceNGN": [
+      70000,
+      100000
+     ]
+    },
+    {
+     "id": "custom-mockup",
+     "name": "Custom mockup",
+     "pitch": "A garment designed from scratch around your idea, not a template.",
+     "priceNGN": 75000
+    },
+    {
+     "id": "mockup-custom-graphic-files",
+     "name": "New graphic + tech pack",
+     "pitch": "We design the graphic, put it on the garment and prepare the tech pack your manufacturer needs.",
+     "featured": true,
+     "priceNGN": [
+      110000,
+      160000
+     ]
+    },
+    {
+     "id": "custom-plus",
+     "name": "Full custom collection piece",
+     "badge": "Production ready",
+     "pitch": "A from-scratch garment with mockup and tech pack, ready to hand to a factory.",
+     "priceNGN": [
+      200000,
+      400000
+     ],
+     "options": [
+      {
+       "id": "custom-graphic-option",
+       "label": "Add a custom graphic",
+       "priceAdjustmentNGN": [
+        30000,
+        60000
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "web",
+   "track": "dev",
+   "title": "Websites",
+   "intro": "Fast, responsive sites that make you easy to find, easy to trust and easy to pay.",
+   "services": [
+    {
+     "id": "single-page-no-backend",
+     "name": "One-page site",
+     "pitch": "A sharp single page that explains what you do and gets people to contact you.",
+     "timeline": "5–7 days",
+     "featured": true,
+     "priceNGN": [
+      120000,
+      250000
+     ]
+    },
+    {
+     "id": "single-page-with-backend",
+     "name": "One-page site with backend",
+     "pitch": "A single page that stores data: sign-ups, bookings or orders.",
+     "priceNGN": [
+      300000,
+      600000
+     ]
+    },
+    {
+     "id": "frontend-only",
+     "name": "Multi-page website",
+     "badge": "Recommended",
+     "pitch": "A full website of four pages or more, designed and built around your business.",
+     "timeline": "2–4 weeks",
+     "featured": true,
+     "priceNGN": [
+      350000,
+      800000
+     ]
+    },
+    {
+     "id": "backend-dev",
+     "name": "Backend and database",
+     "pitch": "Accounts, dashboards, payments and APIs added to your website.",
+     "priceNGN": [
+      800000,
+      2500000
+     ]
+    },
+    {
+     "id": "ui-ux",
+     "name": "UI/UX design",
+     "unit": "per page",
+     "pitch": "Screens designed and prototyped before a line of code, so you can see it first.",
+     "priceNGN": [
+      50000,
+      90000
+     ]
+    },
+    {
+     "id": "domain-hosting",
+     "name": "Custom domain + hosting",
+     "pitch": "Your own .com or .ng, set up and live for the first year. Final cost depends on provider and term.",
+     "priceNGN": [
+      70000,
+      150000
+     ]
+    },
+    {
+     "id": "free-hosting-setup",
+     "name": "Free hosting setup",
+     "pitch": "Live on a free address like yourname.vercel.app. Upgrade to a custom domain anytime.",
+     "priceNGN": 0
+    }
+   ]
+  }
+ ],
+ "site": {
+  "hero": {
+   "badge": "Every price listed. No \"DM for price\".",
+   "headline": [
+    "Look like the",
+    "brand you are",
+    "becoming."
+   ],
+   "intro": "Logos, full identities, clothing designs and websites from XENODESIGNS. Every price is right here. Build your order, see the total, and get your invoice in under a minute.",
+   "delivery": "3–14 days"
+  },
+  "steps": [
+   {
+    "title": "Pick what you need",
+    "text": "Add a package or single pieces. Your total updates as you go, in naira and dollars."
+   },
+   {
+    "title": "Tell us the details",
+    "text": "Leave a note on anything specific. Items with notes get priced with you, never guessed."
+   },
+   {
+    "title": "Send your invoice",
+    "text": "Get a PDF or image in one tap and send it to us on WhatsApp. We confirm and start."
+   }
+  ],
+  "gate": {
+   "heading": "What are you here for?",
+   "intro": "Pick a door and we will take you straight to the services and packages that fit.",
+   "skip": "Just looking around"
+  },
+  "tracks": {
+   "design": {
+    "name": "Design",
+    "door": "Logos, brand identity, flyers, social posts and clothing.",
+    "heading": "Design that makes people take you seriously.",
+    "intro": "Start with a recommended pick, or choose the kind of design you need."
+   },
+   "dev": {
+    "name": "Development",
+    "door": "Websites, landing pages, backends and hosting.",
+    "heading": "Websites that bring you customers.",
+    "intro": "Pick what you need. Add it to your order and see your estimate straight away."
+   }
+  },
+  "picks": {
+   "heading": "Recommended places to start",
+   "intro": "Not sure where to start? These are the ones we point most people to."
+  },
+  "overview": {
+   "heading": "Everything we do, in its own place.",
+   "intro": "Open a page to see what is included, how long it takes and what it is likely to cost."
+  },
+  "faq": [
+   {
+    "q": "Are these prices final?",
+    "a": "They are estimates. The final price depends on scope, and we agree it with you in writing before any work starts. Nothing is added later without your okay."
+   },
+   {
+    "q": "How does payment work?",
+    "a": "60% to start and 40% when the work is approved, before the final files or live site are handed over."
+   },
+   {
+    "q": "What files do I get?",
+    "a": "Once the balance is paid you get the finished, ready-to-use files listed in your package. Editable source files, working files and website source code are not included. If you need them, ask before we start: it is agreed in writing and may cost extra."
+   },
+   {
+    "q": "Who owns the work?",
+    "a": "You own the final approved design once it is paid for in full. We stay its creator, so we may show it in our portfolio, on social media and when pitching for other work. If your project has to stay private, tell us before we start and we will agree that in writing."
+   },
+   {
+    "q": "What if I don't like the first draft?",
+    "a": "Each package lists its rounds of changes. Unlimited changes on Flagship means changes within the brief we agreed. A new direction or new items are quoted separately."
+   },
+   {
+    "q": "Can you do something that isn't listed?",
+    "a": "Yes. Add the nearest service and leave a note, or message us. Items with notes are priced with you directly."
+   },
+   {
+    "q": "How fast can you start?",
+    "a": "As soon as the deposit and your full brief are in. Delivery times are counted from that day, and waiting for feedback or content adds to them."
+   }
+  ],
+  "cta": {
+   "heading": "Your next customer is judging your brand right now.",
+   "text": "Choose what you need and get your estimate in under a minute."
+  },
+  "contact": {
+   "whatsappDisplay": "+234 902 366 0519",
+   "whatsappLink": "https://wa.me/2349023660519",
+   "email": "xenodesigns1@gmail.com",
+   "instagramLink": "https://www.instagram.com/xeno.dsgns",
+   "portfolio": "https://xenodesigns-portfolio.vercel.app/"
+  },
+  "payment": [
+   {
+    "share": 60,
+    "when": "upfront, to begin the project"
+   },
+   {
+    "share": 40,
+    "when": "on completion, before final files"
+   }
+  ],
+  "invoice": {
+   "tagline": "Design and development studio",
+   "note": "This is an estimate, not a contract or a bill. We confirm the final price in writing before work starts. Third-party costs such as domains or stock assets may be extra. Our terms apply.",
+   "thanks": "Thank you for choosing XENODESIGNS."
+  },
+  "reviews": [
+   {
+    "name": "Ms. Vida",
+    "role": "Host of FujiVibe",
+    "section": "graphics",
+    "quote": "Working with Xeno on the FujiVibe flyers was easy from start to finish. He understood what my team had in mind straight away, and the back-and-forth was smooth. The final flyers came out better than we expected: professional, and exactly the vibe we wanted for the party. A real pleasure to work with."
+   },
+   {
+    "name": "David",
+    "role": "Deevah, corporate wear",
+    "section": "clothing",
+    "quote": "I was just starting my clothing brand and needed a designer who could understand my vision and bring it to life. Reaching out to Xeno was the right call. The detail and quality blew me away, and what really made the difference was how clear everything was: my manufacturer followed the designs exactly, so the final pieces came out right. We'll definitely be working together again."
+   },
+   {
+    "name": "Mosimiloluwa Asaolu",
+    "role": "Host, Aspire 360",
+    "section": "brand",
+    "quote": "For our three-day career event at the university, I needed someone to design all the packaging: gift bags, certificates, jotters and pamphlets. Shadrach made the whole process easy. Everything looked clean and consistent and gave the event a polished, professional feel. It took a huge weight off my shoulders. Thank you, Xeno!"
+   },
+   {
+    "name": "Ewyse",
+    "role": "Afrobeats artist, Ibinabo",
+    "section": "graphics",
+    "quote": "When I needed a cover for my single, I went with Xeno, and he nailed the vibe I was going for. He was patient while we tweaked the design, and the final cover was exactly what the track needed. It looks expensive. I'm definitely working with him again."
+   },
+   {
+    "name": "Oso",
+    "role": "REP, fashion brand",
+    "section": "clothing",
+    "quote": "His designs captured exactly the style we were after, and his quick turnaround kept our production deadlines stress-free. He understands what a fashion brand needs. Highly recommend."
+   },
+   {
+    "name": "Ms. Daniella",
+    "role": "Kingdom Wealth Forum",
+    "section": "graphics",
+    "quote": "Someone who'd seen Shadrach's work on social media told me I had to try him for our event materials, and I'm glad I did. He designed all our posters and flyers, and they were a real upgrade: professional, clear, and they helped us pull a crowd. No regrets at all."
+   },
+   {
+    "name": "Dapo",
+    "role": "UNL, fashion brand",
+    "section": "clothing",
+    "quote": "I needed designs that understood Nigerian street culture but still felt globally polished, and Shadrach delivered. He's sharp, explains his thinking clearly, and the mockups and graphics lifted the whole brand. If you want design that speaks to the culture, he's your guy."
+   }
+  ],
+  "work": [
+   {
+    "title": "Ibinabo",
+    "kind": "Single cover",
+    "section": "graphics",
+    "link": "",
+    "image": "https://res.cloudinary.com/dta4rqdyc/image/upload/f_auto,q_auto,c_limit,w_900/v1758829744/IBINABO_igzdcf.png"
+   },
+   {
+    "title": "REP",
+    "kind": "Jersey design",
+    "section": "clothing",
+    "link": "",
+    "image": "https://res.cloudinary.com/dta4rqdyc/image/upload/f_auto,q_auto,c_limit,w_900/v1758898318/MAIN_VLUE_FRONT_bvoew2.png"
+   },
+   {
+    "title": "Aspire 360",
+    "kind": "Event packaging",
+    "section": "brand",
+    "link": "",
+    "image": "https://res.cloudinary.com/dta4rqdyc/image/upload/f_auto,q_auto,c_limit,w_900/v1758830185/BAG-1_jgqkw7.png"
+   },
+   {
+    "title": "Drug Consult",
+    "kind": "Pharmacy store demo",
+    "section": "web",
+    "link": "",
+    "image": "/work/drug-consult.webp"
+   },
+   {
+    "title": "Radiant",
+    "kind": "Church convention poster",
+    "section": "graphics",
+    "link": "",
+    "image": "https://res.cloudinary.com/dta4rqdyc/image/upload/f_auto,q_auto,c_limit,w_900/v1758829879/radiant_gtlhrz.png"
+   },
+   {
+    "title": "Enigma",
+    "kind": "Streetwear graphic",
+    "section": "clothing",
+    "link": "",
+    "image": "https://res.cloudinary.com/dta4rqdyc/image/upload/f_auto,q_auto,c_limit,w_900/v1758830686/enigma_j9cvh8.png"
+   },
+   {
+    "title": "Nife",
+    "kind": "Portfolio website",
+    "section": "web",
+    "link": "",
+    "image": "/work/nife.webp"
+   },
+   {
+    "title": "30 Days of Glory",
+    "kind": "Church poster",
+    "section": "graphics",
+    "link": "",
+    "image": "https://res.cloudinary.com/dta4rqdyc/image/upload/f_auto,q_auto,c_limit,w_900/v1758829630/AD1-copy_ja33md.png"
+   },
+   {
+    "title": "Deevah",
+    "kind": "Polo tech pack",
+    "section": "clothing",
+    "link": "",
+    "image": "https://res.cloudinary.com/dta4rqdyc/image/upload/f_auto,q_auto,c_limit,w_900/v1758830467/DEEVAH-2_ctg6tq.png"
+   },
+   {
+    "title": "FujiVibe",
+    "kind": "Party flyer",
+    "section": "graphics",
+    "link": "",
+    "image": "https://res.cloudinary.com/dta4rqdyc/image/upload/f_auto,q_auto,c_limit,w_900/v1758829250/FJV1-main4_tv9f0r.png"
+   }
+  ],
+  "proof": {
+   "workHeading": "Work we have done",
+   "reviewsHeading": "What clients say"
+  },
+  "terms": {
+   "updated": "22 December 2026",
+   "intro": "Plain rules that keep both of us safe. Please read them before you order.",
+   "sections": [
+    {
+     "title": "Who we are and what this covers",
+     "text": "These terms are between you, the client, and Shadrach Adejare trading as XENODESIGNS (\"we\", \"us\"), based in Lagos, Nigeria. They apply to every service on this site and to any other work we agree to do for you. If we both sign a separate agreement for a project, that agreement wins where the two differ."
+    },
+    {
+     "title": "Estimates and orders",
+     "text": "Prices on this site are estimates. Sending an order or getting an invoice from this site does not create a contract and does not oblige either of us to go ahead. Work is agreed only when we confirm the scope and final price with you in writing (WhatsApp and email count) and your deposit has been received. We may decline any order."
+    },
+    {
+     "title": "Payment",
+     "text": "The deposit and balance shown on your invoice apply unless we agree otherwise in writing. The balance is due when you approve the work and before we hand over final files or put a site live on your domain. Third-party costs such as domains, hosting, fonts, stock images and printing are yours. If a payment is late we may pause work, withhold files or take unpaid work offline until it is settled."
+    },
+    {
+     "title": "What we need from you",
+     "text": "You agree to give us a clear brief, content and feedback on time, and to name one person who can approve the work. You confirm that you have the right to use everything you give us, including logos, photos, text, names and faces, and you will cover us for any claim that arises because you did not. Check every proof carefully: once you approve it, spelling, prices, dates, sizes and other details in it are your responsibility, including after printing or production."
+    },
+    {
+     "title": "Changes and extra work",
+     "text": "Your package includes the rounds of changes listed. A round is one set of changes sent together. \"Unlimited\" changes means changes within the agreed brief, for up to 30 days after the first draft. A new direction, new items or changes after approval are extra work, quoted before we do it."
+    },
+    {
+     "title": "Timelines and approval",
+     "text": "Delivery times are estimates counted from the day we have both your deposit and full brief. Late content or feedback moves the date. If we do not hear from you for 14 days we may pause the project, and after 60 days we may close it and charge for the work done. If you use the work, or do not reply within 7 days of us sending the final version and reminding you, it counts as approved."
+    },
+    {
+     "title": "Files and handover",
+     "text": "After full payment you receive the finished, ready-to-use files listed in your package. Editable source files, working files, unused ideas and website source code are not included. We hand them over only if you ask and we agree to it in writing, and we may charge for it. Keep your own copies: we are not required to store files after handover."
+    },
+    {
+     "title": "Who owns the work",
+     "text": "Until you have paid in full, all rights in the work stay with us and you may not use it. Once you have paid in full, we assign to you the rights in the final design you approved, for the use it was made for. We keep the rights in everything else: drafts and unused concepts, source and working files, and our own tools, templates, methods and reusable code, which you may use only as part of the finished work. Fonts, stock and open-source items stay under their own licences. This section is our written agreement on copyright for every project."
+    },
+    {
+     "title": "Our right to show the work",
+     "text": "We remain the creator of the work. You give us permanent, free permission to show and describe it, with your name and logo, in our portfolio, CV, website, social media, case studies, competitions and pitches, once it is public or 30 days after handover, whichever comes first. This continues after you own the design and after our work together ends. We will not share your confidential information. If a project must stay private, tell us before we start: it applies only if we agree to it in writing."
+    },
+    {
+     "title": "Websites and code",
+     "text": "After launch we fix faults in what we built, free, for 14 days. That does not cover new features, changes made by you or others, or problems caused by hosting, plugins or outside services. After that, maintenance is separate. You are responsible for your content, your legal pages, your passwords and renewing your domain and hosting. No website is free of downtime or fully secure, and we do not promise rankings, sales or other results."
+    },
+    {
+     "title": "Originality and trademarks",
+     "text": "We create original work and do not knowingly copy anyone. We do not carry out trademark searches or registration. Before you rely on a name or logo, have it checked and registered yourself."
+    },
+    {
+     "title": "Cancelling and refunds",
+     "text": "You may cancel at any time by telling us in writing. You pay for the work done up to that point, and the deposit counts towards it. If the work done is worth less than your deposit, we refund the difference. If we cancel for a reason that is not your fault, we refund the part of your payment that covers work not done. Money already spent on third parties for you is not refundable. We may stop work and keep payment for work done if you ask for something unlawful, abuse us, or seriously break these terms."
+    },
+    {
+     "title": "Limits on what we are responsible for",
+     "text": "We do our work with reasonable skill and care. We are not responsible for indirect losses such as lost profit, sales, data or reputation, or for delays outside our control, such as power, internet or third-party failures and illness. The most we will pay for any claim is the amount you paid us for that project. Nothing in these terms removes rights that Nigerian law does not allow to be removed, including your rights as a consumer."
+    },
+    {
+     "title": "If something goes wrong",
+     "text": "Tell us first and give us 14 days to put it right. If we cannot agree, we will both try mediation in Lagos before going to court. Nigerian law applies, and the courts of Lagos State will hear any dispute."
+    },
+    {
+     "title": "Changes to these terms",
+     "text": "We may update these terms. The version you accepted when you placed your order is the one that applies to that order. If one part cannot be enforced, the rest still stands."
+    }
+   ],
+   "privacy": [
+    {
+     "title": "What we collect and why",
+     "text": "When you get an invoice we store your name, email, company and WhatsApp number if you give them, your order and notes, and the terms you accepted. We use this to reply, prepare your quote, do the work, keep business records and deal with disputes. We do not sell it or use it for advertising."
+    },
+    {
+     "title": "Who can see it",
+     "text": "Only the studio. It is stored with Supabase (servers in London), the site runs on Vercel, and order alerts are sent through Resend. If you contact us on WhatsApp or by email, those companies handle your message too. These services may process data outside Nigeria."
+    },
+    {
+     "title": "On your device",
+     "text": "Your browser keeps your current order and the latest prices so the page works when you come back. There are no advertising or tracking cookies."
+    },
+    {
+     "title": "How long, and your rights",
+     "text": "We keep orders for up to six years for accounts and disputes, and delete enquiries that go nowhere sooner on request. You can ask to see, correct or delete your details by emailing us. You can also complain to the Nigeria Data Protection Commission."
+    }
+   ]
+  },
+  "ngnPerUsd": 1400
+ }
+}

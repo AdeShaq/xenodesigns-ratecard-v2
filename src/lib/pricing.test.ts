@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_CATALOG } from '../data/catalog';
 import { computeTotals } from './pricing';
-import type { OrderLine } from './types';
+import type { Category, OrderLine } from './types';
+
+// Fixed prices, so editing the real ones never breaks these.
+const DEFAULT_CATALOG: Category[] = [{ id: 'c', title: 'C', intro: '', services: [
+  { id: 'poster', name: 'Poster', pitch: '', priceNGN: [20000, 50000] },
+  { id: 'carousel-design', name: 'Slide', pitch: '', priceNGN: 15000 },
+  { id: 'custom-plus', name: 'Custom', pitch: '', priceNGN: [150000, 350000], options: [{ id: 'custom-graphic-option', label: 'Graphic', priceAdjustmentNGN: [25000, 60000] }] },
+] }];
 
 const line = (serviceId: string, quantity = 1, extra: Partial<OrderLine> = {}): OrderLine => ({
   serviceId, quantity, optionIds: [], note: '', ...extra,

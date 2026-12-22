@@ -9,6 +9,7 @@ import OrderDrawer from '../catalog/OrderDrawer';
 import Checkout from '../checkout/Checkout';
 import CategoryPage from './CategoryPage';
 import HomePage from './HomePage';
+import TermsPage from './TermsPage';
 import TrackPage from './TrackPage';
 
 /** The frame around every public page: navigation, order bar and checkout stay put while pages change. */
@@ -34,13 +35,15 @@ export default function SiteLayout({ route, onReopenGate }: { route: Exclude<Rou
         {route.page === 'home' && <HomePage />}
         {route.page === 'track' && <TrackPage track={route.track} />}
         {route.page === 'category' && <CategoryPage id={route.id} />}
+        {route.page === 'terms' && <TermsPage />}
         {route.page === 'faq' && <div className="pt-16"><Faq asPage /><FinalCta /></div>}
       </main>
 
       {/* Room for the order bar only while it is on screen. */}
       <footer className={`mx-auto flex w-full max-w-7xl flex-wrap justify-between gap-4 border-t border-line px-5 pt-6 text-sm text-mist sm:px-8 ${totals.itemCount ? 'pb-28' : 'pb-6'}`}>
         <p className="max-w-xl">© {new Date().getFullYear()} XENODESIGNS. Prices are estimates. We agree the final price with you before any work starts.</p>
-        <div className="flex gap-5">
+        <div className="flex flex-wrap gap-5">
+          <a className="hover:text-snow" href="#/terms">Terms and privacy</a>
           <a className="hover:text-snow" href={contact.portfolio} target="_blank" rel="noreferrer">Portfolio</a>
           <a className="hover:text-snow" href={contact.instagramLink} target="_blank" rel="noreferrer">Instagram</a>
           <a className="hover:text-snow" href={`mailto:${contact.email}`}>Email</a>

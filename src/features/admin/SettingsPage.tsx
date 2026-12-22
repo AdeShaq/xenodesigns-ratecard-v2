@@ -1,5 +1,6 @@
 import type { SiteContent } from '../../data/site';
 import { PageTitle } from './Dashboard';
+import OrderEmails from './OrderEmails';
 import { Area, Field, NumberField, Panel, replaceAt, type Draft } from './fields';
 
 export default function SettingsPage({ draft: d, edit }: Draft<SiteContent>) {
@@ -21,6 +22,7 @@ export default function SettingsPage({ draft: d, edit }: Draft<SiteContent>) {
           </div>
         </Panel>
         <div className="grid gap-4">
+          <OrderEmails />
           <Panel title="Exchange rate" hint="Every dollar figure on the site and invoice uses this.">
             <NumberField label="Naira for 1 US dollar" step="any" value={d.ngnPerUsd} onChange={ngnPerUsd => edit(c => ({ ...c, ngnPerUsd }))} />
           </Panel>

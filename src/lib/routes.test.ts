@@ -23,8 +23,9 @@ describe('content saved before doors existed', () => {
 
 describe('picksFrom', () => {
   it('uses badges until something is switched on', () => {
-    expect(picksFrom(DEFAULT_CATALOG).map(p => p.service.name)).toContain('Signature');
-    const one = DEFAULT_CATALOG.map(c => ({ ...c, services: c.services.map(s => (s.id === 'poster' ? { ...s, featured: true } : s)) }));
+    const plain = DEFAULT_CATALOG.map(c => ({ ...c, services: c.services.map(({ featured: _, ...s }) => s) }));
+    expect(picksFrom(plain).map(p => p.service.name)).toContain('Signature');
+    const one = plain.map(c => ({ ...c, services: c.services.map(s => (s.id === 'poster' ? { ...s, featured: true } : s)) }));
     expect(picksFrom(one).map(p => p.service.id)).toEqual(['poster']);
   });
 });

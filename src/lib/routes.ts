@@ -1,7 +1,7 @@
 import type { Category, Service, Track } from './types';
 
 export type Route =
-  | { page: 'home' | 'faq' }
+  | { page: 'home' | 'faq' | 'terms' }
   | { page: 'track'; track: Track }
   | { page: 'category'; id: string }
   | { page: 'admin'; path: string };
@@ -12,7 +12,7 @@ export function parseRoute(hash: string): Route {
   if (first === 'design') return { page: 'track', track: 'design' };
   if (first === 'development') return { page: 'track', track: 'dev' };
   if (first === 'services' && second) return { page: 'category', id: decodeURIComponent(second) };
-  if (first === 'faq') return { page: 'faq' };
+  if (first === 'faq' || first === 'terms') return { page: first };
   return { page: 'home' };
 }
 

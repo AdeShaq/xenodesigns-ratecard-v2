@@ -31,7 +31,7 @@ export default function App() {
   const titleOf = useCallback((r: Route) => {
     if (r.page === 'track') return site.tracks[r.track].name;
     if (r.page === 'category') return catalog.find(c => c.id === r.id)?.title ?? 'XENODESIGNS';
-    return r.page === 'faq' ? 'Questions' : 'XENODESIGNS';
+    return r.page === 'faq' ? 'Questions' : r.page === 'terms' ? 'Terms' : 'XENODESIGNS';
   }, [catalog, site.tracks]);
 
   const swap = useCallback(() => {

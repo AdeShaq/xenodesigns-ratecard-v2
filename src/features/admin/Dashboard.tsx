@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { DashboardSquare01Icon, Invoice01Icon, LinkSquare02Icon, Logout01Icon, PackageIcon, Settings01Icon, TextFontIcon, UserAccountIcon, WorkHistoryIcon } from '@hugeicons/core-free-icons';
+import { DashboardSquare01Icon, File01Icon, Image01Icon, Invoice01Icon, LinkSquare02Icon, Logout01Icon, PackageIcon, Settings01Icon, TextFontIcon, UserAccountIcon, WorkHistoryIcon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
 import type { SiteContent } from '../../data/site';
 import { tidyCatalog } from '../../lib/content';
@@ -12,14 +12,18 @@ import { useDraft } from './fields';
 import HistoryPage from './HistoryPage';
 import HomePage from './HomePage';
 import OrdersPage from './OrdersPage';
+import ProofPage from './ProofPage';
 import ServicesPage from './ServicesPage';
 import SettingsPage from './SettingsPage';
+import TermsEditor from './TermsEditor';
 
 const PAGES = [
   ['', 'Home', DashboardSquare01Icon],
   ['orders', 'Orders', Invoice01Icon],
   ['services', 'Services', PackageIcon],
+  ['proof', 'Work and reviews', Image01Icon],
   ['content', 'Page text', TextFontIcon],
+  ['terms', 'Terms', File01Icon],
   ['settings', 'Settings', Settings01Icon],
   ['history', 'History', WorkHistoryIcon],
   ['account', 'Account', UserAccountIcon],
@@ -107,6 +111,8 @@ function Workspace({ path, onSignOut }: { path: string; onSignOut: () => void })
         {page === 'orders' && <OrdersPage {...orderProps} />}
         {page === 'services' && <ServicesPage {...catalog} />}
         {page === 'content' && <ContentPage {...text} />}
+        {page === 'proof' && <ProofPage {...text} />}
+        {page === 'terms' && <TermsEditor {...text} />}
         {page === 'settings' && <SettingsPage {...text} />}
         {page === 'history' && <HistoryPage catalog={catalog} site={text} />}
         {page === 'account' && <AccountPage onSignOut={onSignOut} />}

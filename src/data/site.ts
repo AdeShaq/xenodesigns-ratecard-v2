@@ -18,6 +18,12 @@ export interface SiteContent {
   };
   payment: { share: number; when: string }[];
   invoice: { tagline: string; note: string; thanks: string };
+  /** Real quotes from clients. `section` is a category id, or empty for anywhere. */
+  reviews: { name: string; role: string; quote: string; section: string }[];
+  work: { title: string; kind: string; image: string; link: string; section: string }[];
+  proof: { workHeading: string; reviewsHeading: string };
+  /** `updated` is stored with each order, so it is always clear which version a client accepted. */
+  terms: { updated: string; intro: string; sections: { title: string; text: string }[]; privacy: { title: string; text: string }[] };
   /** Naira per 1 US dollar. Every dollar figure is worked out from this. */
   ngnPerUsd: number;
 }
@@ -54,7 +60,7 @@ export const DEFAULT_SITE: SiteContent = {
     },
   },
   picks: {
-    heading: 'Most picked and recommended',
+    heading: 'Recommended places to start',
     intro: 'Not sure where to start? These are the ones we point most people to.',
   },
   overview: {
@@ -62,23 +68,24 @@ export const DEFAULT_SITE: SiteContent = {
     intro: 'Open a page to see what is included, how long it takes and what it is likely to cost.',
   },
   faq: [
-    { q: 'Are these prices final?', a: 'They are our real starting prices. Where you see a range, the final figure depends on scope, and we agree it with you before any work starts. Nothing is added later without your okay.' },
-    { q: 'How does payment work?', a: '60% to start and 40% when the work is done, before final files are handed over.' },
-    { q: 'What files do I get?', a: 'Everything you need to use your brand anywhere: PNG and SVG for the web, PDF for print, and source files where the package includes them. You own the final designs.' },
-    { q: "What if I don't like the first draft?", a: 'Every package includes rounds of changes, and Flagship has unlimited. We start from your references, so first drafts usually land close.' },
+    { q: 'Are these prices final?', a: 'They are estimates. The final price depends on scope, and we agree it with you in writing before any work starts. Nothing is added later without your okay.' },
+    { q: 'How does payment work?', a: '60% to start and 40% when the work is approved, before the final files or live site are handed over.' },
+    { q: 'What files do I get?', a: 'Once the balance is paid you get the finished, ready-to-use files listed in your package. Editable source files, working files and website source code are not included. If you need them, ask before we start: it is agreed in writing and may cost extra.' },
+    { q: 'Who owns the work?', a: 'You own the final approved design once it is paid for in full. We stay its creator, so we may show it in our portfolio, on social media and when pitching for other work. If your project has to stay private, tell us before we start and we will agree that in writing.' },
+    { q: "What if I don't like the first draft?", a: 'Each package lists its rounds of changes. Unlimited changes on Flagship means changes within the brief we agreed. A new direction or new items are quoted separately.' },
     { q: "Can you do something that isn't listed?", a: 'Yes. Add the nearest service and leave a note, or message us. Items with notes are priced with you directly.' },
-    { q: 'How fast can you start?', a: 'As soon as the deposit and your brief are in. Timelines on each package count from the day we receive your brief.' },
+    { q: 'How fast can you start?', a: 'As soon as the deposit and your full brief are in. Delivery times are counted from that day, and waiting for feedback or content adds to them.' },
   ],
   cta: {
     heading: 'Your next customer is judging your brand right now.',
-    text: 'Pick a package today and have it in hand within two weeks.',
+    text: 'Choose what you need and get your estimate in under a minute.',
   },
   contact: {
     whatsappDisplay: '+234 902 366 0519',
     whatsappLink: 'https://wa.me/2349023660519',
     email: 'xenodesigns1@gmail.com',
     instagramLink: 'https://www.instagram.com/xeno.dsgns',
-    portfolio: 'https://xenodesigns-agency.vercel.app',
+    portfolio: 'https://xenodesigns-portfolio.vercel.app/',
   },
   payment: [
     { share: 60, when: 'upfront, to begin the project' },
@@ -86,10 +93,59 @@ export const DEFAULT_SITE: SiteContent = {
   ],
   invoice: {
     tagline: 'Design and development studio',
-    note: 'This is an estimate. We confirm the final price after a short consultation. Third-party costs such as domains or stock assets may be extra.',
+    note: 'This is an estimate, not a contract or a bill. We confirm the final price in writing before work starts. Third-party costs such as domains or stock assets may be extra. Our terms apply.',
     thanks: 'Thank you for choosing XENODESIGNS.',
   },
-  ngnPerUsd: 1539.79,
+  reviews: [
+    { name: "Ms. Vida", role: "Host of FujiVibe", section: "graphics", quote: "Working with Xeno on the FujiVibe flyers was easy from start to finish. He understood what my team had in mind straight away, and the back-and-forth was smooth. The final flyers came out better than we expected: professional, and exactly the vibe we wanted for the party. A real pleasure to work with." },
+    { name: "David", role: "Deevah, corporate wear", section: "clothing", quote: "I was just starting my clothing brand and needed a designer who could understand my vision and bring it to life. Reaching out to Xeno was the right call. The detail and quality blew me away, and what really made the difference was how clear everything was: my manufacturer followed the designs exactly, so the final pieces came out right. We'll definitely be working together again." },
+    { name: "Mosimiloluwa Asaolu", role: "Host, Aspire 360", section: "brand", quote: "For our three-day career event at the university, I needed someone to design all the packaging: gift bags, certificates, jotters and pamphlets. Shadrach made the whole process easy. Everything looked clean and consistent and gave the event a polished, professional feel. It took a huge weight off my shoulders. Thank you, Xeno!" },
+    { name: "Ewyse", role: "Afrobeats artist, Ibinabo", section: "graphics", quote: "When I needed a cover for my single, I went with Xeno, and he nailed the vibe I was going for. He was patient while we tweaked the design, and the final cover was exactly what the track needed. It looks expensive. I'm definitely working with him again." },
+    { name: "Oso", role: "REP, fashion brand", section: "clothing", quote: "His designs captured exactly the style we were after, and his quick turnaround kept our production deadlines stress-free. He understands what a fashion brand needs. Highly recommend." },
+    { name: "Ms. Daniella", role: "Kingdom Wealth Forum", section: "graphics", quote: "Someone who'd seen Shadrach's work on social media told me I had to try him for our event materials, and I'm glad I did. He designed all our posters and flyers, and they were a real upgrade: professional, clear, and they helped us pull a crowd. No regrets at all." },
+    { name: "Dapo", role: "UNL, fashion brand", section: "clothing", quote: "I needed designs that understood Nigerian street culture but still felt globally polished, and Shadrach delivered. He's sharp, explains his thinking clearly, and the mockups and graphics lifted the whole brand. If you want design that speaks to the culture, he's your guy." },
+  ],
+  work: [
+    { title: "Ibinabo", kind: "Single cover", section: "graphics", link: '', image: "https://res.cloudinary.com/dta4rqdyc/image/upload/f_auto,q_auto,c_limit,w_900/v1758829744/IBINABO_igzdcf.png" },
+    { title: "REP", kind: "Jersey design", section: "clothing", link: '', image: "https://res.cloudinary.com/dta4rqdyc/image/upload/f_auto,q_auto,c_limit,w_900/v1758898318/MAIN_VLUE_FRONT_bvoew2.png" },
+    { title: "Aspire 360", kind: "Event packaging", section: "brand", link: '', image: "https://res.cloudinary.com/dta4rqdyc/image/upload/f_auto,q_auto,c_limit,w_900/v1758830185/BAG-1_jgqkw7.png" },
+    { title: "Drug Consult", kind: "Pharmacy store demo", section: "web", link: '', image: "/work/drug-consult.webp" },
+    { title: "Radiant", kind: "Church convention poster", section: "graphics", link: '', image: "https://res.cloudinary.com/dta4rqdyc/image/upload/f_auto,q_auto,c_limit,w_900/v1758829879/radiant_gtlhrz.png" },
+    { title: "Enigma", kind: "Streetwear graphic", section: "clothing", link: '', image: "https://res.cloudinary.com/dta4rqdyc/image/upload/f_auto,q_auto,c_limit,w_900/v1758830686/enigma_j9cvh8.png" },
+    { title: "Nife", kind: "Portfolio website", section: "web", link: '', image: "/work/nife.webp" },
+    { title: "30 Days of Glory", kind: "Church poster", section: "graphics", link: '', image: "https://res.cloudinary.com/dta4rqdyc/image/upload/f_auto,q_auto,c_limit,w_900/v1758829630/AD1-copy_ja33md.png" },
+    { title: "Deevah", kind: "Polo tech pack", section: "clothing", link: '', image: "https://res.cloudinary.com/dta4rqdyc/image/upload/f_auto,q_auto,c_limit,w_900/v1758830467/DEEVAH-2_ctg6tq.png" },
+    { title: "FujiVibe", kind: "Party flyer", section: "graphics", link: '', image: "https://res.cloudinary.com/dta4rqdyc/image/upload/f_auto,q_auto,c_limit,w_900/v1758829250/FJV1-main4_tv9f0r.png" },
+  ],
+  proof: { workHeading: 'Work we have done', reviewsHeading: 'What clients say' },
+  terms: {
+    updated: '22 December 2026',
+    intro: 'Plain rules that keep both of us safe. Please read them before you order.',
+    sections: [
+      { title: "Who we are and what this covers", text: "These terms are between you, the client, and Shadrach Adejare trading as XENODESIGNS (\"we\", \"us\"), based in Lagos, Nigeria. They apply to every service on this site and to any other work we agree to do for you. If we both sign a separate agreement for a project, that agreement wins where the two differ." },
+      { title: "Estimates and orders", text: "Prices on this site are estimates. Sending an order or getting an invoice from this site does not create a contract and does not oblige either of us to go ahead. Work is agreed only when we confirm the scope and final price with you in writing (WhatsApp and email count) and your deposit has been received. We may decline any order." },
+      { title: "Payment", text: "The deposit and balance shown on your invoice apply unless we agree otherwise in writing. The balance is due when you approve the work and before we hand over final files or put a site live on your domain. Third-party costs such as domains, hosting, fonts, stock images and printing are yours. If a payment is late we may pause work, withhold files or take unpaid work offline until it is settled." },
+      { title: "What we need from you", text: "You agree to give us a clear brief, content and feedback on time, and to name one person who can approve the work. You confirm that you have the right to use everything you give us, including logos, photos, text, names and faces, and you will cover us for any claim that arises because you did not. Check every proof carefully: once you approve it, spelling, prices, dates, sizes and other details in it are your responsibility, including after printing or production." },
+      { title: "Changes and extra work", text: "Your package includes the rounds of changes listed. A round is one set of changes sent together. \"Unlimited\" changes means changes within the agreed brief, for up to 30 days after the first draft. A new direction, new items or changes after approval are extra work, quoted before we do it." },
+      { title: "Timelines and approval", text: "Delivery times are estimates counted from the day we have both your deposit and full brief. Late content or feedback moves the date. If we do not hear from you for 14 days we may pause the project, and after 60 days we may close it and charge for the work done. If you use the work, or do not reply within 7 days of us sending the final version and reminding you, it counts as approved." },
+      { title: "Files and handover", text: "After full payment you receive the finished, ready-to-use files listed in your package. Editable source files, working files, unused ideas and website source code are not included. We hand them over only if you ask and we agree to it in writing, and we may charge for it. Keep your own copies: we are not required to store files after handover." },
+      { title: "Who owns the work", text: "Until you have paid in full, all rights in the work stay with us and you may not use it. Once you have paid in full, we assign to you the rights in the final design you approved, for the use it was made for. We keep the rights in everything else: drafts and unused concepts, source and working files, and our own tools, templates, methods and reusable code, which you may use only as part of the finished work. Fonts, stock and open-source items stay under their own licences. This section is our written agreement on copyright for every project." },
+      { title: "Our right to show the work", text: "We remain the creator of the work. You give us permanent, free permission to show and describe it, with your name and logo, in our portfolio, CV, website, social media, case studies, competitions and pitches, once it is public or 30 days after handover, whichever comes first. This continues after you own the design and after our work together ends. We will not share your confidential information. If a project must stay private, tell us before we start: it applies only if we agree to it in writing." },
+      { title: "Websites and code", text: "After launch we fix faults in what we built, free, for 14 days. That does not cover new features, changes made by you or others, or problems caused by hosting, plugins or outside services. After that, maintenance is separate. You are responsible for your content, your legal pages, your passwords and renewing your domain and hosting. No website is free of downtime or fully secure, and we do not promise rankings, sales or other results." },
+      { title: "Originality and trademarks", text: "We create original work and do not knowingly copy anyone. We do not carry out trademark searches or registration. Before you rely on a name or logo, have it checked and registered yourself." },
+      { title: "Cancelling and refunds", text: "You may cancel at any time by telling us in writing. You pay for the work done up to that point, and the deposit counts towards it. If the work done is worth less than your deposit, we refund the difference. If we cancel for a reason that is not your fault, we refund the part of your payment that covers work not done. Money already spent on third parties for you is not refundable. We may stop work and keep payment for work done if you ask for something unlawful, abuse us, or seriously break these terms." },
+      { title: "Limits on what we are responsible for", text: "We do our work with reasonable skill and care. We are not responsible for indirect losses such as lost profit, sales, data or reputation, or for delays outside our control, such as power, internet or third-party failures and illness. The most we will pay for any claim is the amount you paid us for that project. Nothing in these terms removes rights that Nigerian law does not allow to be removed, including your rights as a consumer." },
+      { title: "If something goes wrong", text: "Tell us first and give us 14 days to put it right. If we cannot agree, we will both try mediation in Lagos before going to court. Nigerian law applies, and the courts of Lagos State will hear any dispute." },
+      { title: "Changes to these terms", text: "We may update these terms. The version you accepted when you placed your order is the one that applies to that order. If one part cannot be enforced, the rest still stands." },
+    ],
+    privacy: [
+      { title: "What we collect and why", text: "When you get an invoice we store your name, email, company and WhatsApp number if you give them, your order and notes, and the terms you accepted. We use this to reply, prepare your quote, do the work, keep business records and deal with disputes. We do not sell it or use it for advertising." },
+      { title: "Who can see it", text: "Only the studio. It is stored with Supabase (servers in London), the site runs on Vercel, and order alerts are sent through Resend. If you contact us on WhatsApp or by email, those companies handle your message too. These services may process data outside Nigeria." },
+      { title: "On your device", text: "Your browser keeps your current order and the latest prices so the page works when you come back. There are no advertising or tracking cookies." },
+      { title: "How long, and your rights", text: "We keep orders for up to six years for accounts and disputes, and delete enquiries that go nowhere sooner on request. You can ask to see, correct or delete your details by emailing us. You can also complain to the Nigeria Data Protection Commission." },
+    ],
+  },
+  ngnPerUsd: 1400,
 };
 
 /** Picking any of these prompts for hosting in the order. */

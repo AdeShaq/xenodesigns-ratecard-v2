@@ -24,7 +24,7 @@ Most client conversations used to start with "What do you do?" and "How much doe
 - **A short FAQ** that answers the usual questions before you ask them.
 
 **For the studio**
-- A private admin for the owner: an orders inbox with statuses and notes, a package editor with live preview, page text, settings and version history. Published changes appear on the live site straight away, even on pages already open.
+- A private admin for the owner: an orders inbox with statuses and notes, a package editor with live preview, work samples and reviews, terms, page text, settings and version history. New orders can also arrive by email. Published changes appear on the live site straight away, even on pages already open.
 - A quote mode to set agreed prices for a specific client.
 
 **How it feels**

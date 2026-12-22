@@ -35,10 +35,12 @@ export interface Order {
   pending_count: number;
   admin_note: string;
   created_at: string;
+  terms_accepted_at: string | null;
+  terms: { updated?: string } | null;
 }
 
 /** Sends the order to the studio's inbox. Same id = same order, so going back to fix a detail doesn't duplicate it. */
-export async function submitOrder(id: string, number: string, client: ClientInfo, totals: Totals, isQuote: boolean) {
+export async function submitOrder(id: string, number: string, client: ClientInfo, totals: Totals, isQuote: boolean, accepted: boolean) {
   const lines: SavedLine[] = totals.lines.map(l => ({
     name: l.service.tier ? `${l.service.name} package` : l.service.name,
     quantity: l.line.quantity,
@@ -50,7 +52,7 @@ export async function submitOrder(id: string, number: string, client: ClientInfo
   const { error } = await (await getSupabase()).rpc('submit_order', {
     p_id: id,
     p_order: {
-      number, is_quote: isQuote, client_name: client.name, company: client.company, email: client.email, phone: client.phone,
+      number, is_quote: isQuote, accepted, client_name: client.name, company: client.company, email: client.email, phone: client.phone,
       lines, total_ngn: totals.ngn, max_ngn: totals.ngnMax, pending_count: totals.pendingCount,
     },
   });

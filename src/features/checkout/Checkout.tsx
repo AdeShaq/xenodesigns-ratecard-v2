@@ -21,23 +21,25 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
   const [busy, setBusy] = useState<string | null>(null);
   const [status, setStatus] = useState('');
   const [sent, setSent] = useState(false);
+  const [accepted, setAccepted] = useState(false);
 
   // New checkout = new invoice number; it stays fixed while the dialog is open.
   useEffect(() => {
-    if (open) { setStep(0); setSent(false); setMeta({ id: crypto.randomUUID(), number: makeInvoiceNumber(), date: new Date() }); setStatus(''); }
+    if (open) { setStep(0); setSent(false); setAccepted(false); setMeta({ id: crypto.randomUUID(), number: makeInvoiceNumber(), date: new Date() }); setStatus(''); }
   }, [open]);
 
   const errors = {
     name: client.name.trim() ? '' : 'Add your name so we know who to reply to.',
     email: emailOk(client.email) ? '' : 'Enter an email like name@example.com.',
   };
-  const detailsOk = !errors.name && !errors.email;
+  // A quote is filled in by the studio, so there is no client on screen to accept anything.
+  const detailsOk = !errors.name && !errors.email && (accepted || quoteMode);
   const file = `${meta.number}`;
   const invoiceRef = useRef<HTMLDivElement>(null);
 
   // Never blocks the invoice: if this fails it is tried again when they send or download it.
   const record = async () => {
-    try { await submitOrder(meta.id, meta.number, client, totals, quoteMode); setSent(true); } catch { setSent(false); }
+    try { await submitOrder(meta.id, meta.number, client, totals, quoteMode, accepted); setSent(true); } catch { setSent(false); }
   };
 
   const run = async (label: string, fn: () => Promise<void>) => {
@@ -56,6 +58,7 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
       if (l.line.note.trim()) m += `   Brief: ${l.line.note.trim()}\n`;
     }
     m += `\n${quoteMode ? 'Total' : totals.pendingCount ? 'Estimated subtotal' : 'Estimated total'}: ${ngn(totals.ngn)}\nEmail: ${client.email.trim()}`;
+    if (accepted) m += `\nI accepted the terms (version ${site.terms.updated}).`;
     return m;
   };
 
@@ -136,6 +139,15 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
             {!quoteMode && <p className="mt-2">This is an estimate, not a bill. We agree the final price with you before any work starts, then it is {site.payment.map(p => `${p.share}% ${p.when}`).join(' and ')}.</p>}
             {totals.pendingCount > 0 && <p className="mt-2 text-sky">{totals.pendingCount} item{totals.pendingCount > 1 ? 's' : ''} with a note will be priced with you.</p>}
           </div>
+          {!quoteMode && (
+            <div>
+              <label className="flex cursor-pointer items-start gap-3">
+                <input type="checkbox" className="mt-1 size-5 shrink-0 accent-[var(--color-bright)]" checked={accepted} aria-invalid={touched && !accepted} onChange={e => setAccepted(e.target.checked)} />
+                <span>I have read and accept the <a className="underline underline-offset-4" href="#/terms" target="_blank" rel="noreferrer">terms and privacy notice</a>.</span>
+              </label>
+              {touched && !accepted && <p className="mt-1 text-sm text-alert" role="alert">Accept the terms to get your invoice.</p>}
+            </div>
+          )}
           <button type="submit" className="btn btn-accent w-full py-4 text-base">Show my invoice</button>
           <p className="text-center text-sm text-mist">No payment now. We keep these details to follow up, and only the studio sees them.</p>
         </form>

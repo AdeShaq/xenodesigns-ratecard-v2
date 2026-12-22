@@ -2,6 +2,7 @@ import { categoryHref, trackHref, trackOf } from '../../lib/routes';
 import { useStore } from '../../lib/store';
 import Faq from '../catalog/Faq';
 import PageHeader from './PageHeader';
+import { Reviews, Work } from './Proof';
 import { CategoryBody, Wrap } from './sections';
 
 export default function CategoryPage({ id }: { id: string }) {
@@ -21,6 +22,8 @@ export default function CategoryPage({ id }: { id: string }) {
         )}
       </PageHeader>
       <CategoryBody category={c} />
+      <Work sections={[c.id]} />
+      <Reviews sections={[c.id]} max={3} />
       {next && next.id !== id && (
         <Wrap className="pt-16">
           <a href={categoryHref(next.id)} className="card flex flex-wrap items-center justify-between gap-4 p-6 transition-colors hover:border-bright sm:p-8">

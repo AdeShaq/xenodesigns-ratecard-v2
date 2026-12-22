@@ -1,6 +1,7 @@
 import type { Track } from '../../lib/types';
 import Faq from '../catalog/Faq';
 import PageHeader from './PageHeader';
+import { Reviews, Work } from './Proof';
 import { CategoryBody, CategoryCards, Picks, useTrack, Wrap } from './sections';
 
 /** The room behind a door. One category shows its services directly; several show picks, then a way into each. */
@@ -23,6 +24,8 @@ export default function TrackPage({ track }: { track: Track }) {
           </section>
         </>
       )}
+      <Work sections={categories.map(c => c.id)} />
+      <Reviews sections={categories.map(c => c.id)} max={3} />
       {other.categories.length > 0 && (
         <Wrap className="pt-16">
           <a href={other.href} className="card flex flex-wrap items-center justify-between gap-4 p-6 transition-colors hover:border-bright sm:p-8">

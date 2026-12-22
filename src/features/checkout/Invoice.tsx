@@ -97,7 +97,7 @@ const Invoice = forwardRef<HTMLDivElement, Props>(({ client, number, date, compa
       </section>
 
       <footer className={`mt-8 flex flex-wrap justify-between gap-x-6 gap-y-1 border-t border-ink-faint py-5 text-sm text-ink-soft ${pad}`}>
-        <p>{invoice.thanks}</p>
+        <p>{invoice.thanks} Terms: xenodesigns-ratecard-v2.vercel.app/#/terms</p>
         <p>{contact.portfolio.replace(/^https?:\/\//, '')}</p>
       </footer>
     </div>
