@@ -12,10 +12,12 @@ interface DialogProps {
   /** 'sheet' slides up from the bottom (mobile order), 'drawer' from the right (checkout). */
   variant?: 'drawer' | 'sheet';
   wide?: boolean;
+  /** Stays pinned at the bottom while the content scrolls. */
+  footer?: ReactNode;
 }
 
 /** Accessible dialog: Escape closes, focus moves in and returns, Tab stays inside, page scroll locks. */
-export default function Dialog({ open, onClose, title, children, variant = 'drawer', wide }: DialogProps) {
+export default function Dialog({ open, onClose, title, children, variant = 'drawer', wide, footer }: DialogProps) {
   const panel = useRef<HTMLDivElement>(null);
   const scrim = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose);
@@ -60,7 +62,7 @@ export default function Dialog({ open, onClose, title, children, variant = 'draw
   if (!open) return null;
   const pos =
     variant === 'drawer'
-      ? `right-0 top-0 h-dvh w-full ${wide ? 'sm:max-w-3xl' : 'sm:max-w-lg'}`
+      ? `right-0 top-0 h-dvh w-full ${wide ? 'sm:max-w-[850px]' : 'sm:max-w-lg'}`
       : 'bottom-0 inset-x-0 max-h-[90dvh] rounded-t-3xl';
 
   return createPortal(
@@ -81,6 +83,7 @@ export default function Dialog({ open, onClose, title, children, variant = 'draw
           </button>
         </div>
         <div className="flex-1 overflow-y-auto overscroll-contain px-6 pb-6" data-lenis-prevent>{children}</div>
+        {footer && <div className="shrink-0 border-t border-line px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">{footer}</div>}
       </div>
     </div>,
     document.body,

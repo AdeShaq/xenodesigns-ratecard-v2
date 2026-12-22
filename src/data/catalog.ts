@@ -1,11 +1,6 @@
 import type { Category } from '../lib/types';
 
-/**
- * Default catalog. Bump CATALOG_VERSION whenever prices or services change:
- * browsers holding an older admin-edited copy are told a newer default exists.
- */
-export const CATALOG_VERSION = '2026.12-b';
-
+/** Starting catalog, shown until the database answers. The live one is edited at /#/admin. */
 export const DEFAULT_CATALOG: Category[] = [
   {
     id: 'brand',

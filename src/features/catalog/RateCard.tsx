@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import AnimatedContent from '../../components/reactbits/AnimatedContent';
-import { CONTACT } from '../../data/contact';
 import { useStore } from '../../lib/store';
 import Checkout from '../checkout/Checkout';
 import Faq from './Faq';
@@ -15,14 +14,14 @@ import ServiceCard from './ServiceCard';
 import Steps from './Steps';
 
 export default function RateCard() {
-  const { catalog, quoteMode, setQuoteMode, dispatch } = useStore();
+  const { catalog, site: { contact }, totals, quoteMode, setQuoteMode, dispatch } = useStore();
   const [drawer, setDrawer] = useState(false);
   const [checkout, setCheckout] = useState(false);
 
   return (
     <div className="relative min-h-dvh overflow-x-clip">
       {quoteMode && (
-        <div className="relative z-50 bg-pink text-night text-sm">
+        <div className="relative z-50 bg-accent text-white text-sm">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-2.5 sm:px-8">
             <p className="font-medium">Quote mode: set agreed prices in the order panel. Notes don't hold prices back.</p>
             <button className="underline underline-offset-4" onClick={() => { setQuoteMode(false); dispatch({ type: 'clear' }); }}>Leave quote mode and clear</button>
@@ -63,16 +62,17 @@ export default function RateCard() {
       <Faq />
       <FinalCta />
 
-      <footer className="mx-auto flex max-w-7xl flex-wrap justify-between gap-4 border-t border-line px-5 py-8 pb-28 text-sm text-mist sm:px-8">
+      {/* Room for the order bar only while it is on screen. */}
+      <footer className={`mx-auto flex max-w-7xl flex-wrap justify-between gap-4 border-t border-line px-5 pt-6 text-sm text-mist sm:px-8 ${totals.itemCount ? 'pb-28' : 'pb-6'}`}>
         <p>© {new Date().getFullYear()} XENODESIGNS. Prices in naira; dollar figures are a guide.</p>
         <div className="flex gap-5">
-          <a className="hover:text-snow" href={CONTACT.portfolio} target="_blank" rel="noreferrer">Portfolio</a>
-          <a className="hover:text-snow" href={CONTACT.instagramLink} target="_blank" rel="noreferrer">Instagram</a>
-          <a className="hover:text-snow" href={`mailto:${CONTACT.email}`}>Email</a>
+          <a className="hover:text-snow" href={contact.portfolio} target="_blank" rel="noreferrer">Portfolio</a>
+          <a className="hover:text-snow" href={contact.instagramLink} target="_blank" rel="noreferrer">Instagram</a>
+          <a className="hover:text-snow" href={`mailto:${contact.email}`}>Email</a>
         </div>
       </footer>
 
-      <OrderDock onOpen={() => setDrawer(true)} />
+      <OrderDock onOpen={() => setDrawer(true)} onInvoice={() => setCheckout(true)} />
       <OrderDrawer open={drawer} onClose={() => setDrawer(false)} onCheckout={() => { setDrawer(false); setCheckout(true); }} />
       <Checkout open={checkout} onClose={() => setCheckout(false)} />
     </div>

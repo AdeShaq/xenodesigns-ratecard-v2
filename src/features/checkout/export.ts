@@ -19,7 +19,7 @@ export function download(href: string, filename: string) {
 export async function savePdf(node: HTMLElement, filename: string) {
   const [{ jsPDF }, dataUrl] = await Promise.all([import('jspdf'), renderPng(node)]);
   const w = node.offsetWidth, h = node.offsetHeight;
-  const pdf = new jsPDF({ unit: 'px', format: [w, h], orientation: h >= w ? 'p' : 'l', hotfixes: ['px_scaling'] });
+  const pdf = new jsPDF({ unit: 'px', format: [w, h], orientation: h >= w ? 'p' : 'l', hotfixes: ['px_scaling'], compress: true });
   pdf.addImage(dataUrl, 'PNG', 0, 0, w, h);
   pdf.save(filename);
 }

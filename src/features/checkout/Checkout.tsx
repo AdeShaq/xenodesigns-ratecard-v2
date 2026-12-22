@@ -1,6 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Dialog from '../../components/ui/Dialog';
-import { CONTACT } from '../../data/contact';
 import { ngn } from '../../lib/money';
 import { makeInvoiceNumber } from '../../lib/pricing';
 import { useStore } from '../../lib/store';
@@ -12,7 +11,8 @@ const STEPS = ['Check', 'Your details', 'Invoice'] as const;
 const emailOk = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim());
 
 export default function Checkout({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { totals, quoteMode } = useStore();
+  const { totals, quoteMode, site } = useStore();
+  const phone = usePhone();
   const [step, setStep] = useState(quoteMode ? 1 : 0);
   const [agreed, setAgreed] = useState(false);
   const [client, setClient] = useState<ClientInfo>({ name: '', company: '', email: '' });
@@ -60,16 +60,27 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
       try { await navigator.share({ files: [f], text: message() }); return; } catch { /* cancelled: fall through */ }
     }
     download(URL.createObjectURL(blob), `${file}.png`);
-    window.open(`${CONTACT.whatsappLink}?text=${encodeURIComponent(message())}`, '_blank', 'noopener');
+    window.open(`${site.contact.whatsappLink}?text=${encodeURIComponent(message())}`, '_blank', 'noopener');
     setStatus('Invoice image saved. Attach it to the WhatsApp chat that just opened.');
   });
 
   return (
-    <Dialog open={open} onClose={onClose} title="Get your invoice" wide={step === 2}>
+    <Dialog open={open} onClose={onClose} title={step === 2 ? 'Your invoice' : 'Get your invoice'} wide={step === 2}
+      footer={step === 2 && (
+        <>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-[1fr_auto_auto_auto]">
+            <button className="btn btn-accent col-span-2 sm:col-span-1" disabled={!!busy} onClick={sendWhatsApp}>{busy === 'wa' ? 'Preparing…' : 'Send on WhatsApp'}</button>
+            <button className="btn btn-ghost" disabled={!!busy} onClick={() => run('pdf', () => savePdf(invoiceRef.current!, `${file}.pdf`))}>{busy === 'pdf' ? 'Saving…' : 'PDF'}</button>
+            <button className="btn btn-ghost" disabled={!!busy} onClick={() => run('png', async () => download(await renderPng(invoiceRef.current!), `${file}.png`))}>{busy === 'png' ? 'Saving…' : 'Image'}</button>
+            <button className="btn col-span-2 !py-1 text-sm text-mist underline underline-offset-4 sm:col-span-1" onClick={() => setStep(1)}>Edit details</button>
+          </div>
+          <p className={`text-sm text-mist ${status ? 'mt-2' : ''}`} role="status">{status}</p>
+        </>
+      )}>
       <ol className="flex gap-2 mb-6" aria-label="Steps">
         {STEPS.map((s, i) => (
           (!quoteMode || i > 0) && (
-            <li key={s} className={`flex-1 border-t-[3px] pt-2 text-sm ${i <= step ? 'border-pink text-snow' : 'border-ink-faint text-mist'}`} aria-current={i === step ? 'step' : undefined}>
+            <li key={s} className={`flex-1 border-t-[3px] pt-2 text-sm ${i <= step ? 'border-bright text-snow' : 'border-line text-mist'}`} aria-current={i === step ? 'step' : undefined}>
               {s}
             </li>
           )
@@ -82,14 +93,14 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
           <ul className="space-y-3 text-mist">
             <li>This is an estimate. We confirm a fixed price with you after a short chat about scope.</li>
             <li>Costs outside our control, like domain names, hosting plans or stock assets, can change the total.</li>
-            {totals.pendingCount > 0 && <li className="text-alert">{totals.pendingCount} item{totals.pendingCount > 1 ? 's' : ''} with a brief will be priced in that chat.</li>}
-            <li>We work 60% upfront to start and 40% on completion.</li>
+            {totals.pendingCount > 0 && <li className="text-sky">{totals.pendingCount} item{totals.pendingCount > 1 ? 's' : ''} with a brief will be priced in that chat.</li>}
+            {site.payment.map((p, i) => <li key={i}>{p.share}% {p.when}: {ngn(totals.ngn * p.share / 100)}.</li>)}
           </ul>
           <label className="flex items-start gap-3 cursor-pointer rounded-2xl bg-white/5 p-4">
-            <input type="checkbox" className="mt-1 size-5 accent-[var(--color-pink)]" checked={agreed} onChange={e => setAgreed(e.target.checked)} />
+            <input type="checkbox" className="mt-1 size-5 accent-[var(--color-bright)]" checked={agreed} onChange={e => setAgreed(e.target.checked)} />
             <span>I understand this is an estimate and agree to the payment terms.</span>
           </label>
-          <button className="btn btn-pink w-full" disabled={!agreed} onClick={() => setStep(1)}>Continue</button>
+          <button className="btn btn-accent w-full" disabled={!agreed} onClick={() => setStep(1)}>Continue</button>
         </div>
       )}
 
@@ -120,26 +131,29 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
           })}
           <div className="flex gap-3 pt-2">
             {!quoteMode && <button type="button" className="btn btn-ghost" onClick={() => setStep(0)}>Back</button>}
-            <button type="submit" className="btn btn-pink flex-1">Show invoice</button>
+            <button type="submit" className="btn btn-accent flex-1">Show invoice</button>
           </div>
         </form>
       )}
 
-      {step === 2 && (
-        <div>
-          <ScaledPreview>
-            <Invoice ref={invoiceRef} totals={totals} client={client} number={meta.number} date={meta.date} quoteMode={quoteMode} />
-          </ScaledPreview>
-          <div className="mt-6 grid gap-3 sm:grid-cols-[1fr_auto_auto]">
-            <button className="btn btn-pink" disabled={!!busy} onClick={sendWhatsApp}>{busy === 'wa' ? 'Preparing…' : 'Send on WhatsApp'}</button>
-            <button className="btn btn-ghost" disabled={!!busy} onClick={() => run('pdf', () => savePdf(invoiceRef.current!, `${file}.pdf`))}>{busy === 'pdf' ? 'Saving…' : 'Download PDF'}</button>
-            <button className="btn btn-ghost" disabled={!!busy} onClick={() => run('png', async () => download(await renderPng(invoiceRef.current!), `${file}.png`))}>{busy === 'png' ? 'Saving…' : 'Download image'}</button>
-          </div>
-          <p className="mt-3 text-sm text-mist min-h-5" role="status">{status}</p>
-          <button className="mt-2 text-sm underline underline-offset-4 text-mist" onClick={() => setStep(1)}>Edit details</button>
-        </div>
-      )}
+      {step === 2 && (phone ? (
+        <>
+          <div className="overflow-hidden rounded-xl"><Invoice compact client={client} number={meta.number} date={meta.date} /></div>
+          {/* The full-size sheet that gets exported. */}
+          <div className="fixed top-0 -left-[9999px]" aria-hidden><Invoice ref={invoiceRef} client={client} number={meta.number} date={meta.date} /></div>
+        </>
+      ) : (
+        <ScaledPreview><Invoice ref={invoiceRef} client={client} number={meta.number} date={meta.date} /></ScaledPreview>
+      ))}
     </Dialog>
+  );
+}
+
+function usePhone() {
+  const query = '(max-width: 639px)';
+  return useSyncExternalStore(
+    cb => { const m = matchMedia(query); m.addEventListener('change', cb); return () => m.removeEventListener('change', cb); },
+    () => matchMedia(query).matches,
   );
 }
 

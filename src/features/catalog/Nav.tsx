@@ -1,19 +1,13 @@
 import { useEffect, useState } from 'react';
 import GlassSurface from '../../components/reactbits/GlassSurface';
-import { CONTACT } from '../../data/contact';
 import { scrollToId } from '../../lib/smooth';
-
-const LINKS = [
-  ['brand', 'Branding'],
-  ['graphics', 'Graphics'],
-  ['clothing', 'Clothing'],
-  ['web', 'Websites'],
-  ['faq', 'FAQ'],
-] as const;
+import { useStore } from '../../lib/store';
 
 /** Floating glass bar. Turns solid-ish once you scroll past the hero. */
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const { catalog, site } = useStore();
+  const links = [...catalog.slice(0, 5).map(c => [c.id, c.title]), ['faq', 'FAQ']];
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 40);
     on();
@@ -34,13 +28,13 @@ export default function Nav() {
         <nav className="flex w-full items-center justify-between gap-4 px-3 sm:px-4">
           <a href="#/" className="display text-[15px] tracking-tight pl-2">XENODESIGNS</a>
           <ul className="hidden md:flex items-center gap-1 text-sm">
-            {LINKS.map(([id, label]) => (
+            {links.map(([id, label]) => (
               <li key={id}>
-                <button onClick={() => scrollToId(id)} className="rounded-full px-3 py-1.5 text-mist hover:text-snow hover:bg-white/10 transition-colors">{label}</button>
+                <button onClick={() => scrollToId(id)} className="whitespace-nowrap rounded-full px-3 py-1.5 text-mist hover:text-snow hover:bg-white/10 transition-colors">{label}</button>
               </li>
             ))}
           </ul>
-          <a href={CONTACT.whatsappLink} target="_blank" rel="noreferrer" className="btn btn-ghost py-2 px-4 text-sm">Talk to us</a>
+          <a href={site.contact.whatsappLink} target="_blank" rel="noreferrer" className="btn btn-ghost py-2 px-4 text-sm">Talk to us</a>
         </nav>
       </GlassSurface>
     </div>

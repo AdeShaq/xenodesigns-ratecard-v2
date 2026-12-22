@@ -2,30 +2,29 @@ import BorderGlow from '../../components/reactbits/BorderGlow';
 import ScrollStack, { ScrollStackItem } from '../../components/reactbits/ScrollStack';
 import Stepper from '../../components/ui/Stepper';
 import { lo, ngn, usd } from '../../lib/money';
-import { toUSD } from '../../lib/pricing';
 import { useStore } from '../../lib/store';
 import type { Service } from '../../lib/types';
 import { Tick } from './Hero';
 
 const TIER_BG: Record<string, string> = {
-  bronze: 'radial-gradient(120% 120% at 100% 0%, #3a2a5c 0%, #121a42 55%)',
-  silver: 'radial-gradient(120% 120% at 100% 0%, #2c3d8a 0%, #121a42 55%)',
-  gold: 'radial-gradient(120% 120% at 100% 0%, #8a2a6b 0%, #121a42 60%)',
-  diamond: 'radial-gradient(120% 120% at 100% 0%, #4a4ab8 0%, #121a42 60%)',
+  bronze: 'radial-gradient(120% 120% at 100% 0%, #3a3a3a 0%, #171717 55%)',
+  silver: 'radial-gradient(120% 120% at 100% 0%, #5b6880 0%, #232833 60%)',
+  gold: 'radial-gradient(120% 120% at 100% 0%, #3d74f5 0%, #1e3fd8 60%)',
+  diamond: 'radial-gradient(120% 120% at 100% 0%, #dbe5fb 0%, #f5f5f5 60%)',
 };
 
 function PackageCard({ s, index, total }: { s: Service; index: number; total: number }) {
-  const { lineFor, dispatch } = useStore();
+  const { lineFor, dispatch, toUSD } = useStore();
   const qty = lineFor(s.id)?.quantity ?? 0;
   const price = lo(s.priceNGN);
 
   const body = (
-    <div className="grid h-full min-h-[540px] gap-8 p-7 sm:p-10 md:grid-cols-[1.1fr_1fr]" style={{ background: TIER_BG[s.tier ?? 'bronze'], borderRadius: 32 }}>
+    <div className={`${s.tier === 'diamond' ? 'on-white' : ''} ${s.tier === 'gold' ? '[--color-mist:#dbe6ff]' : ''} grid h-full min-h-[540px] gap-8 p-7 sm:p-10 md:grid-cols-[1.1fr_1fr]`} style={{ background: TIER_BG[s.tier ?? 'bronze'], borderRadius: 32 }}>
       <div className="flex flex-col">
         <div className="flex flex-wrap items-center gap-2 text-sm">
-          <span className="chip bg-white/10 text-mist">{index + 1} of {total}</span>
-          {s.timeline && <span className="chip bg-white/10">Ready in {s.timeline}</span>}
-          {s.badge && <span className="chip bg-pink text-night font-semibold">{s.badge}</span>}
+          <span className="chip bg-current/10 text-mist">{index + 1} of {total}</span>
+          {s.timeline && <span className="chip bg-current/10">Ready in {s.timeline}</span>}
+          {s.badge && <span className="chip bg-white text-black font-semibold">{s.badge}</span>}
         </div>
         <h3 className="display mt-6 text-[clamp(3rem,7vw,5.5rem)]">{s.name}</h3>
         <p className="mt-4 max-w-md text-lg text-snow/90">{s.pitch}</p>
@@ -35,7 +34,7 @@ function PackageCard({ s, index, total }: { s: Service; index: number; total: nu
             <p className="figure text-5xl leading-none">{ngn(price)}</p>
             <p className="mt-1 text-sm text-mist">about {usd(Math.round(toUSD(price)))}, one-off</p>
           </div>
-          <Stepper big value={qty} label={`${s.name} package`} onChange={n => dispatch({ type: 'qty', serviceId: s.id, quantity: n })} />
+          <Stepper big inverse={s.tier === 'gold'} value={qty} label={`${s.name} package`} onChange={n => dispatch({ type: 'qty', serviceId: s.id, quantity: n })} />
         </div>
       </div>
       <div className="rounded-3xl bg-night/40 p-6 sm:p-8 backdrop-blur-sm border border-line">
@@ -48,7 +47,7 @@ function PackageCard({ s, index, total }: { s: Service; index: number; total: nu
   );
 
   return s.badge ? (
-    <BorderGlow borderRadius={32} glowColor="330 100 65" colors={['#ff4fa3', '#8ea2ff', '#ff4fa3']} backgroundColor="#121a42" glowIntensity={1} animated className="h-full">
+    <BorderGlow borderRadius={32} glowColor="221 90 65" colors={['#7fb8ff', '#3d74f5', '#ffffff']} backgroundColor="#1e3fd8" glowIntensity={1} animated className="h-full">
       {body}
     </BorderGlow>
   ) : body;

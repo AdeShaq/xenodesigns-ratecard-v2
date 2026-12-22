@@ -1,6 +1,8 @@
 import ClickSpark from '../reactbits/ClickSpark';
 
 interface StepperProps {
+  /** White button, for use on a blue card. */
+  inverse?: boolean;
   big?: boolean;
   value: number;
   onChange: (n: number) => void;
@@ -8,11 +10,11 @@ interface StepperProps {
 }
 
 /** Quantity control. The first add is a single "Add" pill; after that it becomes − n +. */
-export default function Stepper({ value, onChange, label, big }: StepperProps) {
+export default function Stepper({ value, onChange, label, big, inverse }: StepperProps) {
   if (value === 0) {
     return (
-      <ClickSpark className="!h-auto !w-auto inline-block" sparkColor={['#FF4FA3', '#8EA2FF']} sparkCount={10} sparkRadius={22} sparkSize={8} duration={420}>
-        <button onClick={() => onChange(1)} className={`btn ${big ? 'btn-pink px-6' : 'btn-ghost py-2 px-4 text-sm'}`} aria-label={`Add ${label}`}>
+      <ClickSpark className="!h-auto !w-auto inline-block" sparkColor={['#3D74F5', '#F5F5F5']} sparkCount={10} sparkRadius={22} sparkSize={8} duration={420}>
+        <button onClick={() => onChange(1)} className={`btn ${big ? `${inverse ? 'bg-white text-black hover:bg-[#dbe6ff]' : 'btn-accent'} px-6` : 'btn-ghost py-2 px-4 text-sm'}`} aria-label={`Add ${label}`}>
           {big ? 'Add to order' : 'Add'}
         </button>
       </ClickSpark>

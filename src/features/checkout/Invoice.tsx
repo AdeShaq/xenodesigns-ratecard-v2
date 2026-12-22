@@ -1,104 +1,103 @@
 import { forwardRef } from 'react';
-import { CONTACT, PAYMENT_TERMS } from '../../data/contact';
 import { ngn, usd } from '../../lib/money';
-import type { Totals } from '../../lib/pricing';
+import { useStore } from '../../lib/store';
 import type { ClientInfo } from '../../lib/types';
 
 interface Props {
-  totals: Totals;
   client: ClientInfo;
   number: string;
   date: Date;
-  quoteMode: boolean;
+  /** Phone layout for reading on screen. Exports always use the full sheet. */
+  compact?: boolean;
 }
 
-/** Fixed 794px (A4 at 96dpi) so the exported PDF/PNG is identical on every device. */
-const Invoice = forwardRef<HTMLDivElement, Props>(({ totals, client, number, date, quoteMode }, ref) => {
-  const pending = totals.pendingCount > 0;
+/** The full sheet is 794px wide (A4 at 96dpi), so exports look the same from every device. Height follows the content. */
+const Invoice = forwardRef<HTMLDivElement, Props>(({ client, number, date, compact }, ref) => {
+  const { totals, quoteMode, site: { contact, payment, invoice } } = useStore();
+  const pad = compact ? 'px-5' : 'px-12';
+  const day = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
   return (
-    <div ref={ref} className="w-[794px] bg-white text-ink p-14 font-sans [&_.text-mist]:text-ink-soft" style={{ minHeight: 1123 }}>
-      <header className="flex items-start justify-between">
+    <div ref={ref} className={`bg-white font-sans text-ink ${compact ? 'w-full' : 'w-[794px]'}`}>
+      <header className={`bg-accent text-white ${pad} ${compact ? 'space-y-4 py-5' : 'flex items-start justify-between py-9'}`}>
         <div>
-          <p className="relative display text-4xl leading-none">
-            XENODESIGNS
-            <span aria-hidden className="overprint absolute left-[3px] top-[2px]">XENODESIGNS</span>
-          </p>
-          <p className="mt-2 text-ink-soft">Design and development studio</p>
+          <p className={`display leading-none ${compact ? 'text-2xl' : 'text-4xl'}`}>XENODESIGNS</p>
+          <p className={`mt-2 ${compact ? 'text-sm' : ''}`}>{invoice.tagline}</p>
         </div>
-        <div className="text-right">
-          <p className="display text-2xl">{quoteMode ? 'Quote' : 'Estimate invoice'}</p>
-          <p className="mt-2 text-sm">{number}</p>
-          <p className="text-sm text-ink-soft">{date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+        <div className={compact ? '' : 'text-right'}>
+          <p className={`display ${compact ? 'text-lg' : 'text-2xl'}`}>{quoteMode ? 'Quote' : 'Estimate invoice'}</p>
+          <p className="mt-1.5 text-sm">{number}{compact ? `, ${day}` : ''}</p>
+          {!compact && <p className="text-sm">{day}</p>}
         </div>
       </header>
 
-      <section className="mt-12 grid grid-cols-2 gap-8 text-sm">
+      <section className={`grid gap-6 ${pad} ${compact ? 'grid-cols-1 pt-5' : 'grid-cols-2 pt-9'}`}>
         <div>
-          <p className="text-ink-soft">For</p>
-          <p className="mt-1 text-base font-semibold">{client.name}</p>
+          <p className="text-sm text-ink-soft">For</p>
+          <p className="mt-0.5 text-lg font-semibold">{client.name}</p>
           {client.company && <p>{client.company}</p>}
-          <p>{client.email}</p>
+          <p className="break-words">{client.email}</p>
         </div>
         <div>
-          <p className="text-ink-soft">From</p>
-          <p className="mt-1 text-base font-semibold">XENODESIGNS</p>
-          <p>{CONTACT.email}</p>
-          <p>{CONTACT.whatsappDisplay}</p>
+          <p className="text-sm text-ink-soft">From</p>
+          <p className="mt-0.5 text-lg font-semibold">XENODESIGNS</p>
+          <p>{contact.email}</p>
+          <p>{contact.whatsappDisplay}</p>
         </div>
       </section>
 
-      <table className="mt-10 w-full text-sm">
-        <thead>
-          <tr className="border-b-2 border-ink text-left">
-            <th className="py-2 font-semibold">Service</th>
-            <th className="py-2 font-semibold text-right w-28">Unit</th>
-            <th className="py-2 font-semibold text-center w-14">Qty</th>
-            <th className="py-2 font-semibold text-right w-32">Amount</th>
-          </tr>
-        </thead>
-        <tbody>
-          {totals.lines.map(l => {
-            const contents = l.line.contents !== undefined ? l.line.contents.split('\n').filter(Boolean) : (l.service.includes ?? [l.service.pitch]);
-            const opts = (l.service.options ?? []).filter(o => l.line.optionIds.includes(o.id));
-            return (
-              <tr key={l.service.id} className="border-b border-ink-faint align-top">
-                <td className="py-3 pr-4">
-                  <p className="font-semibold">{l.service.tier ? `${l.service.name} brand package` : l.service.name}</p>
-                  <p className="mt-1 text-ink-soft text-[13px] leading-snug">{contents.join(', ')}</p>
-                  {opts.map(o => <p key={o.id} className="mt-1 text-[13px]">+ {o.label}</p>)}
-                  {l.line.note.trim() && (
-                    <p className="mt-2 text-[13px] border-l-2 border-pink pl-2">Brief: {l.line.note.trim()}</p>
-                  )}
-                </td>
-                <td className="py-3 text-right figure text-base">{l.pending ? '—' : ngn(l.unitNGN)}</td>
-                <td className="py-3 text-center figure text-base">{l.line.quantity}</td>
-                <td className="py-3 text-right figure text-base">{l.pending ? 'To discuss' : ngn(l.totalNGN)}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+      <section className={`${pad} ${compact ? 'mt-6' : 'mt-9'}`}>
+        <table className="w-full">
+          <thead>
+            <tr className="border-b-2 border-ink text-left">
+              <th className="py-2 font-semibold">Service</th>
+              {!compact && <th className="w-32 py-2 text-right font-semibold">Unit</th>}
+              {!compact && <th className="w-16 py-2 text-center font-semibold">Qty</th>}
+              <th className={`py-2 text-right font-semibold ${compact ? '' : 'w-36'}`}>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            {totals.lines.map(l => {
+              const contents = l.line.contents !== undefined ? l.line.contents.split('\n').filter(Boolean) : (l.service.includes ?? [l.service.pitch]);
+              const extras = (l.service.options ?? []).filter(o => l.line.optionIds.includes(o.id));
+              return (
+                <tr key={l.service.id} className="border-b border-ink-faint align-top">
+                  <td className="py-3.5 pr-4">
+                    <p className="text-[17px] font-semibold leading-snug">{l.service.tier ? `${l.service.name} brand package` : l.service.name}</p>
+                    {compact && l.line.quantity > 1 && <p className="text-sm">{l.line.quantity} × {l.pending ? 'to discuss' : ngn(l.unitNGN)}</p>}
+                    <p className="mt-1 text-sm leading-snug text-ink-soft">{contents.join(', ')}</p>
+                    {extras.map(o => <p key={o.id} className="mt-1 text-sm">+ {o.label}</p>)}
+                    {l.line.note.trim() && <p className="mt-2 border-l-[3px] border-accent pl-2.5 text-sm">Brief: {l.line.note.trim()}</p>}
+                  </td>
+                  {!compact && <td className="figure py-3.5 text-right text-[17px]">{l.pending ? '' : ngn(l.unitNGN)}</td>}
+                  {!compact && <td className="figure py-3.5 text-center text-[17px]">{l.line.quantity}</td>}
+                  <td className="figure whitespace-nowrap py-3.5 text-right text-[17px]">{l.pending ? 'To discuss' : l.totalNGN === 0 ? 'Free' : ngn(l.totalNGN)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </section>
 
-      <section className="mt-8 flex justify-between gap-10">
-        <div className="text-sm max-w-xs">
+      <section className={`${pad} flex ${compact ? 'mt-6 flex-col-reverse gap-6' : 'mt-8 items-start justify-between gap-10'}`}>
+        <div className={compact ? '' : 'max-w-[300px]'}>
           <p className="font-semibold">Payment</p>
-          {PAYMENT_TERMS.map(t => <p key={t.share} className="text-ink-soft"><span className="figure text-ink">{t.share}%</span> {t.when}</p>)}
-          {!quoteMode && <p className="mt-3 text-ink-soft">This is an estimate. We confirm the final price after a short consultation. Third-party costs such as domains or stock assets may be extra.</p>}
+          {payment.map((p, i) => (
+            <p key={i} className="mt-1 text-sm"><span className="figure">{p.share}%</span> {p.when}: <span className="figure whitespace-nowrap">{ngn(totals.ngn * p.share / 100)}</span></p>
+          ))}
+          {!quoteMode && <p className="mt-3 text-sm text-ink-soft">{invoice.note}</p>}
         </div>
-        <div className="w-72 text-right">
-          <p className="text-sm text-ink-soft">{pending ? 'Subtotal (items to discuss excluded)' : 'Total'}</p>
-          <p className="relative figure text-5xl font-bold leading-tight">
-            {ngn(totals.ngn)}
-            <span aria-hidden className="overprint absolute right-[-3px] top-[2px]">{ngn(totals.ngn)}</span>
-          </p>
-          <p className="text-sm text-ink-soft">about {usd(Math.round(totals.usd))}</p>
-          {!quoteMode && totals.ngnMax > totals.ngn && <p className="text-sm text-ink-soft">up to {ngn(totals.ngnMax)} depending on scope</p>}
+        <div className={`rounded-2xl bg-ink text-white ${compact ? 'p-5' : 'min-w-[320px] p-6 text-right'}`}>
+          <p>{totals.pendingCount ? 'Subtotal, before items to discuss' : 'Total'}</p>
+          <p className="figure mt-1 text-[44px] leading-none">{ngn(totals.ngn)}</p>
+          <p className="mt-2 text-sm">about {usd(Math.round(totals.usd))}</p>
+          {!quoteMode && totals.ngnMax > totals.ngn && <p className="text-sm">up to {ngn(totals.ngnMax)} depending on scope</p>}
         </div>
       </section>
 
-      <footer className="mt-16 pt-4 border-t border-ink-faint text-xs text-ink-soft flex justify-between">
-        <p>Thank you for choosing XENODESIGNS.</p>
-        <p>{CONTACT.portfolio.replace('https://', '')}</p>
+      <footer className={`mt-8 flex flex-wrap justify-between gap-x-6 gap-y-1 border-t border-ink-faint py-5 text-sm text-ink-soft ${pad}`}>
+        <p>{invoice.thanks}</p>
+        <p>{contact.portfolio.replace(/^https?:\/\//, '')}</p>
       </footer>
     </div>
   );

@@ -119,18 +119,18 @@ type Spring = ['rx' | 'ry' | 'tx' | 'ty', 'vrx' | 'vry' | 'vtx' | 'vty'];
 
 const THEMES: Record<'dark' | 'light', Record<string, string | number>> = {
   dark: {
-    '--mb-surface': 'linear-gradient(180deg, #16205a 0%, #101845 100%)',
+    '--mb-surface': 'linear-gradient(180deg, #1d1d1d 0%, #141414 100%)',
     '--mb-edge': 'rgba(255, 255, 255, 0.07)',
     '--mb-highlight': 'rgba(255, 255, 255, 0.06)',
     '--mb-shadow': '0 24px 48px -28px rgba(0, 0, 0, 0.85), 0 8px 18px -12px rgba(0, 0, 0, 0.6)',
-    '--mb-tile': 'linear-gradient(180deg, #2a3678 0%, #1b2558 100%)',
+    '--mb-tile': 'linear-gradient(180deg, #2b2b2b 0%, #1f1f1f 100%)',
     '--mb-tile-edge': 'rgba(255, 255, 255, 0.07)',
     '--mb-tile-highlight': 'rgba(255, 255, 255, 0.12)',
     '--mb-tile-shadow': '0 4px 10px -4px rgba(0, 0, 0, 0.7)',
     '--mb-well': 'rgba(255, 255, 255, 0.03)',
     '--mb-well-edge': 'rgba(255, 255, 255, 0.06)',
-    '--mb-ink': '#eef0ff',
-    '--mb-muted': 'rgba(238, 240, 255, 0.65)',
+    '--mb-ink': '#f5f5f5',
+    '--mb-muted': 'rgba(194, 204, 227, 0.85)',
     '--mb-faint': 'rgba(244, 244, 245, 0.3)',
     '--mb-line': 'rgba(244, 244, 245, 0.1)',
     '--mb-secondary': '#a1a1aa',

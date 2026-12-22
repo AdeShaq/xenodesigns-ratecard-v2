@@ -22,11 +22,11 @@ Most client conversations used to start with "What do you do?" and "How much doe
 - **A short FAQ** that answers the usual questions before you ask them.
 
 **For the studio**
-- A private admin area to update services and prices.
+- A private admin area where the owner, and only the owner, edits services, prices and page text. Changes appear on the live site straight away, even on pages already open.
 - A quote mode to set agreed prices for a specific client.
 
 **How it feels**
-A dark, layered page in the brand's ink blue and pink: a living gradient behind the hero, package cards that shuffle, packages that pin and stack as you scroll, cards that light up under the cursor, and an order dock that floats in after your first pick. On a phone everything is a single column, and visitors who prefer reduced motion get a calm version.
+A dark, layered page in the studio's blue, black and white: a living gradient behind the hero, package cards that shuffle, packages that pin and stack as you scroll, cards that light up under the cursor, and an order dock that floats in after your first pick. On a phone everything is a single column, and visitors who prefer reduced motion get a calm version.
 
 | Brand packages | Single services |
 | --- | --- |
@@ -42,7 +42,7 @@ A dark, layered page in the brand's ink blue and pink: a living gradient behind 
 
 ## Built with
 
-React, TypeScript, Tailwind CSS, GSAP and Lenis.
+React, TypeScript, Tailwind CSS, GSAP and Lenis, with Supabase for sign-in, content storage and live updates. Write access is enforced by row-level security in the database.
 
 ## Rights
 

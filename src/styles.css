@@ -5,19 +5,21 @@
 @import '@fontsource/ibm-plex-sans/600.css';
 
 @theme {
-  --color-night: #0a0f2c;
-  --color-night-2: #121a42;
-  --color-night-3: #1b2558;
-  --color-snow: #eef0ff;
-  --color-mist: #a3acd6;
-  --color-line: rgb(238 240 255 / 0.1);
-  --color-pink: #ff4fa3;
-  --color-peri: #8ea2ff;
-  --color-alert: #ffb547;
+  /* Blue, black and white, taken from xenodesigns-portfolio.vercel.app. */
+  --color-night: #0d0d0d;
+  --color-night-2: #171717;
+  --color-snow: #f5f5f5;
+  --color-mist: #b4bfd8;
+  --color-line: rgb(245 245 245 / 0.12);
+  --color-accent: #1e3fd8;
+  --color-bright: #3d74f5;
+  --color-sky: #7fb8ff;
+  /* Errors and destructive actions only. */
+  --color-alert: #ff9a9a;
   /* Print palette, used only by the invoice. */
-  --color-ink: #2f4ba0;
-  --color-ink-soft: #5a6fb3;
-  --color-ink-faint: #c9d0ea;
+  --color-ink: #0d0d0d;
+  --color-ink-soft: #4a5468;
+  --color-ink-faint: #d3daea;
   --font-display: 'Archivo Variable', 'Arial Narrow', sans-serif;
   --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
 }
@@ -27,8 +29,8 @@
   html.lenis, html.lenis body { height: auto; }
   .lenis.lenis-smooth { scroll-behavior: auto !important; }
   body { font-family: var(--font-sans); font-size: 16px; line-height: 1.55; min-height: 100dvh; }
-  ::selection { background: var(--color-pink); color: var(--color-night); }
-  :focus-visible { outline: 2px solid var(--color-pink); outline-offset: 3px; }
+  ::selection { background: var(--color-accent); color: #fff; }
+  :focus-visible { outline: 2px solid var(--color-sky); outline-offset: 3px; }
   input, textarea, button, select { font: inherit; color: inherit; }
 }
 
@@ -41,20 +43,24 @@
     width: 100%; background: rgb(255 255 255 / 0.04); border: 1px solid var(--color-line);
     padding: 0.7rem 0.9rem; border-radius: 12px; transition: border-color 0.15s, background 0.15s;
   }
-  .field:focus { outline: none; border-color: var(--color-peri); background: rgb(255 255 255 / 0.07); }
+  .field:focus { outline: none; border-color: var(--color-bright); background: rgb(255 255 255 / 0.07); }
   .field::placeholder { color: var(--color-mist); opacity: 0.7; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; white-space: nowrap;
     font-weight: 600; padding: 0.8rem 1.35rem; border-radius: 999px; transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
   }
   .btn:active { transform: scale(0.97); }
-  .btn-pink { background: var(--color-pink); color: var(--color-night); box-shadow: 0 10px 30px -12px rgb(255 79 163 / 0.8); }
-  .btn-pink:hover { background: #ff6db4; box-shadow: 0 14px 36px -10px rgb(255 79 163 / 0.9); }
+  .btn-accent { background: var(--color-accent); color: #fff; box-shadow: 0 10px 30px -12px rgb(61 116 245 / 0.8); }
+  .btn-accent:hover { background: #2f55ee; box-shadow: 0 14px 36px -10px rgb(61 116 245 / 0.9); }
   .btn-ghost { background: rgb(255 255 255 / 0.06); border: 1px solid var(--color-line); }
   .btn-ghost:hover { background: rgb(255 255 255 / 0.12); }
   .btn:disabled { opacity: 0.4; pointer-events: none; }
   .chip { display: inline-flex; align-items: center; gap: 0.4rem; border-radius: 999px; padding: 0.25rem 0.7rem; font-size: 0.8125rem; font-weight: 500; }
-  .overprint { mix-blend-mode: multiply; color: var(--color-pink); }
+  /* Flips a card to white: everything inside that uses the colour tokens follows. */
+  .on-white {
+    --color-night: #e3e9f6; --color-snow: #0d0d0d; --color-mist: #4a5468; --color-sky: #1e3fd8; --color-line: rgb(13 13 13 / 0.14);
+    color: var(--color-snow);
+  }
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
 }

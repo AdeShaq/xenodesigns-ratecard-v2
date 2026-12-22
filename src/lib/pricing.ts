@@ -1,9 +1,8 @@
-import { NGN_PER_USD } from '../data/contact';
-
-/** USD is always derived from naira with one rate, never typed in by hand. */
-export const toUSD = (ngnAmount: number) => Math.round((ngnAmount / NGN_PER_USD) * 100) / 100;
 import { hi, lo } from './money';
 import type { Category, OrderLine, Service } from './types';
+
+/** USD is always derived from naira with one rate, never typed in by hand. */
+export const toUSD = (ngnAmount: number, ngnPerUsd: number) => ngnPerUsd > 0 ? Math.round((ngnAmount / ngnPerUsd) * 100) / 100 : 0;
 
 export interface PricedLine {
   line: OrderLine;
@@ -33,12 +32,12 @@ export const indexCatalog = (catalog: Category[]) => {
   return map;
 };
 
-export function priceLine(line: OrderLine, service: Service, quoteMode: boolean): PricedLine {
+export function priceLine(line: OrderLine, service: Service, quoteMode: boolean, ngnPerUsd: number): PricedLine {
   const opts = (service.options ?? []).filter(o => line.optionIds.includes(o.id));
   let unitNGN = lo(service.priceNGN) + opts.reduce((a, o) => a + lo(o.priceAdjustmentNGN), 0);
   const unitNGNMax = hi(service.priceNGN) + opts.reduce((a, o) => a + hi(o.priceAdjustmentNGN), 0);
   if (quoteMode && line.agreedNGN !== undefined) unitNGN = line.agreedNGN;
-  const unitUSD = toUSD(unitNGN);
+  const unitUSD = toUSD(unitNGN, ngnPerUsd);
   // In quote mode the agency sets the price, so notes never hold the line back.
   const pending = !quoteMode && line.note.trim().length > 0;
   return {
@@ -53,12 +52,12 @@ export function priceLine(line: OrderLine, service: Service, quoteMode: boolean)
   };
 }
 
-export function computeTotals(order: OrderLine[], catalog: Category[], quoteMode: boolean): Totals {
+export function computeTotals(order: OrderLine[], catalog: Category[], quoteMode: boolean, ngnPerUsd: number): Totals {
   const index = indexCatalog(catalog);
   const lines: PricedLine[] = [];
   for (const l of order) {
     const s = index.get(l.serviceId);
-    if (s && l.quantity > 0) lines.push(priceLine(l, s, quoteMode));
+    if (s && l.quantity > 0) lines.push(priceLine(l, s, quoteMode, ngnPerUsd));
   }
   return {
     lines,

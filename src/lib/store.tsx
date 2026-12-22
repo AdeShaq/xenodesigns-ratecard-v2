@@ -1,6 +1,7 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useState, type ReactNode } from 'react';
-import { CATALOG_VERSION, DEFAULT_CATALOG } from '../data/catalog';
-import { computeTotals, type Totals } from './pricing';
+import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
+import type { SiteContent } from '../data/site';
+import { fetchContent, parseContent, saveContent, watchContent, type Content } from './content';
+import { computeTotals, toUSD, type Totals } from './pricing';
 import { KEYS, readJSON, writeJSON } from './storage';
 import type { Category, OrderLine } from './types';
 
@@ -48,17 +49,17 @@ function reducer(state: OrderLine[], a: Action): OrderLine[] {
   return copy;
 }
 
-interface StoredCatalog {
-  version: string;
-  data: Category[];
-}
+/** 'live' = showing what's in the database; 'offline' = last known copy. */
+type Sync = 'loading' | 'live' | 'offline';
 
 interface Ctx {
   catalog: Category[];
-  catalogIsCustom: boolean;
-  catalogOutdated: boolean;
-  saveCatalog: (c: Category[]) => void;
-  resetCatalog: () => void;
+  site: SiteContent;
+  sync: Sync;
+  refresh: () => Promise<void>;
+  /** Saves to the database, then shows it here; other open pages update over realtime. */
+  save: <K extends keyof Content>(id: K, value: Content[K]) => Promise<void>;
+  toUSD: (ngnAmount: number) => number;
   order: OrderLine[];
   dispatch: React.Dispatch<Action>;
   totals: Totals;
@@ -70,12 +71,42 @@ interface Ctx {
 const StoreContext = createContext<Ctx | null>(null);
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [stored, setStored] = useState<StoredCatalog | null>(() => {
-    const s = readJSON<StoredCatalog | null>(KEYS.catalog, null);
-    // Only accept saved catalogs in the current shape (each category has an id and layout).
-    return s && Array.isArray(s.data) && s.data.every(c => c && typeof c.id === 'string' && Array.isArray(c.services)) ? s : null;
-  });
-  const catalog = stored?.data ?? DEFAULT_CATALOG;
+  // Start from the last copy this browser saw, so returning visitors never see old prices flash.
+  const [content, setContent] = useState<Content>(() => parseContent(readJSON(KEYS.content, {})));
+  const [sync, setSync] = useState<Sync>('loading');
+  const { catalog, site } = content;
+  const latest = useRef(0);
+
+  useEffect(() => writeJSON(KEYS.content, content), [content]);
+
+  const refresh = useCallback(async () => {
+    const call = ++latest.current;
+    try {
+      const next = await fetchContent();
+      if (call !== latest.current) return; // a newer request is on its way
+      setContent(cur => (JSON.stringify(cur) === JSON.stringify(next) ? cur : next));
+      setSync('live');
+    } catch {
+      if (call === latest.current) setSync('offline');
+    }
+  }, []);
+
+  useEffect(() => {
+    let stop: (() => void) | undefined;
+    let gone = false;
+    void refresh();
+    watchContent(() => void refresh()).then(s => { if (gone) s(); else stop = s; }).catch(() => {});
+    // Phones drop sockets while asleep; catch up when the page comes back.
+    const onVisible = () => { if (document.visibilityState === 'visible') void refresh(); };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => { gone = true; stop?.(); document.removeEventListener('visibilitychange', onVisible); };
+  }, [refresh]);
+
+  const save = useCallback<Ctx['save']>(async (id, value) => {
+    await saveContent(id, value);
+    latest.current++; // ignore any read that started before this save
+    setContent(cur => ({ ...cur, [id]: value }));
+  }, []);
 
   const [order, dispatch] = useReducer(reducer, undefined, () => {
     const o = readJSON<OrderLine[]>(KEYS.order, []);
@@ -90,26 +121,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     writeJSON(KEYS.quote, v, sessionStorage);
   }, []);
 
-  const saveCatalog = useCallback((data: Category[]) => {
-    const next = { version: CATALOG_VERSION, data };
-    writeJSON(KEYS.catalog, next);
-    setStored(next);
-  }, []);
-
-  const resetCatalog = useCallback(() => {
-    localStorage.removeItem(KEYS.catalog);
-    setStored(null);
-  }, []);
-
-  const totals = useMemo(() => computeTotals(order, catalog, quoteMode), [order, catalog, quoteMode]);
+  const totals = useMemo(() => computeTotals(order, catalog, quoteMode, site.ngnPerUsd), [order, catalog, quoteMode, site.ngnPerUsd]);
   const lineFor = useCallback((id: string) => order.find(l => l.serviceId === id), [order]);
 
   const value: Ctx = {
     catalog,
-    catalogIsCustom: stored !== null,
-    catalogOutdated: stored !== null && stored.version !== CATALOG_VERSION,
-    saveCatalog,
-    resetCatalog,
+    site,
+    sync,
+    refresh,
+    save,
+    toUSD: n => toUSD(n, site.ngnPerUsd),
     order,
     dispatch,
     totals,
@@ -126,4 +147,3 @@ export function useStore() {
   return ctx;
 }
 
-export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
