@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { KEYS, readJSON, writeJSON } from '../../lib/storage';
 import CatalogEditor from './CatalogEditor';
 
-const HASH = (import.meta.env.VITE_ADMIN_PASS_HASH as string | undefined)?.trim().toLowerCase();
+// Tolerate stray quotes or whitespace pasted into the hosting dashboard.
+const HASH = (import.meta.env.VITE_ADMIN_PASS_HASH as string | undefined)?.replace(/["'\s]/g, '').toLowerCase();
+const HASH_VALID = !!HASH && /^[0-9a-f]{64}$/.test(HASH);
 
 async function sha256(text: string) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
@@ -28,8 +30,10 @@ export default function Admin() {
         onSubmit={async e => {
           e.preventDefault();
           if (!HASH) return;
-          if ((await sha256(code)) === HASH) { writeJSON(KEYS.admin, true, sessionStorage); setOk(true); }
-          else setError('That passcode is wrong. Check it and try again.');
+          if ((await sha256(code.trim())) === HASH) { writeJSON(KEYS.admin, true, sessionStorage); setOk(true); }
+          else setError(HASH_VALID
+            ? 'That passcode is wrong. Check it and try again.'
+            : 'The saved VITE_ADMIN_PASS_HASH is not a 64-character SHA-256 hash, so no passcode can match. It looks like a plain passcode was saved instead. Generate the hash (see .env.example), save it in your hosting settings and redeploy.');
         }}
       >
         <h1 className="display text-3xl">Studio admin</h1>
