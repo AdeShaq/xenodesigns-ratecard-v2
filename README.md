@@ -17,7 +17,7 @@ Most client conversations used to start with "What do you do?" and "How much doe
 **For clients**
 - **Four brand packages,** Spark, Launch, Signature and Flagship, each with a pitch, who it's for, what's included, the number of revisions and a delivery time.
 - **Single services** across branding, graphic design, clothing design and websites, with options that adjust the price.
-- **A live total** in naira, with a dollar estimate, and the 60% upfront and 40% on completion split.
+- **A live total** in naira for clients in Nigeria and US dollars for everyone else (decided by country, confirmed at checkout, enforced in the database), and the 60% upfront and 40% on completion split.
 - **Add a note** to any service to describe exactly what you want.
 - **Checkout in three steps:** agree the terms, add your details, get your invoice.
 - **Your invoice,** with a reference number, as a PDF, an image, or sent straight to WhatsApp.
