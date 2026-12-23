@@ -23,7 +23,7 @@ export default function SettingsPage({ draft: d, edit }: Draft<SiteContent>) {
         </Panel>
         <div className="grid gap-4">
           <OrderEmails />
-          <Panel title="Exchange rate" hint="Every dollar figure on the site and invoice uses this.">
+          <Panel title="Exchange rate" hint="Only used to work out a dollar price for services that do not have one yet.">
             <NumberField label="Naira for 1 US dollar" step="any" value={d.ngnPerUsd} onChange={ngnPerUsd => edit(c => ({ ...c, ngnPerUsd }))} />
           </Panel>
           <Panel title="Payment split">

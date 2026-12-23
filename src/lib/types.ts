@@ -1,10 +1,11 @@
-/** A fixed price or an inclusive [min, max] range, in naira. */
+/** A fixed price or an inclusive [min, max] range. */
 export type Price = number | [number, number];
 
 export interface ServiceOption {
   id: string;
   label: string;
   priceAdjustmentNGN?: Price;
+  priceAdjustmentUSD?: Price;
 }
 
 export type Tier = 'bronze' | 'silver' | 'gold' | 'diamond';
@@ -23,7 +24,10 @@ export interface Service {
   badge?: string;
   /** Shown after the price, e.g. "per slide". */
   unit?: string;
+  /** For clients in Nigeria. */
   priceNGN: Price;
+  /** For everyone else. Worked out from naira until it is set. */
+  priceUSD?: Price;
   options?: ServiceOption[];
   /** Kept in the admin but left off the public page. */
   hidden?: boolean;
@@ -51,8 +55,8 @@ export interface OrderLine {
   quantity: number;
   optionIds: string[];
   note: string;
-  /** Quote mode only: agreed NGN unit price that overrides the catalog. */
-  agreedNGN?: number;
+  /** Quote mode only: agreed unit price per currency, overriding the catalog. */
+  agreed?: Partial<Record<'NGN' | 'USD', number>>;
   /** Quote mode only: edited list of what's included, one per line, printed on the invoice. */
   contents?: string;
 }

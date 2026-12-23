@@ -1,15 +1,16 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
 import type { SiteContent } from '../data/site';
 import { fetchContent, parseContent, saveContent, watchContent, type Content } from './content';
-import { computeTotals, toUSD, type Totals } from './pricing';
+import { extraIn, format, guessCurrency, priceIn, type Currency } from './money';
+import { computeTotals, type Totals } from './pricing';
 import { KEYS, readJSON, writeJSON } from './storage';
-import type { Category, OrderLine } from './types';
+import type { Category, OrderLine, Price, Service, ServiceOption } from './types';
 
 type Action =
   | { type: 'qty'; serviceId: string; quantity: number }
   | { type: 'toggleOption'; serviceId: string; optionId: string }
   | { type: 'note'; serviceId: string; note: string }
-  | { type: 'agreed'; serviceId: string; value: number | undefined }
+  | { type: 'agreed'; serviceId: string; currency: Currency; value: number | undefined }
   | { type: 'contents'; serviceId: string; value: string }
   | { type: 'clear' };
 
@@ -37,7 +38,7 @@ function reducer(state: OrderLine[], a: Action): OrderLine[] {
       next = { ...cur, note: a.note };
       break;
     case 'agreed':
-      next = { ...cur, agreedNGN: a.value };
+      next = { ...cur, agreed: { ...cur.agreed, [a.currency]: a.value } };
       break;
     case 'contents':
       next = { ...cur, contents: a.value };
@@ -61,7 +62,12 @@ interface Ctx {
   refresh: () => Promise<void>;
   /** Saves to the database, then shows it here; other open pages update over realtime. */
   save: <K extends keyof Content>(id: K, value: Content[K]) => Promise<void>;
-  toUSD: (ngnAmount: number) => number;
+  currency: Currency;
+  setCurrency: (c: Currency) => void;
+  /** Formats an amount in the visitor's currency. */
+  money: (n: number) => string;
+  priceOf: (s: Service) => Price;
+  extraOf: (o: ServiceOption) => Price;
   order: OrderLine[];
   dispatch: React.Dispatch<Action>;
   totals: Totals;
@@ -129,7 +135,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     writeJSON(KEYS.quote, v, sessionStorage);
   }, []);
 
-  const totals = useMemo(() => computeTotals(order, catalog, quoteMode, site.ngnPerUsd), [order, catalog, quoteMode, site.ngnPerUsd]);
+  const [currency, setCurrencyState] = useState<Currency>(() => {
+    const saved = readJSON<unknown>(KEYS.currency, null);
+    return saved === 'NGN' || saved === 'USD' ? saved : guessCurrency();
+  });
+  const setCurrency = useCallback((c: Currency) => { setCurrencyState(c); writeJSON(KEYS.currency, c); }, []);
+  const money = useCallback((n: number) => format(n, currency), [currency]);
+
+  const totals = useMemo(() => computeTotals(order, catalog, quoteMode, currency, site.ngnPerUsd), [order, catalog, quoteMode, currency, site.ngnPerUsd]);
   const lineFor = useCallback((id: string) => order.find(l => l.serviceId === id), [order]);
 
   const value: Ctx = {
@@ -139,7 +152,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     sync,
     refresh,
     save,
-    toUSD: n => toUSD(n, site.ngnPerUsd),
+    currency,
+    setCurrency,
+    money,
+    priceOf: s => priceIn(s, currency, site.ngnPerUsd),
+    extraOf: o => extraIn(o, currency, site.ngnPerUsd),
     order,
     dispatch,
     totals,

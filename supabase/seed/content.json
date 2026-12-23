@@ -10,7 +10,8 @@
      "id": "brand-bronze-package",
      "tier": "bronze",
      "name": "Spark",
-     "priceNGN": 350000,
+     "priceNGN": 120000,
+     "priceUSD": 220,
      "timeline": "7–10 working days",
      "pitch": "An original logo with the essentials around it, so a new business can launch looking credible.",
      "bestFor": "New businesses, side projects and personal brands",
@@ -28,7 +29,8 @@
      "id": "brand-silver-package",
      "tier": "silver",
      "name": "Launch",
-     "priceNGN": 600000,
+     "priceNGN": 250000,
+     "priceUSD": 420,
      "timeline": "2–3 weeks",
      "featured": true,
      "pitch": "A logo system and the first materials a business needs to open its doors, online and in print.",
@@ -49,7 +51,8 @@
      "tier": "gold",
      "name": "Signature",
      "badge": "Recommended",
-     "priceNGN": 1200000,
+     "priceNGN": 500000,
+     "priceUSD": 800,
      "timeline": "3–5 weeks",
      "featured": true,
      "pitch": "A complete identity system with written guidelines, so every designer, printer and team member applies your brand the same way.",
@@ -69,7 +72,8 @@
      "id": "brand-diamond-package",
      "tier": "diamond",
      "name": "Flagship",
-     "priceNGN": 1750000,
+     "priceNGN": 750000,
+     "priceUSD": 1150,
      "timeline": "5–7 weeks",
      "pitch": "Our most complete identity, with an animated logo and a launch campaign ready to publish.",
      "bestFor": "Rebrands, funded startups and high-profile launches",
@@ -85,7 +89,8 @@
     {
      "id": "logo-standalone",
      "name": "Logo design",
-     "priceNGN": 250000,
+     "priceNGN": 85000,
+     "priceUSD": 180,
      "timeline": "5–7 working days",
      "pitch": "One original logo, developed from your brief and refined with you.",
      "includes": [
@@ -98,7 +103,8 @@
     {
      "id": "brand-guide",
      "name": "Brand guidelines",
-     "priceNGN": 350000,
+     "priceNGN": 150000,
+     "priceUSD": 250,
      "timeline": "1–2 weeks",
      "pitch": "A clear reference document for using your existing logo, colours and type correctly.",
      "includes": [
@@ -112,7 +118,8 @@
     {
      "id": "logo-animation",
      "name": "Logo animation",
-     "priceNGN": 200000,
+     "priceNGN": 100000,
+     "priceUSD": 150,
      "timeline": "5–10 working days",
      "pitch": "A short animated version of your logo for videos, social media and presentations.",
      "includes": [
@@ -125,7 +132,8 @@
     {
      "id": "business-card",
      "name": "Business card design",
-     "priceNGN": 70000,
+     "priceNGN": 30000,
+     "priceUSD": 50,
      "timeline": "2–3 working days",
      "pitch": "A double-sided business card, prepared for professional printing.",
      "includes": [
@@ -137,7 +145,8 @@
     {
      "id": "letterhead",
      "name": "Letterhead design",
-     "priceNGN": 50000,
+     "priceNGN": 20000,
+     "priceUSD": 35,
      "timeline": "2–3 working days",
      "pitch": "A branded letterhead for official letters, proposals and contracts.",
      "includes": [
@@ -149,7 +158,8 @@
     {
      "id": "id-card",
      "name": "Staff ID card design",
-     "priceNGN": 50000,
+     "priceNGN": 20000,
+     "priceUSD": 35,
      "timeline": "2–3 working days",
      "pitch": "A branded ID card layout your team can use for every member of staff.",
      "includes": [
@@ -161,7 +171,8 @@
     {
      "id": "invoice-design",
      "name": "Invoice template",
-     "priceNGN": 50000,
+     "priceNGN": 20000,
+     "priceUSD": 35,
      "timeline": "2–3 working days",
      "pitch": "A branded invoice layout you can fill in for each client.",
      "includes": [
@@ -182,8 +193,12 @@
      "id": "poster",
      "name": "Flyer or poster design",
      "priceNGN": [
-      100000,
-      250000
+      35000,
+      80000
+     ],
+     "priceUSD": [
+      70,
+      180
      ],
      "timeline": "2–4 working days",
      "pitch": "One custom design for an event, product, music release or announcement.",
@@ -198,7 +213,8 @@
      "id": "carousel-design",
      "name": "Carousel design",
      "unit": "per slide",
-     "priceNGN": 30000,
+     "priceNGN": 12000,
+     "priceUSD": 20,
      "timeline": "3–5 working days",
      "pitch": "A connected set of slides for Instagram or LinkedIn. Most carousels run from 5 to 10 slides.",
      "includes": [
@@ -213,7 +229,8 @@
      "name": "Monthly social media kit",
      "badge": "Best value",
      "unit": "per month",
-     "priceNGN": 500000,
+     "priceNGN": 200000,
+     "priceUSD": 350,
      "timeline": "7–10 working days",
      "featured": true,
      "pitch": "A month of on-brand posts designed together, so your page stays active and consistent.",
@@ -235,7 +252,8 @@
     {
      "id": "regular-mockup",
      "name": "Garment mockup",
-     "priceNGN": 60000,
+     "priceNGN": 40000,
+     "priceUSD": 45,
      "timeline": "2–3 working days",
      "pitch": "Your existing artwork placed on a realistic garment for your store, pitch or pre-order campaign.",
      "includes": [
@@ -248,8 +266,12 @@
      "id": "regular-plus",
      "name": "Mockup and tech pack",
      "priceNGN": [
-      250000,
-      400000
+      90000,
+      140000
+     ],
+     "priceUSD": [
+      180,
+      280
      ],
      "timeline": "5–7 working days",
      "pitch": "A realistic mockup with the technical document your manufacturer needs to quote and sample.",
@@ -264,7 +286,8 @@
     {
      "id": "custom-mockup",
      "name": "Custom garment design",
-     "priceNGN": 130000,
+     "priceNGN": 80000,
+     "priceUSD": 95,
      "timeline": "3–5 working days",
      "pitch": "A garment designed around your idea, including cut, panels and colour, shown as a realistic mockup.",
      "includes": [
@@ -278,8 +301,12 @@
      "id": "mockup-custom-graphic-files",
      "name": "Graphic, mockup and tech pack",
      "priceNGN": [
-      400000,
-      650000
+      150000,
+      250000
+     ],
+     "priceUSD": [
+      280,
+      450
      ],
      "timeline": "7–10 working days",
      "featured": true,
@@ -297,8 +324,12 @@
      "name": "Complete garment development",
      "badge": "Production ready",
      "priceNGN": [
-      700000,
-      1400000
+      280000,
+      550000
+     ],
+     "priceUSD": [
+      500,
+      1000
      ],
      "timeline": "3–4 weeks",
      "pitch": "A garment designed from the ground up and fully documented for sampling and production.",
@@ -315,8 +346,12 @@
        "id": "custom-graphic-option",
        "label": "Add an original graphic",
        "priceAdjustmentNGN": [
-        100000,
-        200000
+        40000,
+        80000
+       ],
+       "priceAdjustmentUSD": [
+        70,
+        140
        ]
       }
      ]
@@ -333,8 +368,12 @@
      "id": "single-page-no-backend",
      "name": "One-page website",
      "priceNGN": [
-      420000,
-      1100000
+      150000,
+      350000
+     ],
+     "priceUSD": [
+      300,
+      750
      ],
      "timeline": "1–2 weeks",
      "featured": true,
@@ -352,8 +391,12 @@
      "id": "single-page-with-backend",
      "name": "One-page website with backend",
      "priceNGN": [
-      1000000,
-      2200000
+      350000,
+      700000
+     ],
+     "priceUSD": [
+      700,
+      1500
      ],
      "timeline": "3–4 weeks",
      "pitch": "A single page that also collects and stores information, such as bookings, sign-ups or orders.",
@@ -370,8 +413,12 @@
      "name": "Multi-page website",
      "badge": "Recommended",
      "priceNGN": [
-      1400000,
-      4000000
+      450000,
+      1200000
+     ],
+     "priceUSD": [
+      950,
+      2600
      ],
      "timeline": "4–8 weeks",
      "featured": true,
@@ -389,8 +436,12 @@
      "id": "backend-dev",
      "name": "Web application development",
      "priceNGN": [
-      4000000,
-      14000000
+      1500000,
+      5000000
+     ],
+     "priceUSD": [
+      2800,
+      9000
      ],
      "timeline": "8–12 weeks",
      "pitch": "A working first version of your platform, with accounts, a database and the features your users need.",
@@ -408,8 +459,12 @@
      "name": "UI/UX design",
      "unit": "per screen",
      "priceNGN": [
-      140000,
-      350000
+      45000,
+      90000
+     ],
+     "priceUSD": [
+      100,
+      250
      ],
      "timeline": "3–5 working days",
      "pitch": "Interface design for websites and apps, tested as a clickable prototype before development.",
@@ -424,8 +479,12 @@
      "id": "domain-hosting",
      "name": "Domain and hosting setup",
      "priceNGN": [
-      100000,
-      200000
+      80000,
+      150000
+     ],
+     "priceUSD": [
+      70,
+      140
      ],
      "timeline": "1–3 working days",
      "pitch": "Your own web address and hosting, connected and secured for the first year.",
@@ -439,6 +498,7 @@
      "id": "free-hosting-setup",
      "name": "Free hosting setup",
      "priceNGN": 0,
+     "priceUSD": 0,
      "timeline": "1 working day",
      "pitch": "Your website published on a free address, such as yourname.vercel.app, when we build it.",
      "includes": [
@@ -464,7 +524,7 @@
   "steps": [
    {
     "title": "Choose your services",
-    "text": "Add a package or individual services. Your estimate updates as you go, in naira and dollars."
+    "text": "Add a package or individual services. Your estimate updates as you go."
    },
    {
     "title": "Share your details",
@@ -533,7 +593,7 @@
    },
    {
     "q": "Do you work with clients outside Nigeria?",
-    "a": "Yes. We work remotely with clients anywhere. Dollar figures are a guide based on the current exchange rate, and we agree the currency and payment method with you before work starts."
+    "a": "Yes. We work remotely with clients anywhere. International prices are in US dollars, and we agree the payment method with you before work starts. Naira prices are for clients based in Nigeria."
    }
   ],
   "cta": {
@@ -692,7 +752,7 @@
     },
     {
      "title": "Estimates and orders",
-     "text": "Prices on this site are estimates. Sending an order or getting an invoice from this site does not create a contract and does not oblige either of us to go ahead. Work is agreed only when we confirm the scope and final price with you in writing (WhatsApp and email count) and your deposit has been received. We may decline any order."
+     "text": "Prices on this site are estimates. Sending an order or getting an invoice from this site does not create a contract and does not oblige either of us to go ahead. Work is agreed only when we confirm the scope and final price with you in writing (WhatsApp and email count) and your deposit has been received. We may decline any order. Naira prices are for clients based in Nigeria; everyone else is quoted from our international prices in US dollars, whichever list was selected."
     },
     {
      "title": "Payment",

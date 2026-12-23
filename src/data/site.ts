@@ -24,7 +24,7 @@ export interface SiteContent {
   proof: { workHeading: string; reviewsHeading: string };
   /** `updated` is stored with each order, so it is always clear which version a client accepted. */
   terms: { updated: string; intro: string; sections: { title: string; text: string }[]; privacy: { title: string; text: string }[] };
-  /** Naira per 1 US dollar. Every dollar figure is worked out from this. */
+  /** Naira per 1 US dollar. Only used for services without their own dollar price. */
   ngnPerUsd: number;
 }
 
@@ -36,7 +36,7 @@ export const DEFAULT_SITE: SiteContent = {
     delivery: '1–6 weeks',
   },
   steps: [
-    { title: 'Choose your services', text: 'Add a package or individual services. Your estimate updates as you go, in naira and dollars.' },
+    { title: 'Choose your services', text: 'Add a package or individual services. Your estimate updates as you go.' },
     { title: 'Share your details', text: 'Tell us about the project and add notes where something is specific. We price those items with you.' },
     { title: 'Send your order', text: 'Send your estimate by WhatsApp or email. We confirm the scope, final price and start date in writing.' },
   ],
@@ -75,7 +75,7 @@ export const DEFAULT_SITE: SiteContent = {
     { q: "What if I don't like the first draft?", a: 'Every service lists its rounds of revisions. A round is one set of changes sent together, within the brief we agreed. A new direction or extra items are quoted separately.' },
     { q: "Can you do something that isn't listed?", a: 'Yes. Add the nearest service and leave a note, or message us. Items with notes are priced with you directly.' },
     { q: 'How long does a project take?', a: 'Each service shows an estimated timeframe, counted from the day we have your deposit and full brief. Waiting for feedback or content adds to it. If you have a fixed date, tell us before we start.' },
-    { q: 'Do you work with clients outside Nigeria?', a: 'Yes. We work remotely with clients anywhere. Dollar figures are a guide based on the current exchange rate, and we agree the currency and payment method with you before work starts.' },
+    { q: 'Do you work with clients outside Nigeria?', a: 'Yes. We work remotely with clients anywhere. International prices are in US dollars, and we agree the payment method with you before work starts. Naira prices are for clients based in Nigeria.' },
   ],
   cta: {
     heading: 'Ready to start your project?',
@@ -124,7 +124,7 @@ export const DEFAULT_SITE: SiteContent = {
     intro: 'Plain rules that keep both of us safe. Please read them before you order.',
     sections: [
       { title: "Who we are and what this covers", text: "These terms are between you, the client, and Shadrach Adejare trading as XENODESIGNS (\"we\", \"us\"), based in Lagos, Nigeria. They apply to every service on this site and to any other work we agree to do for you. If we both sign a separate agreement for a project, that agreement wins where the two differ." },
-      { title: "Estimates and orders", text: "Prices on this site are estimates. Sending an order or getting an invoice from this site does not create a contract and does not oblige either of us to go ahead. Work is agreed only when we confirm the scope and final price with you in writing (WhatsApp and email count) and your deposit has been received. We may decline any order." },
+      { title: "Estimates and orders", text: "Prices on this site are estimates. Sending an order or getting an invoice from this site does not create a contract and does not oblige either of us to go ahead. Work is agreed only when we confirm the scope and final price with you in writing (WhatsApp and email count) and your deposit has been received. We may decline any order. Naira prices are for clients based in Nigeria; everyone else is quoted from our international prices in US dollars, whichever list was selected." },
       { title: "Payment", text: "The deposit and balance shown on your invoice apply unless we agree otherwise in writing. The balance is due when you approve the work and before we hand over final files or put a site live on your domain. Third-party costs such as domains, hosting, fonts, stock images and printing are yours. If a payment is late we may pause work, withhold files or take unpaid work offline until it is settled." },
       { title: "What we need from you", text: "You agree to give us a clear brief, content and feedback on time, and to name one person who can approve the work. You confirm that you have the right to use everything you give us, including logos, photos, text, names and faces, and you will cover us for any claim that arises because you did not. Check every proof carefully: once you approve it, spelling, prices, dates, sizes and other details in it are your responsibility, including after printing or production." },
       { title: "Changes and extra work", text: "Your package includes the rounds of changes listed. A round is one set of changes sent together. Revisions are changes within the agreed brief. A new direction, new items or changes after approval are extra work, quoted before we do it." },

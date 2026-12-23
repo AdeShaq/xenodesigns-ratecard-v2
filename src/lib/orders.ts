@@ -1,3 +1,4 @@
+import type { Currency } from './money';
 import type { Totals } from './pricing';
 import { getSupabase } from './supabase';
 import type { ClientInfo } from './types';
@@ -35,16 +36,18 @@ export interface Order {
   pending_count: number;
   admin_note: string;
   created_at: string;
+  /** total_ngn, max_ngn and unit_ngn are in this currency; the column names predate dollar prices. */
+  currency: Currency;
   terms_accepted_at: string | null;
   terms: { updated?: string } | null;
 }
 
 /** Sends the order to the studio's inbox. Same id = same order, so going back to fix a detail doesn't duplicate it. */
-export async function submitOrder(id: string, number: string, client: ClientInfo, totals: Totals, isQuote: boolean, accepted: boolean) {
+export async function submitOrder(id: string, number: string, client: ClientInfo, totals: Totals, isQuote: boolean, accepted: boolean, currency: Currency) {
   const lines: SavedLine[] = totals.lines.map(l => ({
     name: l.service.tier ? `${l.service.name} package` : l.service.name,
     quantity: l.line.quantity,
-    unit_ngn: l.unitNGN,
+    unit_ngn: l.unit,
     pending: l.pending,
     extras: (l.service.options ?? []).filter(o => l.line.optionIds.includes(o.id)).map(o => o.label),
     note: l.line.note.trim().slice(0, 1000),
@@ -52,8 +55,8 @@ export async function submitOrder(id: string, number: string, client: ClientInfo
   const { error } = await (await getSupabase()).rpc('submit_order', {
     p_id: id,
     p_order: {
-      number, is_quote: isQuote, accepted, client_name: client.name, company: client.company, email: client.email, phone: client.phone,
-      lines, total_ngn: totals.ngn, max_ngn: totals.ngnMax, pending_count: totals.pendingCount,
+      number, is_quote: isQuote, accepted, currency, client_name: client.name, company: client.company, email: client.email, phone: client.phone,
+      lines, total_ngn: totals.total, max_ngn: totals.max, pending_count: totals.pendingCount,
     },
   });
   if (error) throw error;
@@ -90,7 +93,7 @@ const cell = (v: string | number) => {
 };
 
 export const ordersCsv = (orders: Order[]) => [
-  ['Date', 'Invoice', 'Status', 'Name', 'Company', 'Email', 'WhatsApp', 'Items', 'Total NGN', 'Notes'],
+  ['Date', 'Invoice', 'Status', 'Name', 'Company', 'Email', 'WhatsApp', 'Items', 'Currency', 'Total', 'Notes'],
   ...orders.map(o => [o.created_at.slice(0, 10), o.number, o.status, o.client_name, o.company, o.email, o.phone,
-    o.lines.map(l => `${l.quantity} x ${l.name}`).join('; '), Number(o.total_ngn), o.admin_note]),
+    o.lines.map(l => `${l.quantity} x ${l.name}`).join('; '), o.currency, Number(o.total_ngn), o.admin_note]),
 ].map(r => r.map(cell).join(',')).join('\r\n');

@@ -1,7 +1,7 @@
 import { useRef, type MouseEvent } from 'react';
 import Stepper from '../../components/ui/Stepper';
 import { ServicePrice } from '../../components/ui/Estimate';
-import { ngn, priceLabel } from '../../lib/money';
+import { hi, priceLabel } from '../../lib/money';
 import { fullName } from '../../lib/routes';
 import { useStore } from '../../lib/store';
 import type { Service } from '../../lib/types';
@@ -9,7 +9,7 @@ import { Tick } from './Hero';
 
 /** A service as a card: a soft light follows the cursor, and picking it lights the edge blue. */
 export default function ServiceCard({ s }: { s: Service }) {
-  const { lineFor, dispatch, quoteMode } = useStore();
+  const { lineFor, dispatch, quoteMode, extraOf, money } = useStore();
   const line = lineFor(s.id);
   const qty = line?.quantity ?? 0;
   const ref = useRef<HTMLDivElement>(null);
@@ -53,7 +53,7 @@ export default function ServiceCard({ s }: { s: Service }) {
             <label key={o.id} className="flex items-center gap-3 text-sm cursor-pointer">
               <input type="checkbox" className="size-4 accent-[var(--color-bright)]" checked={line.optionIds.includes(o.id)}
                 onChange={() => dispatch({ type: 'toggleOption', serviceId: s.id, optionId: o.id })} />
-              <span>{o.label}{o.priceAdjustmentNGN !== undefined && <span className="text-mist"> (+{priceLabel(o.priceAdjustmentNGN, ngn)})</span>}</span>
+              <span>{o.label}{hi(extraOf(o)) > 0 && <span className="text-mist"> (+{priceLabel(extraOf(o), money)})</span>}</span>
             </label>
           ))}
           {!quoteMode && (

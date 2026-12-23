@@ -2,12 +2,13 @@ import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import Counter from '../../components/reactbits/Counter';
 import GlassSurface from '../../components/reactbits/GlassSurface';
+import { SYMBOL } from '../../lib/money';
 import { prefersReducedMotion } from '../../lib/motion';
 import { useStore } from '../../lib/store';
 
 /** Glass bar with a rolling total. Slides up once something is in the order; goes straight to the invoice. */
 export default function OrderDock({ onOpen, onInvoice }: { onOpen: () => void; onInvoice: () => void }) {
-  const { totals, quoteMode } = useStore();
+  const { totals, quoteMode, currency } = useStore();
   const n = totals.itemCount;
   // A small bump each time the order grows, so adding something is felt.
   const cta = useRef<HTMLButtonElement>(null);
@@ -23,7 +24,7 @@ export default function OrderDock({ onOpen, onInvoice }: { onOpen: () => void; o
           <button onClick={onOpen} className="min-w-0 text-left leading-tight" aria-label={`Review order, ${n} items`}>
             <span className="block truncate text-xs text-mist underline underline-offset-2">{n} item{n === 1 ? '' : 's'}{totals.pendingCount ? `, ${totals.pendingCount} to discuss` : quoteMode ? '' : ', estimated total'}</span>
             <span className="figure flex items-baseline text-2xl">
-              ₦<Counter value={totals.ngn} fontSize={24} fontWeight={700} textColor="var(--color-snow)" padding={0} gap={0} format={{ useGrouping: true }} locale="en-NG" />
+              {SYMBOL[currency]}<Counter value={totals.total} fontSize={24} fontWeight={700} textColor="var(--color-snow)" padding={0} gap={0} format={{ useGrouping: true }} locale="en-US" />
             </span>
           </button>
           <button ref={cta} onClick={onInvoice} className="btn btn-accent shrink-0 py-3">Get invoice</button>

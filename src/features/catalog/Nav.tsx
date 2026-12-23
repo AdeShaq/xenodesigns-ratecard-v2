@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import GlassSurface from '../../components/reactbits/GlassSurface';
+import CurrencySwitch from '../../components/ui/CurrencySwitch';
 import { categoryHref, trackHref, trackOf, type Route } from '../../lib/routes';
 import { useStore } from '../../lib/store';
 
@@ -39,7 +40,8 @@ export default function Nav({ route, onReopenGate }: { route: Route; onReopenGat
               </li>
             ))}
           </ul>
-          <a href={site.contact.whatsappLink} target="_blank" rel="noreferrer" className="btn btn-ghost ml-auto py-2 px-4 text-sm md:ml-0">Talk to us</a>
+          <span className="ml-auto hidden sm:block md:ml-0"><CurrencySwitch compact /></span>
+          <a href={site.contact.whatsappLink} target="_blank" rel="noreferrer" className="btn btn-ghost ml-auto py-2 px-4 text-sm sm:ml-0">Talk to us</a>
           <button className="grid size-10 place-items-center rounded-full bg-white/10 md:hidden" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(m => !m)}>
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2"><path d={menu ? 'M6 6l12 12M18 6L6 18' : 'M4 8h16M4 16h16'} /></svg>
           </button>
@@ -50,6 +52,7 @@ export default function Nav({ route, onReopenGate }: { route: Route; onReopenGat
           {links.map(([id, label]) => (
             <li key={id}><a href={id} className="block w-full rounded-2xl px-4 py-3 text-left text-lg font-medium hover:bg-white/10">{label}</a></li>
           ))}
+          <li className="flex items-center justify-between gap-3 px-4 py-3"><span className="text-mist">Prices for</span><CurrencySwitch /></li>
           <li><button className="w-full rounded-2xl px-4 py-3 text-left text-mist hover:bg-white/10" onClick={onReopenGate}>Choose again: {site.tracks.design.name.toLowerCase()} or {site.tracks.dev.name.toLowerCase()}</button></li>
         </ul>
       )}

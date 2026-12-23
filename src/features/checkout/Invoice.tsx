@@ -1,5 +1,4 @@
 import { forwardRef } from 'react';
-import { ngn, usd } from '../../lib/money';
 import { useStore } from '../../lib/store';
 import type { ClientInfo } from '../../lib/types';
 
@@ -13,7 +12,7 @@ interface Props {
 
 /** The full sheet is 794px wide (A4 at 96dpi), so exports look the same from every device. Height follows the content. */
 const Invoice = forwardRef<HTMLDivElement, Props>(({ client, number, date, compact }, ref) => {
-  const { totals, quoteMode, site: { contact, payment, invoice } } = useStore();
+  const { totals, quoteMode, money, currency, site: { contact, payment, invoice } } = useStore();
   const pad = compact ? 'px-5' : 'px-12';
   const day = date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -65,14 +64,14 @@ const Invoice = forwardRef<HTMLDivElement, Props>(({ client, number, date, compa
                 <tr key={l.service.id} className="border-b border-ink-faint align-top">
                   <td className="py-3.5 pr-4">
                     <p className="text-[17px] font-semibold leading-snug">{l.service.tier ? `${l.service.name} package` : l.service.name}</p>
-                    {compact && l.line.quantity > 1 && <p className="text-sm">{l.line.quantity} × {l.pending ? 'to discuss' : ngn(l.unitNGN)}</p>}
+                    {compact && l.line.quantity > 1 && <p className="text-sm">{l.line.quantity} × {l.pending ? 'to discuss' : money(l.unit)}</p>}
                     <p className="mt-1 text-sm leading-snug text-ink-soft">{contents.join(', ')}</p>
                     {extras.map(o => <p key={o.id} className="mt-1 text-sm">+ {o.label}</p>)}
                     {l.line.note.trim() && <p className="mt-2 border-l-[3px] border-accent pl-2.5 text-sm">Brief: {l.line.note.trim()}</p>}
                   </td>
-                  {!compact && <td className="figure py-3.5 text-right text-[17px]">{l.pending ? '' : ngn(l.unitNGN)}</td>}
+                  {!compact && <td className="figure py-3.5 text-right text-[17px]">{l.pending ? '' : money(l.unit)}</td>}
                   {!compact && <td className="figure py-3.5 text-center text-[17px]">{l.line.quantity}</td>}
-                  <td className="figure whitespace-nowrap py-3.5 text-right text-[17px]">{l.pending ? 'To discuss' : l.totalNGN === 0 ? 'Free' : ngn(l.totalNGN)}</td>
+                  <td className="figure whitespace-nowrap py-3.5 text-right text-[17px]">{l.pending ? 'To discuss' : l.total === 0 ? 'Free' : money(l.total)}</td>
                 </tr>
               );
             })}
@@ -84,15 +83,15 @@ const Invoice = forwardRef<HTMLDivElement, Props>(({ client, number, date, compa
         <div className={compact ? '' : 'max-w-[300px]'}>
           <p className="font-semibold">Payment</p>
           {payment.map((p, i) => (
-            <p key={i} className="mt-1 text-sm"><span className="figure">{p.share}%</span> {p.when}: <span className="figure whitespace-nowrap">{ngn(totals.ngn * p.share / 100)}</span></p>
+            <p key={i} className="mt-1 text-sm"><span className="figure">{p.share}%</span> {p.when}: <span className="figure whitespace-nowrap">{money(totals.total * p.share / 100)}</span></p>
           ))}
           {!quoteMode && <p className="mt-3 text-sm text-ink-soft">{invoice.note}</p>}
         </div>
         <div className={`rounded-2xl bg-ink text-white ${compact ? 'p-5' : 'min-w-[320px] p-6 text-right'}`}>
           <p>{totals.pendingCount ? 'Estimated subtotal, before items to discuss' : quoteMode ? 'Total' : 'Estimated total'}</p>
-          <p className="figure mt-1 text-[44px] leading-none">{ngn(totals.ngn)}</p>
-          <p className="mt-2 text-sm">about {usd(Math.round(totals.usd))}</p>
-          {!quoteMode && totals.ngnMax > totals.ngn && <p className="text-sm">up to {ngn(totals.ngnMax)} depending on scope</p>}
+          <p className="figure mt-1 text-[44px] leading-none">{money(totals.total)}</p>
+          <p className="mt-2 text-sm">{currency === 'NGN' ? 'Nigerian naira' : 'US dollars'}</p>
+          {!quoteMode && totals.max > totals.total && <p className="text-sm">up to {money(totals.max)} depending on scope</p>}
         </div>
       </section>
 

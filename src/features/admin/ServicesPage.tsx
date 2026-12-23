@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { ArrowDown01Icon, ArrowUp01Icon, Copy01Icon, PencilEdit01Icon } from '@hugeicons/core-free-icons';
 import Dialog from '../../components/ui/Dialog';
 import { isCatalog, tidyCatalog } from '../../lib/content';
-import { hi, isRange, lo, ngn, priceLabel } from '../../lib/money';
+import { extraIn, format, hi, isRange, lo, priceIn, priceLabel, SYMBOL, type Currency } from '../../lib/money';
 import { trackOf } from '../../lib/routes';
 import { useStore } from '../../lib/store';
 import type { Category, Price, Service, ServiceOption, Tier, Track } from '../../lib/types';
@@ -90,7 +90,7 @@ export default function ServicesPage({ draft, edit }: Draft<Category[]>) {
                     <span aria-hidden className="size-9 shrink-0 rounded-lg border border-line" style={{ background: LOOKS.find(l => l[0] === s.tier)?.[2] ?? 'transparent' }} />
                     <span className="min-w-0">
                       <span className="block truncate font-medium">{s.name || 'Untitled'}{s.featured && <span className="ml-2 text-sm text-sky">Recommended</span>}{s.badge && <span className="ml-2 text-sm text-mist">{s.badge}</span>}</span>
-                      <span className="block truncate text-sm text-mist">{s.tier ? 'Package' : 'Service'}, {priceLabel(s.priceNGN, ngn)}{s.includes?.length ? `, ${s.includes.length} deliverables` : ''}</span>
+                      <span className="block truncate text-sm text-mist">{s.tier ? 'Package' : 'Service'}, {priceLabel(s.priceNGN, n => format(n, 'NGN'))} / {priceLabel(priceIn(s, 'USD', site.ngnPerUsd), n => format(n, 'USD'))}{s.includes?.length ? `, ${s.includes.length} deliverables` : ''}</span>
                     </span>
                   </button>
                   <span className="ml-auto flex items-center">
@@ -129,24 +129,27 @@ export default function ServicesPage({ draft, edit }: Draft<Category[]>) {
   );
 }
 
-const PriceFields = ({ value, onChange, name = 'Price' }: { value: Price; onChange: (p: Price) => void; name?: string }) => (
-  <div>
-    <div className="grid gap-3 sm:grid-cols-2">
-      <NumberField label={Array.isArray(value) ? `${name} from (₦)` : `${name} (₦)`} value={lo(value)} onChange={n => onChange(Array.isArray(value) ? [n, hi(value)] : n)} />
-      {Array.isArray(value) && <NumberField label={`${name} up to (₦)`} value={hi(value)} onChange={n => onChange([lo(value), n])} />}
+function PriceFields({ value, onChange, name = 'Price', currency }: { value: Price; onChange: (p: Price) => void; name?: string; currency: Currency }) {
+  const sign = SYMBOL[currency];
+  return (
+    <div className="grid content-start gap-3 rounded-2xl border border-line p-4">
+      <p className="font-medium">{currency === 'NGN' ? 'Nigeria' : 'International'}</p>
+      <NumberField label={Array.isArray(value) ? `${name} from (${sign})` : `${name} (${sign})`} value={lo(value)} onChange={n => onChange(Array.isArray(value) ? [n, hi(value)] : n)} />
+      {Array.isArray(value) && <NumberField label={`${name} up to (${sign})`} value={hi(value)} onChange={n => onChange([lo(value), n])} />}
+      <label className="flex cursor-pointer items-center gap-2 text-sm">
+        <input type="checkbox" className="size-4 accent-[var(--color-bright)]" checked={Array.isArray(value)} onChange={e => onChange(e.target.checked ? [lo(value), hi(value)] : lo(value))} />
+        Depends on scope, show a range
+      </label>
+      {Array.isArray(value) && isRange(value) && value[0] > value[1] && <p className="text-sm text-mist">The lower price will be shown first.</p>}
     </div>
-    <label className="mt-2 flex cursor-pointer items-center gap-2 text-sm">
-      <input type="checkbox" className="size-4 accent-[var(--color-bright)]" checked={Array.isArray(value)} onChange={e => onChange(e.target.checked ? [lo(value), hi(value)] : lo(value))} />
-      It depends on scope, show a price range
-    </label>
-    {Array.isArray(value) && isRange(value) && value[0] > value[1] && <p className="mt-1 text-sm text-mist">The lower price will be shown first.</p>}
-  </div>
-);
+  );
+}
 
 function ServiceForm({ s, sections, section, onChange, onSection, onRemove }: {
   s: Service; sections: Category[]; section: string;
   onChange: (s: Service) => void; onSection: (id: string) => void; onRemove: () => void;
 }) {
+  const rate = useStore().site.ngnPerUsd;
   const [preview, setPreview] = useState(false);
   const set = (patch: Partial<Service>) => onChange({ ...s, ...patch });
   const setOption = (i: number, patch: Partial<ServiceOption>) => set({ options: replaceAt(s.options!, i, { ...s.options![i], ...patch }) });
@@ -197,7 +200,10 @@ function ServiceForm({ s, sections, section, onChange, onSection, onRemove }: {
             <Switch on={!!s.featured} label="Recommended" onChange={on => set({ featured: on || undefined })} />
           </div>
 
-          <PriceFields value={s.priceNGN} onChange={priceNGN => set({ priceNGN })} />
+          <div className="grid gap-3 sm:grid-cols-2">
+            <PriceFields currency="NGN" value={s.priceNGN} onChange={priceNGN => set({ priceNGN })} />
+            <PriceFields currency="USD" value={priceIn(s, 'USD', rate)} onChange={priceUSD => set({ priceUSD })} />
+          </div>
           <ListEditor label="Deliverables: what's included" addLabel="Add a deliverable" placeholder="Business card design" items={s.includes ?? []} onChange={includes => set({ includes })} />
 
           <div className="grid gap-3 sm:grid-cols-2">
@@ -212,7 +218,10 @@ function ServiceForm({ s, sections, section, onChange, onSection, onRemove }: {
             {s.options?.map((o, i) => (
               <div key={o.id} className="mt-2 grid gap-3 rounded-2xl border border-line p-4">
                 <Field label="Extra" value={o.label} onChange={label => setOption(i, { label })} placeholder="Add a custom graphic" />
-                <PriceFields name="Adds" value={o.priceAdjustmentNGN ?? 0} onChange={priceAdjustmentNGN => setOption(i, { priceAdjustmentNGN })} />
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <PriceFields name="Adds" currency="NGN" value={o.priceAdjustmentNGN ?? 0} onChange={priceAdjustmentNGN => setOption(i, { priceAdjustmentNGN })} />
+                  <PriceFields name="Adds" currency="USD" value={extraIn(o, 'USD', rate)} onChange={priceAdjustmentUSD => setOption(i, { priceAdjustmentUSD })} />
+                </div>
                 <ConfirmButton label="Remove this extra" confirm="Tap again to remove" className="justify-self-start" onConfirm={() => set({ options: removeAt(s.options!, i) })} />
               </div>
             ))}

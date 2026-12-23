@@ -1,6 +1,6 @@
 import { useState, type Dispatch, type SetStateAction } from 'react';
 import Dialog from '../../components/ui/Dialog';
-import { ngn } from '../../lib/money';
+import { format } from '../../lib/money';
 import { deleteOrder, ordersCsv, STATUSES, updateOrder, type Order, type Status } from '../../lib/orders';
 import { PageTitle } from './Dashboard';
 import { Area, ConfirmButton } from './fields';
@@ -70,7 +70,7 @@ export function OrderRow({ o, setOrders }: { o: Order; setOrders: OrdersProps['s
     <li className="border-t border-line first:border-t-0">
       <button onClick={() => setOpen(true)} className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 rounded-xl px-2 py-3 text-left hover:bg-white/5">
         <span className="truncate font-semibold">{o.client_name}{o.company && <span className="font-normal text-mist">, {o.company}</span>}</span>
-        <span className="figure text-right">{ngn(Number(o.total_ngn))}</span>
+        <span className="figure text-right">{format(Number(o.total_ngn), o.currency)}</span>
         <span className="truncate text-sm text-mist">{day(o.created_at)}, {o.lines.map(l => l.name).join(', ')}</span>
         <span className={`chip justify-self-end !py-0.5 ${STATUS_STYLE[o.status]}`}>{statusName(o.status)}</span>
       </button>
@@ -116,14 +116,14 @@ function OrderDialog({ o, open, onClose, setOrders }: { o: Order; open: boolean;
       <ul className="mt-5 border-y border-line">
         {o.lines.map((l, i) => (
           <li key={i} className="border-t border-line py-3 first:border-t-0">
-            <div className="flex justify-between gap-4"><span className="font-medium">{l.quantity > 1 ? `${l.quantity} × ` : ''}{l.name}</span><span className="figure shrink-0">{l.pending ? 'To discuss' : ngn(l.unit_ngn * l.quantity)}</span></div>
+            <div className="flex justify-between gap-4"><span className="font-medium">{l.quantity > 1 ? `${l.quantity} × ` : ''}{l.name}</span><span className="figure shrink-0">{l.pending ? 'To discuss' : format(l.unit_ngn * l.quantity, o.currency)}</span></div>
             {l.extras?.map(x => <p key={x} className="text-sm text-mist">+ {x}</p>)}
             {l.note && <p className="mt-1.5 whitespace-pre-wrap break-words border-l-2 border-bright pl-3 text-sm">{l.note}</p>}
           </li>
         ))}
       </ul>
-      <div className="mt-4 flex items-baseline justify-between"><span className="text-mist">{o.pending_count ? 'Subtotal' : 'Total'}</span><span className="figure text-3xl">{ngn(Number(o.total_ngn))}</span></div>
-      {Number(o.max_ngn) > Number(o.total_ngn) && <p className="text-right text-sm text-mist">up to {ngn(Number(o.max_ngn))} depending on scope</p>}
+      <div className="mt-4 flex items-baseline justify-between"><span className="text-mist">{o.pending_count ? 'Subtotal' : 'Total'}</span><span className="figure text-3xl">{format(Number(o.total_ngn), o.currency)}</span></div>
+      {Number(o.max_ngn) > Number(o.total_ngn) && <p className="text-right text-sm text-mist">up to {format(Number(o.max_ngn), o.currency)} depending on scope</p>}
       <Area label="Private note" className="mt-5" rows={3} value={note} onChange={setNote} />
       {note !== o.admin_note && <button className="btn btn-ghost mt-2 px-4 py-2 text-sm" onClick={() => void patch({ admin_note: note })}>Save note</button>}
       <div className="mt-6"><ConfirmButton label="Delete this order" confirm="Tap again to delete it for good" onConfirm={async () => {

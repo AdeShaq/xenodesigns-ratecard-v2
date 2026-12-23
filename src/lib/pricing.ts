@@ -1,27 +1,22 @@
-import { hi, lo } from './money';
+import { extraIn, hi, lo, priceIn, type Currency } from './money';
 import type { Category, OrderLine, Service } from './types';
 
-/** USD is always derived from naira with one rate, never typed in by hand. */
-export const toUSD = (ngnAmount: number, ngnPerUsd: number) => ngnPerUsd > 0 ? Math.round((ngnAmount / ngnPerUsd) * 100) / 100 : 0;
-
+/** Every amount is in the currency the totals were computed for. */
 export interface PricedLine {
   line: OrderLine;
   service: Service;
-  unitNGN: number;
-  unitNGNMax: number;
-  unitUSD: number;
+  unit: number;
+  unitMax: number;
   /** Has a client note, so the price is confirmed after consultation. */
   pending: boolean;
-  totalNGN: number;
-  totalUSD: number;
+  total: number;
 }
 
 export interface Totals {
   lines: PricedLine[];
-  ngn: number;
+  total: number;
   /** Upper bound of the order when ranged services are priced at their max. */
-  ngnMax: number;
-  usd: number;
+  max: number;
   pendingCount: number;
   itemCount: number;
 }
@@ -32,38 +27,34 @@ export const indexCatalog = (catalog: Category[]) => {
   return map;
 };
 
-export function priceLine(line: OrderLine, service: Service, quoteMode: boolean, ngnPerUsd: number): PricedLine {
-  const opts = (service.options ?? []).filter(o => line.optionIds.includes(o.id));
-  let unitNGN = lo(service.priceNGN) + opts.reduce((a, o) => a + lo(o.priceAdjustmentNGN), 0);
-  const unitNGNMax = hi(service.priceNGN) + opts.reduce((a, o) => a + hi(o.priceAdjustmentNGN), 0);
-  if (quoteMode && line.agreedNGN !== undefined) unitNGN = line.agreedNGN;
-  const unitUSD = toUSD(unitNGN, ngnPerUsd);
-  // In quote mode the agency sets the price, so notes never hold the line back.
+export function priceLine(line: OrderLine, service: Service, quoteMode: boolean, currency: Currency, rate: number): PricedLine {
+  const base = priceIn(service, currency, rate);
+  const extras = (service.options ?? []).filter(o => line.optionIds.includes(o.id)).map(o => extraIn(o, currency, rate));
+  const agreed = quoteMode ? line.agreed?.[currency] : undefined;
+  const unit = agreed ?? extras.reduce<number>((a, e) => a + lo(e), lo(base));
+  // In quote mode the studio sets the price, so notes never hold the line back.
   const pending = !quoteMode && line.note.trim().length > 0;
   return {
     line,
     service,
-    unitNGN,
-    unitNGNMax: quoteMode && line.agreedNGN !== undefined ? unitNGN : unitNGNMax,
-    unitUSD,
+    unit,
+    unitMax: agreed ?? extras.reduce<number>((a, e) => a + hi(e), hi(base)),
     pending,
-    totalNGN: pending ? 0 : unitNGN * line.quantity,
-    totalUSD: pending ? 0 : unitUSD * line.quantity,
+    total: pending ? 0 : unit * line.quantity,
   };
 }
 
-export function computeTotals(order: OrderLine[], catalog: Category[], quoteMode: boolean, ngnPerUsd: number): Totals {
+export function computeTotals(order: OrderLine[], catalog: Category[], quoteMode: boolean, currency: Currency, rate: number): Totals {
   const index = indexCatalog(catalog);
   const lines: PricedLine[] = [];
   for (const l of order) {
     const s = index.get(l.serviceId);
-    if (s && l.quantity > 0) lines.push(priceLine(l, s, quoteMode, ngnPerUsd));
+    if (s && l.quantity > 0) lines.push(priceLine(l, s, quoteMode, currency, rate));
   }
   return {
     lines,
-    ngn: lines.reduce((a, l) => a + l.totalNGN, 0),
-    ngnMax: lines.reduce((a, l) => a + (l.pending ? 0 : l.unitNGNMax * l.line.quantity), 0),
-    usd: Math.round(lines.reduce((a, l) => a + l.totalUSD, 0) * 100) / 100,
+    total: lines.reduce((a, l) => a + l.total, 0),
+    max: lines.reduce((a, l) => a + (l.pending ? 0 : l.unitMax * l.line.quantity), 0),
     pendingCount: lines.filter(l => l.pending).length,
     itemCount: lines.reduce((a, l) => a + l.line.quantity, 0),
   };

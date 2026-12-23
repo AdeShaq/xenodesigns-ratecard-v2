@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react';
 import Dialog from '../../components/ui/Dialog';
 import Stepper from '../../components/ui/Stepper';
 import { FREE_HOSTING_SERVICE_ID, HOSTING_SERVICE_ID, WEB_SERVICE_IDS } from '../../data/site';
-import { hi, isRange, lo, ngn, priceLabel, usd } from '../../lib/money';
+import { hi, isRange, lo, priceLabel, SYMBOL } from '../../lib/money';
 import { fullName, picksFrom } from '../../lib/routes';
 import { useStore } from '../../lib/store';
 
 export default function OrderDrawer({ open, onClose, onCheckout }: { open: boolean; onClose: () => void; onCheckout: () => void }) {
-  const { catalog, totals, order, dispatch, quoteMode, site } = useStore();
+  const { catalog, totals, order, dispatch, quoteMode, site, money, priceOf, currency } = useStore();
   const has = (id: string) => order.some(l => l.serviceId === id);
   const needsHosting = WEB_SERVICE_IDS.some(has) && !has(HOSTING_SERVICE_ID) && !has(FREE_HOSTING_SERVICE_ID);
   const [armed, setArmed] = useState(false);
@@ -41,20 +41,20 @@ export default function OrderDrawer({ open, onClose, onCheckout }: { open: boole
                   <div className="min-w-0">
                     <p className="font-semibold">{l.service.tier ? `${l.service.name} package` : l.service.name}</p>
                     <p className="text-sm text-mist">
-                      {l.pending ? 'Priced after a short chat' : `${quoteMode ? '' : 'Est. '}${ngn(l.unitNGN)} each`}
-                      {!l.pending && !quoteMode && isRange(l.service.priceNGN) && ` (up to ${ngn(hi(l.service.priceNGN))})`}
+                      {l.pending ? 'Priced after a short chat' : `${quoteMode ? '' : 'Est. '}${money(l.unit)} each`}
+                      {!l.pending && !quoteMode && isRange(priceOf(l.service)) && ` (up to ${money(hi(priceOf(l.service)))})`}
                     </p>
                   </div>
-                  <p className={`figure shrink-0 text-lg ${l.pending ? 'text-sky' : ''}`}>{l.pending ? 'To discuss' : l.totalNGN === 0 ? 'Free' : ngn(l.totalNGN)}</p>
+                  <p className={`figure shrink-0 text-lg ${l.pending ? 'text-sky' : ''}`}>{l.pending ? 'To discuss' : l.total === 0 ? 'Free' : money(l.total)}</p>
                 </div>
                 <div className="mt-3 flex items-center justify-between gap-3">
                   <Stepper value={l.line.quantity} label={l.service.name} onChange={n => dispatch({ type: 'qty', serviceId: l.service.id, quantity: n })} />
                   {quoteMode && (
                     <label className="relative w-40">
                       <span className="sr-only">Agreed price per unit for {l.service.name}</span>
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-mist">₦</span>
-                      <input type="number" min={0} inputMode="numeric" className="field py-1.5 pl-7 text-sm" placeholder={String(lo(l.service.priceNGN))}
-                        value={l.line.agreedNGN ?? ''} onChange={e => dispatch({ type: 'agreed', serviceId: l.service.id, value: e.target.value === '' ? undefined : Math.max(0, Number(e.target.value)) })} />
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-mist">{SYMBOL[currency]}</span>
+                      <input type="number" min={0} inputMode="numeric" className="field py-1.5 pl-7 text-sm" placeholder={String(lo(priceOf(l.service)))}
+                        value={l.line.agreed?.[currency] ?? ''} onChange={e => dispatch({ type: 'agreed', serviceId: l.service.id, currency, value: e.target.value === '' ? undefined : Math.max(0, Number(e.target.value)) })} />
                     </label>
                   )}
                 </div>
@@ -83,7 +83,7 @@ export default function OrderDrawer({ open, onClose, onCheckout }: { open: boole
               <ul className="mt-2 space-y-2">
                 {suggestions.map(({ service: s }) => (
                   <li key={s.id} className="flex items-center justify-between gap-4 rounded-2xl bg-white/5 p-3 pl-4">
-                    <span className="min-w-0"><span className="block truncate font-medium">{fullName(s)}</span><span className="text-sm text-mist">Est. {priceLabel(s.priceNGN, ngn)}</span></span>
+                    <span className="min-w-0"><span className="block truncate font-medium">{fullName(s)}</span><span className="text-sm text-mist">Est. {priceLabel(priceOf(s), money)}</span></span>
                     <Stepper value={0} label={fullName(s)} onChange={n => dispatch({ type: 'qty', serviceId: s.id, quantity: n })} />
                   </li>
                 ))}
@@ -93,12 +93,12 @@ export default function OrderDrawer({ open, onClose, onCheckout }: { open: boole
 
           <div className="mt-6 border-t border-line pt-5">
             <p className="text-sm text-mist">{totals.pendingCount ? 'Estimated subtotal, before items we discuss' : quoteMode ? 'Quoted total' : 'Estimated total'}</p>
-            <p className="figure mt-1 text-5xl">{ngn(totals.ngn)}</p>
-            <p className="mt-1 text-mist">about {usd(Math.round(totals.usd))}{totals.ngnMax > totals.ngn && `, up to ${ngn(totals.ngnMax)} depending on scope`}</p>
+            <p className="figure mt-1 text-5xl">{money(totals.total)}</p>
+            {totals.max > totals.total && <p className="mt-1 text-mist">up to {money(totals.max)} depending on scope</p>}
             <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
               {site.payment.map(t => (
                 <div key={t.share} className="rounded-2xl bg-white/5 p-3">
-                  <p className="figure text-xl">{ngn(totals.ngn * t.share / 100)}</p>
+                  <p className="figure text-xl">{money(totals.total * t.share / 100)}</p>
                   <p className="text-mist">{t.share}% {t.when}</p>
                 </div>
               ))}

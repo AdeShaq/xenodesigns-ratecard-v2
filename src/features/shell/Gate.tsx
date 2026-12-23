@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { lo, ngn } from '../../lib/money';
+import CurrencySwitch from '../../components/ui/CurrencySwitch';
+import { lo } from '../../lib/money';
 import { prefersReducedMotion } from '../../lib/motion';
 import { trackHref, trackOf } from '../../lib/routes';
 import { useStore } from '../../lib/store';
@@ -14,7 +15,7 @@ const DOORS: { track: Track; hinge: string; ajar: string; face: string; swing: n
 
 /** First question on arrival. The chosen door swings open and its light carries the visitor to that page. */
 export default function Gate({ onEnter, onGone }: { onEnter: (href: string) => void; onGone: () => void }) {
-  const { catalog, site } = useStore();
+  const { catalog, site, money, priceOf } = useStore();
   const root = useRef<HTMLDivElement>(null);
   const light = useRef<HTMLDivElement>(null);
   const [leaving, setLeaving] = useState(false);
@@ -61,7 +62,7 @@ export default function Gate({ onEnter, onGone }: { onEnter: (href: string) => v
         <div className="mt-6 grid min-h-[440px] flex-1 grid-rows-2 gap-4 sm:mt-9 md:max-h-[560px] md:grid-cols-2 md:grid-rows-1 md:gap-8">
           {DOORS.map(d => {
             const inside = catalog.filter(c => trackOf(c) === d.track);
-            const prices = inside.flatMap(c => c.services.map(s => lo(s.priceNGN))).filter(n => n > 0);
+            const prices = inside.flatMap(c => c.services.map(s => lo(priceOf(s)))).filter(n => n > 0);
             const t = site.tracks[d.track];
             return (
               <button key={d.track} data-doorway disabled={leaving} onClick={e => leave(trackHref(d.track), e.currentTarget, d.swing)}
@@ -73,7 +74,7 @@ export default function Gate({ onEnter, onGone }: { onEnter: (href: string) => v
                   <span className="mt-2 max-w-sm text-mist sm:mt-3 sm:text-lg">{t.door}</span>
                   <span className="mt-4 hidden flex-wrap gap-2 md:flex">{inside.map(c => <span key={c.id} className="chip bg-current/8">{c.title}</span>)}</span>
                   <span className="mt-auto flex items-end justify-between gap-4">
-                    {prices.length > 0 ? <span className="text-sm text-mist">Estimates from<span className="figure block text-lg text-snow sm:text-2xl">{ngn(Math.min(...prices))}</span></span> : <span />}
+                    {prices.length > 0 ? <span className="text-sm text-mist">Estimates from<span className="figure block text-lg text-snow sm:text-2xl">{money(Math.min(...prices))}</span></span> : <span />}
                     <span className="btn btn-accent px-5 py-2.5">Open</span>
                   </span>
                   <span aria-hidden className={`absolute top-1/2 hidden h-16 w-1.5 -translate-y-1/2 rounded-full bg-current/25 md:block ${d.track === 'design' ? 'right-3' : 'left-3'}`} />
@@ -82,7 +83,8 @@ export default function Gate({ onEnter, onGone }: { onEnter: (href: string) => v
             );
           })}
         </div>
-        <button data-gate-text onClick={() => leave('#/')} className="mx-auto mt-5 px-4 py-2 text-mist underline underline-offset-4 hover:text-snow">{site.gate.skip}</button>
+        <div data-gate-text className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2"><CurrencySwitch />
+        <button onClick={() => leave('#/')} className="px-4 py-2 text-mist underline underline-offset-4 hover:text-snow">{site.gate.skip}</button></div>
       </div>
       <div ref={light} aria-hidden className="pointer-events-none invisible fixed inset-0 bg-[radial-gradient(circle_at_50%_45%,#ffffff_0%,#7fb8ff_35%,#1e3fd8_90%)]" />
     </div>

@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Dialog from '../../components/ui/Dialog';
-import { ngn } from '../../lib/money';
 import { submitOrder } from '../../lib/orders';
 import { makeInvoiceNumber } from '../../lib/pricing';
 import { useStore } from '../../lib/store';
@@ -12,7 +11,7 @@ const STEPS = ['Your details', 'Your invoice'] as const;
 const emailOk = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim());
 
 export default function Checkout({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { totals, quoteMode, site } = useStore();
+  const { totals, quoteMode, site, money, currency } = useStore();
   const phone = usePhone();
   const [step, setStep] = useState(0);
   const [client, setClient] = useState<ClientInfo>({ name: '', company: '', email: '', phone: '' });
@@ -39,7 +38,7 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
 
   // Never blocks the invoice: if this fails it is tried again when they send or download it.
   const record = async () => {
-    try { await submitOrder(meta.id, meta.number, client, totals, quoteMode, accepted); setSent(true); } catch { setSent(false); }
+    try { await submitOrder(meta.id, meta.number, client, totals, quoteMode, accepted, currency); setSent(true); } catch { setSent(false); }
   };
 
   const run = async (label: string, fn: () => Promise<void>) => {
@@ -54,10 +53,10 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
     let m = `Hi XENODESIGNS, I'm ${client.name.trim()}${client.company ? ` from ${client.company.trim()}` : ''}.\n`;
     m += `Here's my order (${meta.number}):\n\n`;
     for (const l of totals.lines) {
-      m += `• ${(l.service.tier ? `${l.service.name} package` : l.service.name)}${l.line.quantity > 1 ? ` ×${l.line.quantity}` : ''}: ${l.pending ? 'to discuss' : ngn(l.totalNGN)}\n`;
+      m += `• ${(l.service.tier ? `${l.service.name} package` : l.service.name)}${l.line.quantity > 1 ? ` ×${l.line.quantity}` : ''}: ${l.pending ? 'to discuss' : money(l.total)}\n`;
       if (l.line.note.trim()) m += `   Brief: ${l.line.note.trim()}\n`;
     }
-    m += `\n${quoteMode ? 'Total' : totals.pendingCount ? 'Estimated subtotal' : 'Estimated total'}: ${ngn(totals.ngn)}\nEmail: ${client.email.trim()}`;
+    m += `\n${quoteMode ? 'Total' : totals.pendingCount ? 'Estimated subtotal' : 'Estimated total'}: ${money(totals.total)}\nEmail: ${client.email.trim()}`;
     if (accepted) m += `\nI accepted the terms (version ${site.terms.updated}).`;
     return m;
   };
@@ -135,8 +134,9 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
             );
           })}
           <div className="rounded-2xl bg-white/5 p-4 text-sm text-mist">
-            <p className="flex items-baseline justify-between gap-4 text-base text-snow"><span>{quoteMode ? 'Total' : 'Estimated total'}</span><span className="figure text-2xl">{ngn(totals.ngn)}</span></p>
+            <p className="flex items-baseline justify-between gap-4 text-base text-snow"><span>{quoteMode ? 'Total' : 'Estimated total'}</span><span className="figure text-2xl">{money(totals.total)}</span></p>
             {!quoteMode && <p className="mt-2">This is an estimate, not a bill. We agree the final price with you before any work starts, then it is {site.payment.map(p => `${p.share}% ${p.when}`).join(' and ')}.</p>}
+            {currency === 'NGN' && !quoteMode && <p className="mt-2">Naira prices are for clients based in Nigeria.</p>}
             {totals.pendingCount > 0 && <p className="mt-2 text-sky">{totals.pendingCount} item{totals.pendingCount > 1 ? 's' : ''} with a note will be priced with you.</p>}
           </div>
           {!quoteMode && (

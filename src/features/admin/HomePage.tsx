@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { ngn } from '../../lib/money';
+import { format, type Currency } from '../../lib/money';
 import type { Order } from '../../lib/orders';
 import { useStore } from '../../lib/store';
 import type { Category } from '../../lib/types';
@@ -7,7 +7,10 @@ import { PageTitle } from './Dashboard';
 import { Panel } from './fields';
 import { OrdersState, OrderRow, type OrdersProps } from './OrdersPage';
 
-const sum = (l: Order[]) => l.reduce((a, o) => a + Number(o.total_ngn), 0);
+/** Naira and dollar orders are never added together. */
+const worth = (l: Order[]) => (['NGN', 'USD'] as Currency[])
+  .map(c => [c, l.filter(o => o.currency === c).reduce((a, o) => a + Number(o.total_ngn), 0)] as const)
+  .filter(([, n]) => n > 0).map(([c, n]) => format(n, c)).join(' + ') || '₦0';
 
 export default function HomePage({ orders, setOrders, failed, reload, catalog }: OrdersProps & { catalog: Category[] }) {
   const { quoteMode, setQuoteMode } = useStore();
@@ -28,9 +31,9 @@ export default function HomePage({ orders, setOrders, failed, reload, catalog }:
   const services = catalog.flatMap(c => c.services);
   const most = stats.top[0]?.[1] ?? 1;
   const tiles: [string, string, string, string][] = [
-    ['New orders', String(stats.fresh.length), stats.fresh.length ? `Worth ${ngn(sum(stats.fresh))}` : 'All caught up', '#/admin/orders'],
-    ['In progress', String(stats.open.length), stats.open.length ? `Worth ${ngn(sum(stats.open))}` : 'Nothing open', '#/admin/orders'],
-    ['Completed this month', ngn(sum(stats.done)), `${stats.done.length} of ${stats.month.length} orders this month`, '#/admin/orders'],
+    ['New orders', String(stats.fresh.length), stats.fresh.length ? `Worth ${worth(stats.fresh)}` : 'All caught up', '#/admin/orders'],
+    ['In progress', String(stats.open.length), stats.open.length ? `Worth ${worth(stats.open)}` : 'Nothing open', '#/admin/orders'],
+    ['Completed this month', String(stats.done.length), stats.done.length ? `Worth ${worth(stats.done)}` : `${stats.month.length} orders this month`, '#/admin/orders'],
     ['On your rate card', String(services.filter(s => !s.hidden).length), `${services.filter(s => s.tier && !s.hidden).length} packages, ${services.filter(s => s.hidden).length} hidden`, '#/admin/services'],
   ];
 

@@ -3,7 +3,7 @@ import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
 import CardSwap, { Card } from '../../components/reactbits/CardSwap';
 import { EstimateTag } from '../../components/ui/Estimate';
-import { lo, ngn } from '../../lib/money';
+import { lo } from '../../lib/money';
 import { categoryHref, fullName, picksFrom, trackHref } from '../../lib/routes';
 import { prefersReducedMotion } from '../../lib/motion';
 import { useStore } from '../../lib/store';
@@ -16,9 +16,9 @@ const TIER_TINT: Record<string, string> = {
 };
 
 export default function Hero() {
-  const { catalog, site } = useStore();
+  const { catalog, site, money, priceOf } = useStore();
   const picks = picksFrom(catalog).slice(0, 4);
-  const prices = catalog.flatMap(c => c.services.map(x => lo(x.priceNGN))).filter(n => n > 0);
+  const prices = catalog.flatMap(c => c.services.map(x => lo(priceOf(x)))).filter(n => n > 0);
   const root = useRef<HTMLElement>(null);
 
   // One load sequence: headline lines rise out of a mask, then copy and buttons follow.
@@ -50,7 +50,7 @@ export default function Hero() {
             <a className="btn btn-ghost" href={trackHref('dev')}>{site.tracks.dev.name} services</a>
           </div>
           <dl data-fade className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-line pt-6 text-sm sm:gap-6">
-            <div><dt className="text-mist">Estimates from</dt><dd className="figure mt-1 text-base sm:text-xl">{ngn(prices.length ? Math.min(...prices) : 0)}</dd></div>
+            <div><dt className="text-mist">Estimates from</dt><dd className="figure mt-1 text-base sm:text-xl">{money(prices.length ? Math.min(...prices) : 0)}</dd></div>
             <div><dt className="text-mist">Typical timeline</dt><dd className="figure mt-1 text-base sm:text-xl">{site.hero.delivery}</dd></div>
             <div><dt className="text-mist">To start</dt><dd className="figure mt-1 text-base sm:text-xl">{site.payment[0]?.share ?? 0}% upfront</dd></div>
           </dl>
@@ -67,7 +67,7 @@ export default function Hero() {
                     {p.badge && <span className="chip bg-snow text-night">{p.badge}</span>}
                   </div>
                   <p className={`display mt-auto ${p.name.length > 12 ? 'text-3xl' : 'text-5xl'}`}>{fullName(p).replace(/ package$/, '')}</p>
-                  <p className="figure mt-3 flex items-center gap-3 text-3xl">{ngn(lo(p.priceNGN))}<EstimateTag /></p>
+                  <p className="figure mt-3 flex items-center gap-3 text-3xl">{money(lo(priceOf(p)))}<EstimateTag /></p>
                   <ul className="mt-5 space-y-1.5 text-[15px] opacity-90">
                     {p.includes?.slice(0, 4).map(i => <li key={i} className="flex gap-2"><Tick />{i}</li>)}
                   </ul>

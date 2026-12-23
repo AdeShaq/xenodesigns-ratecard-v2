@@ -1,6 +1,6 @@
 import AnimatedContent from '../../components/reactbits/AnimatedContent';
 import { EstimateTag } from '../../components/ui/Estimate';
-import { lo, ngn } from '../../lib/money';
+import { lo } from '../../lib/money';
 import { categoryHref, picksFrom, trackHref, trackOf, type Pick } from '../../lib/routes';
 import { useStore } from '../../lib/store';
 import type { Category, Track } from '../../lib/types';
@@ -31,10 +31,11 @@ export function Picks({ picks, heading, intro }: { picks: Pick[]; heading: strin
 
 /** Links to each category page, with what's inside and where estimates start. */
 export function CategoryCards({ categories }: { categories: Category[] }) {
+  const { money, priceOf } = useStore();
   return (
     <AnimatedContent className={`grid gap-4 md:grid-cols-2 ${categories.length % 3 === 0 ? 'lg:grid-cols-3' : ''}`} {...reveal}>
       {categories.map(c => {
-        const prices = c.services.map(s => lo(s.priceNGN)).filter(n => n > 0);
+        const prices = c.services.map(s => lo(priceOf(s))).filter(n => n > 0);
         return (
           <a key={c.id} href={categoryHref(c.id)} className="group card relative flex min-h-64 flex-col overflow-hidden p-6 transition-[border-color,transform] duration-500 hover:-translate-y-1 hover:border-bright sm:p-8">
             <span aria-hidden className="absolute inset-0 origin-bottom scale-y-0 bg-[linear-gradient(0deg,#1e3fd8,#3d74f5)] transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-y-100 group-focus-visible:scale-y-100" />
@@ -42,7 +43,7 @@ export function CategoryCards({ categories }: { categories: Category[] }) {
               <span className="display text-[clamp(1.75rem,3.4vw,2.6rem)]">{c.title}</span>
               <span className="mt-3 max-w-md text-mist transition-colors duration-500">{c.intro}</span>
               <span className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-8">
-                {prices.length > 0 ? <span><EstimateTag className="mb-2" /><span className="figure block text-xl">from {ngn(Math.min(...prices))}</span></span> : <span />}
+                {prices.length > 0 ? <span><EstimateTag className="mb-2" /><span className="figure block text-xl">from {money(Math.min(...prices))}</span></span> : <span />}
                 <span className="font-semibold underline underline-offset-4">See {c.services.length} {c.services.length === 1 ? 'option' : 'options'}</span>
               </span>
             </span>

@@ -14,13 +14,13 @@ const isPrice = (p: unknown): p is Price => isNum(p) || (Array.isArray(p) && p.l
 const optStr = (v: unknown) => v === undefined || typeof v === 'string';
 
 const isService = (s: any): s is Service =>
-  !!s && typeof s.id === 'string' && typeof s.name === 'string' && typeof s.pitch === 'string' && isPrice(s.priceNGN)
+  !!s && typeof s.id === 'string' && typeof s.name === 'string' && typeof s.pitch === 'string' && isPrice(s.priceNGN) && (s.priceUSD === undefined || isPrice(s.priceUSD))
   && [s.hidden, s.featured].every(v => v === undefined || typeof v === 'boolean')
   && [s.bestFor, s.timeline, s.badge, s.unit].every(optStr)
   && (s.tier === undefined || ['bronze', 'silver', 'gold', 'diamond'].includes(s.tier))
   && (s.includes === undefined || (Array.isArray(s.includes) && s.includes.every((i: unknown) => typeof i === 'string')))
   && (s.options === undefined || (Array.isArray(s.options) && s.options.every((o: any) =>
-    o && typeof o.id === 'string' && typeof o.label === 'string' && (o.priceAdjustmentNGN === undefined || isPrice(o.priceAdjustmentNGN)))));
+    o && typeof o.id === 'string' && typeof o.label === 'string' && [o.priceAdjustmentNGN, o.priceAdjustmentUSD].every(p => p === undefined || isPrice(p)))));
 
 export const isCatalog = (x: unknown): x is Category[] =>
   Array.isArray(x) && x.every((c: any) => c && typeof c.id === 'string' && typeof c.title === 'string' && typeof c.intro === 'string'
@@ -55,10 +55,11 @@ export const tidyCatalog = (catalog: Category[]): Category[] =>
     ...c,
     services: c.services.filter(s => s.name.trim() || s.pitch.trim()).map(s => {
       const includes = s.includes?.map(i => i.trim()).filter(Boolean);
-      const options = s.options?.filter(o => o.label.trim()).map(o => ({ ...o, priceAdjustmentNGN: tidyPrice(o.priceAdjustmentNGN ?? 0) }));
+      const options = s.options?.filter(o => o.label.trim()).map(o => ({ ...o, priceAdjustmentNGN: tidyPrice(o.priceAdjustmentNGN ?? 0), priceAdjustmentUSD: o.priceAdjustmentUSD && tidyPrice(o.priceAdjustmentUSD) }));
       const next: Service = {
         ...s,
         priceNGN: tidyPrice(s.priceNGN),
+        priceUSD: s.priceUSD === undefined ? undefined : tidyPrice(s.priceUSD),
         bestFor: text(s.bestFor), timeline: text(s.timeline), badge: text(s.badge), unit: text(s.unit),
         hidden: s.hidden || undefined,
         featured: s.featured || undefined,

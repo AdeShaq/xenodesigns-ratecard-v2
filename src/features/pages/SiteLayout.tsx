@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Route } from '../../lib/routes';
 import { useStore } from '../../lib/store';
+import CurrencySwitch from '../../components/ui/CurrencySwitch';
 import Faq from '../catalog/Faq';
 import FinalCta from '../catalog/FinalCta';
 import Nav from '../catalog/Nav';
@@ -42,7 +43,8 @@ export default function SiteLayout({ route, onReopenGate }: { route: Exclude<Rou
       {/* Room for the order bar only while it is on screen. */}
       <footer className={`mx-auto flex w-full max-w-7xl flex-wrap justify-between gap-4 border-t border-line px-5 pt-6 text-sm text-mist sm:px-8 ${totals.itemCount ? 'pb-28' : 'pb-6'}`}>
         <p className="max-w-xl">© {new Date().getFullYear()} XENODESIGNS. Prices are estimates. We agree the final price with you before any work starts.</p>
-        <div className="flex flex-wrap gap-5">
+        <div className="flex flex-wrap items-center gap-5">
+          <CurrencySwitch />
           <a className="hover:text-snow" href="#/terms">Terms and privacy</a>
           <a className="hover:text-snow" href={contact.portfolio} target="_blank" rel="noreferrer">Portfolio</a>
           <a className="hover:text-snow" href={contact.instagramLink} target="_blank" rel="noreferrer">Instagram</a>
