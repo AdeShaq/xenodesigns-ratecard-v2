@@ -33,7 +33,7 @@ export function Work({ sections }: { sections?: string[] }) {
             <>
               <span className="block h-64 overflow-hidden rounded-3xl bg-[#1b1b1b] sm:h-96">
                 <img src={w.image} alt={`${w.title}, ${w.kind.toLowerCase()}`} loading="lazy" decoding="async" draggable={false} onContextMenu={e => e.preventDefault()}
-                  className="h-full w-auto min-w-44 max-w-[82vw] select-none object-contain transition-transform duration-700 ease-out hover:scale-[1.03] sm:max-w-none" />
+                  className="h-full w-auto min-w-44 max-w-[82vw] select-none object-cover transition-transform duration-700 ease-out hover:scale-[1.03] sm:max-w-none sm:object-contain" />
               </span>
               <span className="mt-3 block font-semibold">{w.title}</span>
               <span className="block text-sm text-mist">{w.kind}</span>

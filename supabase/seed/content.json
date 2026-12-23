@@ -811,6 +811,13 @@
     "image": "https://res.cloudinary.com/dta4rqdyc/image/upload/f_auto,q_auto,c_limit,w_900/v1758898318/MAIN_VLUE_FRONT_bvoew2.png"
    },
    {
+    "title": "EduAPP",
+    "kind": "University timetable app for iPhone and Android",
+    "section": "apps",
+    "link": "https://xenodesigns-portfolio.vercel.app/development/eduapp",
+    "image": "/work/eduapp.webp"
+   },
+   {
     "title": "Aspire 360",
     "kind": "Event packaging",
     "section": "brand",
@@ -823,6 +830,13 @@
     "section": "web",
     "link": "",
     "image": "/work/drug-consult.webp"
+   },
+   {
+    "title": "xLock",
+    "kind": "Daily discipline app for Android",
+    "section": "apps",
+    "link": "https://xenodesigns-portfolio.vercel.app/development/xlock",
+    "image": "/work/xlock.webp"
    },
    {
     "title": "Radiant",

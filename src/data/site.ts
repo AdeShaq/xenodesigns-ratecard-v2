@@ -110,8 +110,10 @@ export const DEFAULT_SITE: SiteContent = {
   work: [
     { title: "Ibinabo", kind: "Single cover", section: "graphics", link: '', image: "https://res.cloudinary.com/dta4rqdyc/image/upload/f_auto,q_auto,c_limit,w_900/v1758829744/IBINABO_igzdcf.png" },
     { title: "REP", kind: "Jersey design", section: "clothing", link: '', image: "https://res.cloudinary.com/dta4rqdyc/image/upload/f_auto,q_auto,c_limit,w_900/v1758898318/MAIN_VLUE_FRONT_bvoew2.png" },
+    { title: "EduAPP", kind: "University timetable app for iPhone and Android", section: "apps", link: "https://xenodesigns-portfolio.vercel.app/development/eduapp", image: "/work/eduapp.webp" },
     { title: "Aspire 360", kind: "Event packaging", section: "brand", link: '', image: "https://res.cloudinary.com/dta4rqdyc/image/upload/f_auto,q_auto,c_limit,w_900/v1758830185/BAG-1_jgqkw7.png" },
     { title: "Drug Consult", kind: "Pharmacy store demo", section: "web", link: '', image: "/work/drug-consult.webp" },
+    { title: "xLock", kind: "Daily discipline app for Android", section: "apps", link: "https://xenodesigns-portfolio.vercel.app/development/xlock", image: "/work/xlock.webp" },
     { title: "Radiant", kind: "Church convention poster", section: "graphics", link: '', image: "https://res.cloudinary.com/dta4rqdyc/image/upload/f_auto,q_auto,c_limit,w_900/v1758829879/radiant_gtlhrz.png" },
     { title: "Enigma", kind: "Streetwear graphic", section: "clothing", link: '', image: "https://res.cloudinary.com/dta4rqdyc/image/upload/f_auto,q_auto,c_limit,w_900/v1758830686/enigma_j9cvh8.png" },
     { title: "Nife", kind: "Portfolio website", section: "web", link: '', image: "/work/nife.webp" },
