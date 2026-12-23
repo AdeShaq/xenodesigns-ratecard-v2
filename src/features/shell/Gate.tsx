@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
-import CurrencySwitch from '../../components/ui/CurrencySwitch';
+import PriceListNote from '../../components/ui/PriceListNote';
 import { lo } from '../../lib/money';
 import { prefersReducedMotion } from '../../lib/motion';
 import { trackHref, trackOf } from '../../lib/routes';
@@ -83,7 +83,7 @@ export default function Gate({ onEnter, onGone }: { onEnter: (href: string) => v
             );
           })}
         </div>
-        <div data-gate-text className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2"><CurrencySwitch />
+        <div data-gate-text className="mt-4 flex flex-col items-center gap-1 text-center"><PriceListNote />
         <button onClick={() => leave('#/')} className="px-4 py-2 text-mist underline underline-offset-4 hover:text-snow">{site.gate.skip}</button></div>
       </div>
       <div ref={light} aria-hidden className="pointer-events-none invisible fixed inset-0 bg-[radial-gradient(circle_at_50%_45%,#ffffff_0%,#7fb8ff_35%,#1e3fd8_90%)]" />

@@ -90,7 +90,7 @@ const Invoice = forwardRef<HTMLDivElement, Props>(({ client, number, date, compa
         <div className={`rounded-2xl bg-ink text-white ${compact ? 'p-5' : 'min-w-[320px] p-6 text-right'}`}>
           <p>{totals.pendingCount ? 'Estimated subtotal, before items to discuss' : quoteMode ? 'Total' : 'Estimated total'}</p>
           <p className="figure mt-1 text-[44px] leading-none">{money(totals.total)}</p>
-          <p className="mt-2 text-sm">{currency === 'NGN' ? 'Nigerian naira' : 'US dollars'}</p>
+          <p className="mt-2 text-sm">{currency === 'NGN' ? 'Nigerian naira, price list for Nigeria' : 'US dollars, international price list'}</p>
           {!quoteMode && totals.max > totals.total && <p className="text-sm">up to {money(totals.max)} depending on scope</p>}
         </div>
       </section>

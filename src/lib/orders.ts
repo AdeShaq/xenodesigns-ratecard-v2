@@ -1,3 +1,4 @@
+import { countryName } from './country';
 import type { Currency } from './money';
 import type { Totals } from './pricing';
 import { getSupabase } from './supabase';
@@ -38,12 +39,15 @@ export interface Order {
   created_at: string;
   /** total_ngn, max_ngn and unit_ngn are in this currency; the column names predate dollar prices. */
   currency: Currency;
+  /** Where the client says they are based, and where the order was sent from. Empty on older orders and quotes. */
+  country: string | null;
+  seen_country: string | null;
   terms_accepted_at: string | null;
   terms: { updated?: string } | null;
 }
 
 /** Sends the order to the studio's inbox. Same id = same order, so going back to fix a detail doesn't duplicate it. */
-export async function submitOrder(id: string, number: string, client: ClientInfo, totals: Totals, isQuote: boolean, accepted: boolean, currency: Currency) {
+export async function submitOrder(id: string, number: string, client: ClientInfo, totals: Totals, isQuote: boolean, accepted: boolean, currency: Currency, country: string | null, seenCountry: string | null) {
   const lines: SavedLine[] = totals.lines.map(l => ({
     name: l.service.tier ? `${l.service.name} package` : l.service.name,
     quantity: l.line.quantity,
@@ -55,7 +59,7 @@ export async function submitOrder(id: string, number: string, client: ClientInfo
   const { error } = await (await getSupabase()).rpc('submit_order', {
     p_id: id,
     p_order: {
-      number, is_quote: isQuote, accepted, currency, client_name: client.name, company: client.company, email: client.email, phone: client.phone,
+      number, is_quote: isQuote, accepted, currency, country, seen_country: seenCountry, client_name: client.name, company: client.company, email: client.email, phone: client.phone,
       lines, total_ngn: totals.total, max_ngn: totals.max, pending_count: totals.pendingCount,
     },
   });
@@ -93,7 +97,7 @@ const cell = (v: string | number) => {
 };
 
 export const ordersCsv = (orders: Order[]) => [
-  ['Date', 'Invoice', 'Status', 'Name', 'Company', 'Email', 'WhatsApp', 'Items', 'Currency', 'Total', 'Notes'],
-  ...orders.map(o => [o.created_at.slice(0, 10), o.number, o.status, o.client_name, o.company, o.email, o.phone,
+  ['Date', 'Invoice', 'Status', 'Name', 'Company', 'Email', 'WhatsApp', 'Country', 'Items', 'Currency', 'Total', 'Notes'],
+  ...orders.map(o => [o.created_at.slice(0, 10), o.number, o.status, o.client_name, o.company, o.email, o.phone, o.country ? countryName(o.country) : '',
     o.lines.map(l => `${l.quantity} x ${l.name}`).join('; '), o.currency, Number(o.total_ngn), o.admin_note]),
 ].map(r => r.map(cell).join(',')).join('\r\n');

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Dialog from '../../components/ui/Dialog';
+import { COUNTRIES, countryName } from '../../lib/country';
 import { submitOrder } from '../../lib/orders';
 import { makeInvoiceNumber } from '../../lib/pricing';
 import { useStore } from '../../lib/store';
@@ -11,7 +12,7 @@ const STEPS = ['Your details', 'Your invoice'] as const;
 const emailOk = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim());
 
 export default function Checkout({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { totals, quoteMode, site, money, currency } = useStore();
+  const { totals, quoteMode, site, money, currency, country, setCountry, seenCountry } = useStore();
   const phone = usePhone();
   const [step, setStep] = useState(0);
   const [client, setClient] = useState<ClientInfo>({ name: '', company: '', email: '', phone: '' });
@@ -32,13 +33,14 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
     email: emailOk(client.email) ? '' : 'Enter an email like name@example.com.',
   };
   // A quote is filled in by the studio, so there is no client on screen to accept anything.
-  const detailsOk = !errors.name && !errors.email && (accepted || quoteMode);
+  const countryOk = quoteMode || !!country;
+  const detailsOk = countryOk && !errors.name && !errors.email && (accepted || quoteMode);
   const file = `${meta.number}`;
   const invoiceRef = useRef<HTMLDivElement>(null);
 
   // Never blocks the invoice: if this fails it is tried again when they send or download it.
   const record = async () => {
-    try { await submitOrder(meta.id, meta.number, client, totals, quoteMode, accepted, currency); setSent(true); } catch { setSent(false); }
+    try { await submitOrder(meta.id, meta.number, client, totals, quoteMode, accepted, currency, quoteMode ? null : country, seenCountry); setSent(true); } catch { setSent(false); }
   };
 
   const run = async (label: string, fn: () => Promise<void>) => {
@@ -57,6 +59,7 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
       if (l.line.note.trim()) m += `   Brief: ${l.line.note.trim()}\n`;
     }
     m += `\n${quoteMode ? 'Total' : totals.pendingCount ? 'Estimated subtotal' : 'Estimated total'}: ${money(totals.total)}\nEmail: ${client.email.trim()}`;
+    if (!quoteMode && country) m += `\nCountry: ${countryName(country)}`;
     if (accepted) m += `\nI accepted the terms (version ${site.terms.updated}).`;
     return m;
   };
@@ -133,10 +136,21 @@ export default function Checkout({ open, onClose }: { open: boolean; onClose: ()
               </div>
             );
           })}
+          {!quoteMode && (
+            <div>
+              <label htmlFor="c-country" className="font-medium">Country your business is based in</label>
+              <select id="c-country" autoComplete="country" className={`field mt-1.5 ${touched && !countryOk ? '!border-alert' : ''}`} value={country ?? ''} aria-invalid={touched && !countryOk} aria-describedby="c-country-note" onChange={e => setCountry(e.target.value)}>
+                <option value="" disabled>Choose your country</option>
+                <option value="NG">Nigeria</option>
+                {COUNTRIES.filter(c => c.code !== 'NG').map(c => <option key={c.code} value={c.code}>{c.name}</option>)}
+              </select>
+              {touched && !countryOk && <p className="mt-1 text-sm text-alert">Choose your country so we show the right prices.</p>}
+              <p id="c-country-note" role="status" className="mt-1 text-sm text-mist">{currency === 'NGN' ? 'Clients in Nigeria are priced in naira.' : 'Clients outside Nigeria are priced in US dollars.'}</p>
+            </div>
+          )}
           <div className="rounded-2xl bg-white/5 p-4 text-sm text-mist">
             <p className="flex items-baseline justify-between gap-4 text-base text-snow"><span>{quoteMode ? 'Total' : 'Estimated total'}</span><span className="figure text-2xl">{money(totals.total)}</span></p>
             {!quoteMode && <p className="mt-2">This is an estimate, not a bill. We agree the final price with you before any work starts, then it is {site.payment.map(p => `${p.share}% ${p.when}`).join(' and ')}.</p>}
-            {currency === 'NGN' && !quoteMode && <p className="mt-2">Naira prices are for clients based in Nigeria.</p>}
             {totals.pendingCount > 0 && <p className="mt-2 text-sky">{totals.pendingCount} item{totals.pendingCount > 1 ? 's' : ''} with a note will be priced with you.</p>}
           </div>
           {!quoteMode && (

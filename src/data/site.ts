@@ -32,8 +32,8 @@ export const DEFAULT_SITE: SiteContent = {
   hero: {
     badge: 'Clear estimates for every service',
     headline: ['Look like the', 'brand you are', 'becoming.'],
-    intro: 'XENODESIGNS is a design and development studio working with clients worldwide on brand identity, graphics, clothing and websites. Choose what you need and see your estimate straight away.',
-    delivery: '1–6 weeks',
+    intro: 'XENODESIGNS is a design and development studio working with clients worldwide on brand identity, graphics, clothing, websites and mobile apps. Choose what you need and see your estimate straight away.',
+    delivery: '1–8 weeks',
   },
   steps: [
     { title: 'Choose your services', text: 'Add a package or individual services. Your estimate updates as you go.' },
@@ -54,9 +54,9 @@ export const DEFAULT_SITE: SiteContent = {
     },
     dev: {
       name: 'Development',
-      door: 'Websites, web applications, UI/UX design and hosting.',
-      heading: 'Websites built around your business.',
-      intro: 'From a single page to a full web application, designed and developed by one studio.',
+      door: 'Websites, mobile apps, web applications and UI/UX design.',
+      heading: 'Websites and apps built around your business.',
+      intro: 'From a single page to a finished mobile app, designed and developed by one studio.',
     },
   },
   picks: {
@@ -74,8 +74,9 @@ export const DEFAULT_SITE: SiteContent = {
     { q: 'Who owns the work?', a: 'You own the final approved design once it is paid for in full. We stay its creator, so we may show it in our portfolio, on social media and when pitching for other work. If your project has to stay private, tell us before we start and we will agree that in writing.' },
     { q: "What if I don't like the first draft?", a: 'Every service lists its rounds of revisions. A round is one set of changes sent together, within the brief we agreed. A new direction or extra items are quoted separately.' },
     { q: "Can you do something that isn't listed?", a: 'Yes. Add the nearest service and leave a note, or message us. Items with notes are priced with you directly.' },
+    { q: 'What does a mobile app cost to run?', a: 'Apple and Google charge their own developer account fees, and some apps need paid services such as hosting or SMS. Those are paid by you, in your own accounts, and we list them before we start.' },
     { q: 'How long does a project take?', a: 'Each service shows an estimated timeframe, counted from the day we have your deposit and full brief. Waiting for feedback or content adds to it. If you have a fixed date, tell us before we start.' },
-    { q: 'Do you work with clients outside Nigeria?', a: 'Yes. We work remotely with clients anywhere. International prices are in US dollars, and we agree the payment method with you before work starts. Naira prices are for clients based in Nigeria.' },
+    { q: 'Do you work with clients outside Nigeria?', a: 'Yes. We work remotely with clients anywhere. Clients based in Nigeria see our naira prices and everyone else sees our international prices in US dollars. We agree the payment method with you before work starts.' },
   ],
   cta: {
     heading: 'Ready to start your project?',
@@ -124,7 +125,7 @@ export const DEFAULT_SITE: SiteContent = {
     intro: 'Plain rules that keep both of us safe. Please read them before you order.',
     sections: [
       { title: "Who we are and what this covers", text: "These terms are between you, the client, and Shadrach Adejare trading as XENODESIGNS (\"we\", \"us\"), based in Lagos, Nigeria. They apply to every service on this site and to any other work we agree to do for you. If we both sign a separate agreement for a project, that agreement wins where the two differ." },
-      { title: "Estimates and orders", text: "Prices on this site are estimates. Sending an order or getting an invoice from this site does not create a contract and does not oblige either of us to go ahead. Work is agreed only when we confirm the scope and final price with you in writing (WhatsApp and email count) and your deposit has been received. We may decline any order. Naira prices are for clients based in Nigeria; everyone else is quoted from our international prices in US dollars, whichever list was selected." },
+      { title: "Estimates and orders", text: "Prices on this site are estimates. Sending an order or getting an invoice from this site does not create a contract and does not oblige either of us to go ahead. Work is agreed only when we confirm the scope and final price with you in writing (WhatsApp and email count) and your deposit has been received. We may decline any order. Naira prices are for clients based in Nigeria; everyone else is quoted from our international prices in US dollars. If the country given on an order is wrong, we may correct the estimate before work is agreed." },
       { title: "Payment", text: "The deposit and balance shown on your invoice apply unless we agree otherwise in writing. The balance is due when you approve the work and before we hand over final files or put a site live on your domain. Third-party costs such as domains, hosting, fonts, stock images and printing are yours. If a payment is late we may pause work, withhold files or take unpaid work offline until it is settled." },
       { title: "What we need from you", text: "You agree to give us a clear brief, content and feedback on time, and to name one person who can approve the work. You confirm that you have the right to use everything you give us, including logos, photos, text, names and faces, and you will cover us for any claim that arises because you did not. Check every proof carefully: once you approve it, spelling, prices, dates, sizes and other details in it are your responsibility, including after printing or production." },
       { title: "Changes and extra work", text: "Your package includes the rounds of changes listed. A round is one set of changes sent together. Revisions are changes within the agreed brief. A new direction, new items or changes after approval are extra work, quoted before we do it." },
@@ -140,9 +141,9 @@ export const DEFAULT_SITE: SiteContent = {
       { title: "Changes to these terms", text: "We may update these terms. The version you accepted when you placed your order is the one that applies to that order. If one part cannot be enforced, the rest still stands." },
     ],
     privacy: [
-      { title: "What we collect and why", text: "When you get an invoice we store your name, email, company and WhatsApp number if you give them, your order and notes, and the terms you accepted. We use this to reply, prepare your quote, do the work, keep business records and deal with disputes. We do not sell it or use it for advertising." },
+      { title: "What we collect and why", text: "When you get an invoice we store your name, email, country, company and WhatsApp number if you give them, the country your order was sent from, your order and notes, and the terms you accepted. We use this to reply, prepare your quote, do the work, keep business records and deal with disputes. We do not sell it or use it for advertising." },
       { title: "Who can see it", text: "Only the studio. It is stored with Supabase (servers in London), the site runs on Vercel, and order alerts are sent through Resend. If you contact us on WhatsApp or by email, those companies handle your message too. These services may process data outside Nigeria." },
-      { title: "On your device", text: "Your browser keeps your current order and the latest prices so the page works when you come back. There are no advertising or tracking cookies." },
+      { title: "On your device", text: "Your browser keeps your current order, your country and the latest prices so the page works when you come back. The site reads the country of your connection to show the right price list. There are no advertising or tracking cookies." },
       { title: "How long, and your rights", text: "We keep orders for up to six years for accounts and disputes, and delete enquiries that go nowhere sooner on request. You can ask to see, correct or delete your details by emailing us. You can also complain to the Nigeria Data Protection Commission." },
     ],
   },

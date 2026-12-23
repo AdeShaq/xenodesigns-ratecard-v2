@@ -1,4 +1,4 @@
-import { hi, priceLabel } from '../../lib/money';
+import { hi, isRange, priceLabel } from '../../lib/money';
 import { useStore } from '../../lib/store';
 import type { Service } from '../../lib/types';
 
@@ -17,8 +17,9 @@ export function ServicePrice({ s, big = false }: { s: Service; big?: boolean }) 
   return (
     <div>
       {!free && <EstimateTag className="mb-2 text-sky" />}
-      <p className={`figure leading-none ${big ? 'text-[clamp(1.75rem,4.5vw,3rem)]' : 'text-[clamp(1rem,7.2cqi,1.5rem)]'}`}>
-        <span className="whitespace-nowrap">{priceLabel(price, money)}</span>{s.unit && <span className="ml-1.5 inline-block font-sans text-sm font-normal text-mist">{s.unit}</span>}
+      <p className={`figure leading-none ${big ? (isRange(price) ? 'text-[clamp(1.1rem,6cqi,2.1rem)]' : 'text-[clamp(1.75rem,8cqi,3rem)]') : 'text-[clamp(1rem,7.2cqi,1.5rem)]'}`}>
+        {/* A range may break after the dash, never inside a number. */}
+        {priceLabel(price, money).split(/(?<=– )/).map(part => <span key={part} className="inline-block whitespace-pre">{part}</span>)}{s.unit && <span className="ml-1.5 inline-block font-sans text-sm font-normal text-mist">{s.unit}</span>}
       </p>
     </div>
   );

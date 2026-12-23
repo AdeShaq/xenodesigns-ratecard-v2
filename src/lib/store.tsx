@@ -1,7 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
 import type { SiteContent } from '../data/site';
 import { fetchContent, parseContent, saveContent, watchContent, type Content } from './content';
-import { extraIn, format, guessCurrency, priceIn, type Currency } from './money';
+import { currencyFor, fetchCountry, guessCountry, isCountry } from './country';
+import { extraIn, format, priceIn, type Currency } from './money';
 import { computeTotals, type Totals } from './pricing';
 import { KEYS, readJSON, writeJSON } from './storage';
 import type { Category, OrderLine, Price, Service, ServiceOption } from './types';
@@ -63,7 +64,14 @@ interface Ctx {
   /** Saves to the database, then shows it here; other open pages update over realtime. */
   save: <K extends keyof Content>(id: K, value: Content[K]) => Promise<void>;
   currency: Currency;
-  setCurrency: (c: Currency) => void;
+  /** Where the client is based. Decides the price list. */
+  country: string | null;
+  setCountry: (c: string) => void;
+  /** Where they are connecting from, sent along so the studio can spot a mismatch. */
+  seenCountry: string | null;
+  located: boolean;
+  /** Quote mode only. */
+  setQuoteCurrency: (c: Currency) => void;
   /** Formats an amount in the visitor's currency. */
   money: (n: number) => string;
   priceOf: (s: Service) => Price;
@@ -135,11 +143,19 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     writeJSON(KEYS.quote, v, sessionStorage);
   }, []);
 
-  const [currency, setCurrencyState] = useState<Currency>(() => {
-    const saved = readJSON<unknown>(KEYS.currency, null);
-    return saved === 'NGN' || saved === 'USD' ? saved : guessCurrency();
+  // What the client told us wins, then where they connect from, then the device's time zone.
+  const [chosen, setChosen] = useState<string | null>(() => {
+    const saved = readJSON<unknown>(KEYS.country, null);
+    return isCountry(saved) ? saved : null;
   });
-  const setCurrency = useCallback((c: Currency) => { setCurrencyState(c); writeJSON(KEYS.currency, c); }, []);
+  const [seenCountry, setSeen] = useState<string | null>(null);
+  const [located, setLocated] = useState(false);
+  useEffect(() => { void fetchCountry().then(c => { setSeen(c); setLocated(true); }); }, []);
+  const setCountry = useCallback((c: string) => { setChosen(c); writeJSON(KEYS.country, c); }, []);
+  const country = chosen ?? seenCountry ?? guessCountry();
+  // Only the studio, building a quote, picks a list by hand.
+  const [quoteCurrency, setQuoteCurrency] = useState<Currency>('NGN');
+  const currency = quoteMode ? quoteCurrency : currencyFor(country ?? '');
   const money = useCallback((n: number) => format(n, currency), [currency]);
 
   const totals = useMemo(() => computeTotals(order, catalog, quoteMode, currency, site.ngnPerUsd), [order, catalog, quoteMode, currency, site.ngnPerUsd]);
@@ -153,7 +169,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     refresh,
     save,
     currency,
-    setCurrency,
+    country,
+    setCountry,
+    seenCountry,
+    located,
+    setQuoteCurrency,
     money,
     priceOf: s => priceIn(s, currency, site.ngnPerUsd),
     extraOf: o => extraIn(o, currency, site.ngnPerUsd),

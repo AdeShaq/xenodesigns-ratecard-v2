@@ -17,15 +17,18 @@ export function PackageCard({ s, index, total }: { s: Service; index: number; to
   const { lineFor, dispatch } = useStore();
   const qty = lineFor(s.id)?.quantity ?? 0;
 
+  // Long words get a smaller size so a name never breaks in the middle.
+  const longWord = s.name.split(' ').some(w => w.length > 7);
+
   const body = (
-    <div className={`${s.tier === 'diamond' ? 'on-white' : ''} ${s.tier === 'gold' ? '[--color-mist:#dbe6ff]' : ''} grid h-full gap-8 p-6 sm:p-10 @4xl:min-h-[540px] @4xl:grid-cols-[1.1fr_1fr]`} style={{ background: TIER_BG[s.tier ?? 'bronze'], borderRadius: 32 }}>
+    <div className={`${s.tier === 'diamond' ? 'on-white' : ''} ${s.tier === 'gold' ? '[--color-mist:#dbe6ff]' : ''} grid h-full grid-cols-[minmax(0,1fr)] gap-8 p-6 sm:p-10 @4xl:min-h-[540px] @4xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]`} style={{ background: TIER_BG[s.tier ?? 'bronze'], borderRadius: 32 }}>
       <div className="flex flex-col">
         <div className="flex flex-wrap items-center gap-2 text-sm">
           {total > 1 && <span className="chip bg-current/10 text-mist">{index + 1} of {total}</span>}
           {s.timeline && <span className="chip bg-current/10">Estimated time: {s.timeline}</span>}
           {s.badge && <span className="chip bg-white text-black font-semibold">{s.badge}</span>}
         </div>
-        <h3 className="display mt-6 break-words text-[clamp(2.5rem,7vw,5.5rem)]">{s.name}</h3>
+        <h3 className={`display mt-6 break-words ${longWord ? 'text-[clamp(1.75rem,10cqi,3.75rem)]' : 'text-[clamp(2.25rem,12cqi,4.75rem)]'}`}>{s.name}</h3>
         <p className="mt-4 max-w-md text-lg text-snow/90">{s.pitch}</p>
         {s.bestFor && <p className="mt-4 max-w-md text-mist"><span className="text-snow">Best for:</span> {s.bestFor}</p>}
         <div className="mt-auto pt-8 flex flex-wrap items-end gap-x-6 gap-y-4">

@@ -14,7 +14,7 @@ describe('routes', () => {
 });
 
 describe('content saved before doors existed', () => {
-  const old = DEFAULT_CATALOG.map(({ track: _, ...c }) => c);
+  const old = DEFAULT_CATALOG.filter(c => c.id !== 'apps').map(({ track: _, ...c }) => c);
   it('is still accepted and lands behind the right door', () => {
     expect(isCatalog(old)).toBe(true);
     expect(old.map(trackOf)).toEqual(['design', 'design', 'design', 'dev']);

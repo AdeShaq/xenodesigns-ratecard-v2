@@ -17,7 +17,7 @@ const Admin = lazy(() => import('./features/admin/Admin'));
 type Phase = 'loading' | 'gate' | 'site';
 
 export default function App() {
-  const { catalog, site, sync, quoteMode } = useStore();
+  const { catalog, site, sync, quoteMode, located } = useStore();
   const [hash, setHash] = useState(() => window.location.hash);
   const [entered] = useState(() => readJSON(KEYS.entered, false, sessionStorage));
   const [phase, setPhase] = useState<Phase>(parseRoute(hash).page === 'admin' ? 'site' : 'loading');
@@ -82,7 +82,7 @@ export default function App() {
       <Backdrop />
       {phase === 'site' && <SiteLayout route={route} onReopenGate={() => { setGateOpen(true); setPhase('gate'); }} />}
       {gateOpen && <Gate onEnter={enter} onGone={() => setGateOpen(false)} />}
-      {phase === 'loading' && <Loader ready={sync !== 'loading'} quick={entered} onDone={loaded} />}
+      {phase === 'loading' && <Loader ready={sync !== 'loading' && located} quick={entered} onDone={loaded} />}
       <Curtain ref={curtain} />
     </>
   );

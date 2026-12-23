@@ -18,7 +18,7 @@ export default function TrackPage({ track }: { track: Track }) {
           <div className="-mt-8 sm:-mt-14"><Picks picks={picks.slice(0, 6)} heading="Recommended" /></div>
           <section className="pt-20 sm:pt-28">
             <Wrap>
-              <h2 className="display mb-8 text-[clamp(1.75rem,4.6vw,3.5rem)]">What do you need designed?</h2>
+              <h2 className="display mb-8 text-[clamp(1.75rem,4.6vw,3.5rem)]">{track === 'dev' ? 'What do you need built?' : 'What do you need designed?'}</h2>
               <CategoryCards categories={categories} />
             </Wrap>
           </section>

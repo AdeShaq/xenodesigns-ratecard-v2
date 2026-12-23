@@ -23,8 +23,3 @@ export const priceIn = (s: Pick<Service, 'priceNGN' | 'priceUSD'>, c: Currency, 
   c === 'NGN' ? s.priceNGN : s.priceUSD ?? convert(s.priceNGN, rate);
 export const extraIn = (o: ServiceOption, c: Currency, rate: number): Price =>
   c === 'NGN' ? o.priceAdjustmentNGN ?? 0 : o.priceAdjustmentUSD ?? convert(o.priceAdjustmentNGN ?? 0, rate);
-
-/** First guess only; the visitor can switch. */
-export const guessCurrency = (): Currency => {
-  try { return Intl.DateTimeFormat().resolvedOptions().timeZone === 'Africa/Lagos' ? 'NGN' : 'USD'; } catch { return 'USD'; }
-};

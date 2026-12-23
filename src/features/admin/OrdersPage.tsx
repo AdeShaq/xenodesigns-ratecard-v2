@@ -1,5 +1,6 @@
 import { useState, type Dispatch, type SetStateAction } from 'react';
 import Dialog from '../../components/ui/Dialog';
+import { countryName, priceListMismatch } from '../../lib/country';
 import { format } from '../../lib/money';
 import { deleteOrder, ordersCsv, STATUSES, updateOrder, type Order, type Status } from '../../lib/orders';
 import { PageTitle } from './Dashboard';
@@ -108,10 +109,11 @@ function OrderDialog({ o, open, onClose, setOrders }: { o: Order; open: boolean;
       </label>
       {error && <p className="mt-2 text-sm text-alert" role="alert">{error}</p>}
       <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-5 gap-y-1.5">
-        {[['Client', o.client_name], ['Company', o.company], ['Email', o.email], ['WhatsApp', o.phone]].filter(r => r[1]).map(([k, v]) => (
+        {[['Client', o.client_name], ['Company', o.company], ['Email', o.email], ['WhatsApp', o.phone], ['Country', o.country && countryName(o.country)], ['Price list', o.currency === 'NGN' ? 'Nigeria, naira' : 'International, dollars']].filter(r => r[1]).map(([k, v]) => (
           <div key={k} className="contents"><dt className="text-mist">{k}</dt><dd className="min-w-0 break-words">{v}</dd></div>
         ))}
       </dl>
+      {priceListMismatch(o) && <p className="mt-4 rounded-xl border border-alert p-3 text-sm">They chose {countryName(o.country!)}, but this order was sent from {countryName(o.seen_country!)}. They may be travelling or using a VPN. Check where the business is based before you agree a price.</p>}
       <p className="mt-4 text-sm text-mist">{o.terms_accepted_at ? `Accepted your terms (${o.terms?.updated ? `version ${o.terms.updated}` : 'copy saved'}) on ${day(o.terms_accepted_at)}.` : 'No record of accepting your terms. Get a yes in writing before you start.'}</p>
       <ul className="mt-5 border-y border-line">
         {o.lines.map((l, i) => (
