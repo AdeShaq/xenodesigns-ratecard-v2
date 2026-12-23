@@ -34,7 +34,7 @@ export default function ContentPage({ draft: d, edit }: Draft<SiteContent>) {
             <Area label="Headline, one line per row" rows={3} className="sm:col-span-2" value={d.hero.headline.join('\n')} onChange={v => set('hero', { headline: v.split('\n') })} />
             <Area label="Intro" rows={3} className="sm:col-span-2" value={d.hero.intro} onChange={intro => set('hero', { intro })} />
             <Field label="Small label above the headline" value={d.hero.badge} onChange={badge => set('hero', { badge })} />
-            <Field label="Delivered in" value={d.hero.delivery} onChange={delivery => set('hero', { delivery })} />
+            <Field label="Typical timeline" value={d.hero.delivery} onChange={delivery => set('hero', { delivery })} />
           </div>
         </Panel>
         <Panel title="How it works">

@@ -51,7 +51,7 @@ export default function Hero() {
           </div>
           <dl data-fade className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-line pt-6 text-sm sm:gap-6">
             <div><dt className="text-mist">Estimates from</dt><dd className="figure mt-1 text-base sm:text-xl">{ngn(prices.length ? Math.min(...prices) : 0)}</dd></div>
-            <div><dt className="text-mist">Delivered in</dt><dd className="figure mt-1 text-base sm:text-xl">{site.hero.delivery}</dd></div>
+            <div><dt className="text-mist">Typical timeline</dt><dd className="figure mt-1 text-base sm:text-xl">{site.hero.delivery}</dd></div>
             <div><dt className="text-mist">To start</dt><dd className="figure mt-1 text-base sm:text-xl">{site.payment[0]?.share ?? 0}% upfront</dd></div>
           </dl>
         </div>

@@ -22,7 +22,7 @@ export function PackageCard({ s, index, total }: { s: Service; index: number; to
       <div className="flex flex-col">
         <div className="flex flex-wrap items-center gap-2 text-sm">
           {total > 1 && <span className="chip bg-current/10 text-mist">{index + 1} of {total}</span>}
-          {s.timeline && <span className="chip bg-current/10">Ready in {s.timeline}</span>}
+          {s.timeline && <span className="chip bg-current/10">Estimated time: {s.timeline}</span>}
           {s.badge && <span className="chip bg-white text-black font-semibold">{s.badge}</span>}
         </div>
         <h3 className="display mt-6 break-words text-[clamp(2.5rem,7vw,5.5rem)]">{s.name}</h3>

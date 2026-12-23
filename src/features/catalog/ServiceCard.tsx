@@ -44,7 +44,7 @@ export default function ServiceCard({ s }: { s: Service }) {
           <ServicePrice s={s} />
           <div className="ml-auto shrink-0"><Stepper value={qty} label={s.name} onChange={n => dispatch({ type: 'qty', serviceId: s.id, quantity: n })} /></div>
         </div>
-        {s.timeline && <p className="mt-1 text-sm text-mist">Ready in {s.timeline}</p>}
+        {s.timeline && <p className="mt-1 text-sm text-mist">Estimated time: {s.timeline}</p>}
       </div>
 
       {line && (s.options?.length || !quoteMode) ? (

@@ -4,126 +4,171 @@
    "id": "brand",
    "track": "design",
    "title": "Brand identity",
-   "intro": "Your brand is the first thing people judge. Pick the level of polish that matches where you are going, not just where you are.",
+   "intro": "Logos and complete identity systems that make your business recognisable and consistent everywhere it appears.",
    "services": [
     {
      "id": "brand-bronze-package",
      "tier": "bronze",
      "name": "Spark",
-     "pitch": "A clean, original logo so you can stop using a placeholder and start posting with confidence.",
-     "bestFor": "New pages, side businesses and anyone testing an idea",
+     "priceNGN": 350000,
+     "timeline": "7–10 working days",
+     "pitch": "An original logo with the essentials around it, so a new business can launch looking credible.",
+     "bestFor": "New businesses, side projects and personal brands",
      "includes": [
-      "Original logo design",
-      "Colour palette",
-      "2 realistic mockups",
-      "PNG, SVG and PDF files",
-      "2 rounds of changes"
-     ],
-     "timeline": "3 days",
-     "priceNGN": 80000
+      "Original logo from 2 initial concepts",
+      "Full-colour, black and white versions",
+      "Colour palette with codes for screen and print",
+      "Font recommendation",
+      "2 presentation mockups",
+      "2 rounds of revisions",
+      "PNG, SVG and PDF files"
+     ]
     },
     {
      "id": "brand-silver-package",
      "tier": "silver",
      "name": "Launch",
-     "pitch": "Look established from day one, online and on paper, with the pieces you will hand out first.",
-     "bestFor": "Small businesses opening their doors or going online",
+     "priceNGN": 600000,
+     "timeline": "2–3 weeks",
+     "featured": true,
+     "pitch": "A logo system and the first materials a business needs to open its doors, online and in print.",
+     "bestFor": "Small businesses preparing to launch or relaunch",
      "includes": [
-      "Logo with alternate versions",
-      "Colour and font pairing",
-      "3 realistic mockups",
+      "Primary logo, secondary logo and icon",
+      "Colour palette and font pairing",
+      "One-page brand sheet",
       "Business card design",
       "Letterhead design",
       "1 launch flyer",
-      "3 rounds of changes"
-     ],
-     "timeline": "5 days",
-     "featured": true,
-     "priceNGN": 180000
+      "3 presentation mockups",
+      "3 rounds of revisions"
+     ]
     },
     {
      "id": "brand-gold-package",
      "tier": "gold",
      "name": "Signature",
      "badge": "Recommended",
-     "pitch": "A complete identity with a guide book, so every flyer, invoice and post looks like it came from the same company.",
-     "bestFor": "Growing teams that need everyone using the brand the same way",
-     "includes": [
-      "Full logo suite",
-      "Brand guide book (PDF)",
-      "5 premium mockups",
-      "Business card and letterhead",
-      "Staff ID card",
-      "Invoice template",
-      "3 social flyers",
-      "5 rounds of changes"
-     ],
-     "timeline": "7 days",
+     "priceNGN": 1200000,
+     "timeline": "3–5 weeks",
      "featured": true,
-     "priceNGN": 350000
+     "pitch": "A complete identity system with written guidelines, so every designer, printer and team member applies your brand the same way.",
+     "bestFor": "Growing companies that need consistency across a team",
+     "includes": [
+      "Everything in Launch",
+      "Brand guidelines document (PDF)",
+      "Logo usage, spacing and colour rules",
+      "Staff ID card design",
+      "Invoice template",
+      "3 flyer or social designs in total",
+      "5 presentation mockups",
+      "4 rounds of revisions"
+     ]
     },
     {
      "id": "brand-diamond-package",
      "tier": "diamond",
      "name": "Flagship",
-     "pitch": "Everything in Signature, plus your logo in motion and enough launch content to own your first month.",
-     "bestFor": "Launches, rebrands and companies pitching to investors or big clients",
+     "priceNGN": 1750000,
+     "timeline": "5–7 weeks",
+     "pitch": "Our most complete identity, with an animated logo and a launch campaign ready to publish.",
+     "bestFor": "Rebrands, funded startups and high-profile launches",
      "includes": [
       "Everything in Signature",
-      "Animated logo intro (video)",
-      "7+ photorealistic mockups",
-      "7 social flyers",
-      "Unlimited changes within the agreed brief",
-      "Priority turnaround"
-     ],
-     "timeline": "14 days",
-     "priceNGN": 650000
+      "Animated logo for video and social",
+      "7 launch designs in total",
+      "8 presentation mockups",
+      "Priority scheduling",
+      "5 rounds of revisions"
+     ]
     },
     {
      "id": "logo-standalone",
      "name": "Logo design",
-     "pitch": "One original logo concept, refined with you and delivered in every format you need.",
+     "priceNGN": 250000,
+     "timeline": "5–7 working days",
+     "pitch": "One original logo, developed from your brief and refined with you.",
      "includes": [
-      "PNG, SVG and PDF",
-      "2 rounds of changes"
-     ],
-     "priceNGN": 60000
+      "1 developed concept",
+      "Full-colour, black and white versions",
+      "2 rounds of revisions",
+      "PNG, SVG and PDF files"
+     ]
     },
     {
      "id": "brand-guide",
-     "name": "Brand guide book",
-     "pitch": "A PDF rulebook for your logo, colours and type, so anyone can design for you without guessing.",
-     "priceNGN": 120000
+     "name": "Brand guidelines",
+     "priceNGN": 350000,
+     "timeline": "1–2 weeks",
+     "pitch": "A clear reference document for using your existing logo, colours and type correctly.",
+     "includes": [
+      "Logo usage and spacing rules",
+      "Colour codes for screen and print",
+      "Typography rules",
+      "Examples of correct and incorrect use",
+      "2 rounds of revisions"
+     ]
     },
     {
      "id": "logo-animation",
      "name": "Logo animation",
-     "pitch": "A short animated intro for your videos, reels and presentations.",
-     "priceNGN": 90000
+     "priceNGN": 200000,
+     "timeline": "5–10 working days",
+     "pitch": "A short animated version of your logo for videos, social media and presentations.",
+     "includes": [
+      "Animation of up to 6 seconds",
+      "Landscape and square versions",
+      "MP4 file, plus a transparent version where possible",
+      "2 rounds of revisions"
+     ]
     },
     {
      "id": "business-card",
-     "name": "Business card",
-     "pitch": "A print-ready card, front and back, that people keep.",
-     "priceNGN": 25000
+     "name": "Business card design",
+     "priceNGN": 70000,
+     "timeline": "2–3 working days",
+     "pitch": "A double-sided business card, prepared for professional printing.",
+     "includes": [
+      "Front and back design",
+      "Print-ready PDF",
+      "2 rounds of revisions"
+     ]
     },
     {
      "id": "letterhead",
-     "name": "Letterhead",
-     "pitch": "An official letterhead for quotes, letters and contracts.",
-     "priceNGN": 20000
+     "name": "Letterhead design",
+     "priceNGN": 50000,
+     "timeline": "2–3 working days",
+     "pitch": "A branded letterhead for official letters, proposals and contracts.",
+     "includes": [
+      "A4 or US Letter size",
+      "Print-ready PDF",
+      "2 rounds of revisions"
+     ]
     },
     {
      "id": "id-card",
-     "name": "Staff ID card",
-     "pitch": "A branded ID card template for your team.",
-     "priceNGN": 20000
+     "name": "Staff ID card design",
+     "priceNGN": 50000,
+     "timeline": "2–3 working days",
+     "pitch": "A branded ID card layout your team can use for every member of staff.",
+     "includes": [
+      "Front and back design",
+      "Print-ready PDF",
+      "2 rounds of revisions"
+     ]
     },
     {
      "id": "invoice-design",
      "name": "Invoice template",
-     "pitch": "An editable invoice that makes getting paid look professional.",
-     "priceNGN": 20000
+     "priceNGN": 50000,
+     "timeline": "2–3 working days",
+     "pitch": "A branded invoice layout you can fill in for each client.",
+     "includes": [
+      "A4 or US Letter size",
+      "Fillable template",
+      "2 rounds of revisions"
+     ]
     }
    ]
   },
@@ -131,36 +176,53 @@
    "id": "graphics",
    "track": "design",
    "title": "Graphic design",
-   "intro": "Scroll-stopping visuals for your feed, your events and your promotions.",
+   "intro": "Campaign, event and social media design, prepared for both screen and print.",
    "services": [
     {
      "id": "poster",
-     "name": "Flyer or poster",
-     "pitch": "One striking design for an event, sale or announcement, sized for print and social.",
+     "name": "Flyer or poster design",
      "priceNGN": [
-      25000,
-      60000
+      100000,
+      250000
+     ],
+     "timeline": "2–4 working days",
+     "pitch": "One custom design for an event, product, music release or announcement.",
+     "includes": [
+      "1 original design",
+      "Versions for social media and print",
+      "2 rounds of revisions",
+      "PNG, JPG and print-ready PDF"
      ]
     },
     {
      "id": "carousel-design",
-     "name": "Carousel slide",
+     "name": "Carousel design",
      "unit": "per slide",
-     "pitch": "Swipeable slides that teach, sell or tell a story, designed as one set.",
-     "priceNGN": 12000
+     "priceNGN": 30000,
+     "timeline": "3–5 working days",
+     "pitch": "A connected set of slides for Instagram or LinkedIn. Most carousels run from 5 to 10 slides.",
+     "includes": [
+      "Custom layout for each slide",
+      "Consistent style across the set",
+      "2 rounds of revisions",
+      "PNG or PDF files"
+     ]
     },
     {
      "id": "social-kit",
-     "name": "Monthly social kit",
+     "name": "Monthly social media kit",
      "badge": "Best value",
-     "pitch": "12 on-brand posts for the month, planned around your content, so your page never goes quiet.",
-     "includes": [
-      "12 post designs",
-      "Matching story versions",
-      "1 round of changes per post"
-     ],
+     "unit": "per month",
+     "priceNGN": 500000,
+     "timeline": "7–10 working days",
      "featured": true,
-     "priceNGN": 180000
+     "pitch": "A month of on-brand posts designed together, so your page stays active and consistent.",
+     "includes": [
+      "12 custom post designs",
+      "A matching story version of each",
+      "Planned from your content calendar",
+      "1 round of revisions per post"
+     ]
     }
    ]
   },
@@ -168,55 +230,93 @@
    "id": "clothing",
    "track": "design",
    "title": "Clothing design",
-   "intro": "From a quick mockup to a factory-ready tech pack. Show it, sell it, then make it.",
+   "intro": "Apparel graphics, garment mockups and technical packs for clothing brands, from first idea to factory brief.",
    "services": [
     {
      "id": "regular-mockup",
-     "name": "Mockup",
-     "pitch": "Your existing artwork on a realistic garment, ready to post or pitch.",
-     "priceNGN": 40000
+     "name": "Garment mockup",
+     "priceNGN": 60000,
+     "timeline": "2–3 working days",
+     "pitch": "Your existing artwork placed on a realistic garment for your store, pitch or pre-order campaign.",
+     "includes": [
+      "1 garment, front and back",
+      "High-resolution images",
+      "2 rounds of revisions"
+     ]
     },
     {
      "id": "regular-plus",
-     "name": "Mockup + tech pack",
-     "pitch": "A mockup plus the measurements and specs a manufacturer needs to quote you.",
+     "name": "Mockup and tech pack",
      "priceNGN": [
-      70000,
-      100000
+      250000,
+      400000
+     ],
+     "timeline": "5–7 working days",
+     "pitch": "A realistic mockup with the technical document your manufacturer needs to quote and sample.",
+     "includes": [
+      "Front and back mockup",
+      "Technical flat drawings",
+      "Measurement chart by size",
+      "Fabric, colour, print and label details",
+      "2 rounds of revisions"
      ]
     },
     {
      "id": "custom-mockup",
-     "name": "Custom mockup",
-     "pitch": "A garment designed from scratch around your idea, not a template.",
-     "priceNGN": 75000
+     "name": "Custom garment design",
+     "priceNGN": 130000,
+     "timeline": "3–5 working days",
+     "pitch": "A garment designed around your idea, including cut, panels and colour, shown as a realistic mockup.",
+     "includes": [
+      "1 original garment design",
+      "Front and back mockup",
+      "Up to 2 colour options",
+      "2 rounds of revisions"
+     ]
     },
     {
      "id": "mockup-custom-graphic-files",
-     "name": "New graphic + tech pack",
-     "pitch": "We design the graphic, put it on the garment and prepare the tech pack your manufacturer needs.",
-     "featured": true,
+     "name": "Graphic, mockup and tech pack",
      "priceNGN": [
-      110000,
-      160000
+      400000,
+      650000
+     ],
+     "timeline": "7–10 working days",
+     "featured": true,
+     "pitch": "An original graphic, applied to a garment and documented for production.",
+     "includes": [
+      "1 original apparel graphic",
+      "Front and back mockup",
+      "Tech pack with print placement and sizes",
+      "Print-ready artwork",
+      "2 rounds of revisions"
      ]
     },
     {
      "id": "custom-plus",
-     "name": "Full custom collection piece",
+     "name": "Complete garment development",
      "badge": "Production ready",
-     "pitch": "A from-scratch garment with mockup and tech pack, ready to hand to a factory.",
      "priceNGN": [
-      200000,
-      400000
+      700000,
+      1400000
+     ],
+     "timeline": "3–4 weeks",
+     "pitch": "A garment designed from the ground up and fully documented for sampling and production.",
+     "includes": [
+      "Original garment design",
+      "Front, back and detail mockups",
+      "Full tech pack with construction notes",
+      "Up to 3 colour options",
+      "1 tech pack update after your first sample",
+      "3 rounds of revisions"
      ],
      "options": [
       {
        "id": "custom-graphic-option",
-       "label": "Add a custom graphic",
+       "label": "Add an original graphic",
        "priceAdjustmentNGN": [
-        30000,
-        60000
+        100000,
+        200000
        ]
       }
      ]
@@ -227,128 +327,180 @@
    "id": "web",
    "track": "dev",
    "title": "Websites",
-   "intro": "Fast, responsive sites that make you easy to find, easy to trust and easy to pay.",
+   "intro": "Custom-built websites and web applications that load fast, work on every screen and are easy to use.",
    "services": [
     {
      "id": "single-page-no-backend",
-     "name": "One-page site",
-     "pitch": "A sharp single page that explains what you do and gets people to contact you.",
-     "timeline": "5–7 days",
-     "featured": true,
+     "name": "One-page website",
      "priceNGN": [
-      120000,
-      250000
+      420000,
+      1100000
+     ],
+     "timeline": "1–2 weeks",
+     "featured": true,
+     "pitch": "A focused single page that presents your offer and turns visitors into enquiries.",
+     "includes": [
+      "Custom design, not a template",
+      "Up to 7 sections",
+      "Mobile, tablet and desktop layouts",
+      "WhatsApp and email contact",
+      "Basic search engine setup",
+      "2 rounds of revisions"
      ]
     },
     {
      "id": "single-page-with-backend",
-     "name": "One-page site with backend",
-     "pitch": "A single page that stores data: sign-ups, bookings or orders.",
+     "name": "One-page website with backend",
      "priceNGN": [
-      300000,
-      600000
+      1000000,
+      2200000
+     ],
+     "timeline": "3–4 weeks",
+     "pitch": "A single page that also collects and stores information, such as bookings, sign-ups or orders.",
+     "includes": [
+      "Everything in the one-page website",
+      "Database and secure form handling",
+      "Private page to view submissions",
+      "Email notifications",
+      "2 rounds of revisions"
      ]
     },
     {
      "id": "frontend-only",
      "name": "Multi-page website",
      "badge": "Recommended",
-     "pitch": "A full website of four pages or more, designed and built around your business.",
-     "timeline": "2–4 weeks",
-     "featured": true,
      "priceNGN": [
-      350000,
-      800000
+      1400000,
+      4000000
+     ],
+     "timeline": "4–8 weeks",
+     "featured": true,
+     "pitch": "A complete website designed and built around your business, your customers and your goals.",
+     "includes": [
+      "4 to 8 custom-designed pages",
+      "Mobile, tablet and desktop layouts",
+      "Contact and enquiry forms",
+      "Basic search engine setup",
+      "Speed and accessibility checks",
+      "3 rounds of revisions"
      ]
     },
     {
      "id": "backend-dev",
-     "name": "Backend and database",
-     "pitch": "Accounts, dashboards, payments and APIs added to your website.",
+     "name": "Web application development",
      "priceNGN": [
-      800000,
-      2500000
+      4000000,
+      14000000
+     ],
+     "timeline": "8–12 weeks",
+     "pitch": "A working first version of your platform, with accounts, a database and the features your users need.",
+     "includes": [
+      "Written scope before work begins",
+      "User accounts and permissions",
+      "Database and API",
+      "Admin dashboard",
+      "Payment integration where needed",
+      "Testing and launch support"
      ]
     },
     {
      "id": "ui-ux",
      "name": "UI/UX design",
-     "unit": "per page",
-     "pitch": "Screens designed and prototyped before a line of code, so you can see it first.",
+     "unit": "per screen",
      "priceNGN": [
-      50000,
-      90000
+      140000,
+      350000
+     ],
+     "timeline": "3–5 working days",
+     "pitch": "Interface design for websites and apps, tested as a clickable prototype before development.",
+     "includes": [
+      "Layout and visual design",
+      "Mobile and desktop versions",
+      "Clickable Figma prototype",
+      "2 rounds of revisions"
      ]
     },
     {
      "id": "domain-hosting",
-     "name": "Custom domain + hosting",
-     "pitch": "Your own .com or .ng, set up and live for the first year. Final cost depends on provider and term.",
+     "name": "Domain and hosting setup",
      "priceNGN": [
-      70000,
-      150000
+      100000,
+      200000
+     ],
+     "timeline": "1–3 working days",
+     "pitch": "Your own web address and hosting, connected and secured for the first year.",
+     "includes": [
+      "Domain registered in your name",
+      "Hosting setup and SSL certificate",
+      "First year of standard domain and hosting fees"
      ]
     },
     {
      "id": "free-hosting-setup",
      "name": "Free hosting setup",
-     "pitch": "Live on a free address like yourname.vercel.app. Upgrade to a custom domain anytime.",
-     "priceNGN": 0
+     "priceNGN": 0,
+     "timeline": "1 working day",
+     "pitch": "Your website published on a free address, such as yourname.vercel.app, when we build it.",
+     "includes": [
+      "Setup and publishing",
+      "SSL certificate",
+      "Can move to your own domain later"
+     ]
     }
    ]
   }
  ],
  "site": {
   "hero": {
-   "badge": "Every price listed. No \"DM for price\".",
+   "badge": "Clear estimates for every service",
    "headline": [
     "Look like the",
     "brand you are",
     "becoming."
    ],
-   "intro": "Logos, full identities, clothing designs and websites from XENODESIGNS. Every price is right here. Build your order, see the total, and get your invoice in under a minute.",
-   "delivery": "3–14 days"
+   "intro": "XENODESIGNS is a design and development studio working with clients worldwide on brand identity, graphics, clothing and websites. Choose what you need and see your estimate straight away.",
+   "delivery": "1–6 weeks"
   },
   "steps": [
    {
-    "title": "Pick what you need",
-    "text": "Add a package or single pieces. Your total updates as you go, in naira and dollars."
+    "title": "Choose your services",
+    "text": "Add a package or individual services. Your estimate updates as you go, in naira and dollars."
    },
    {
-    "title": "Tell us the details",
-    "text": "Leave a note on anything specific. Items with notes get priced with you, never guessed."
+    "title": "Share your details",
+    "text": "Tell us about the project and add notes where something is specific. We price those items with you."
    },
    {
-    "title": "Send your invoice",
-    "text": "Get a PDF or image in one tap and send it to us on WhatsApp. We confirm and start."
+    "title": "Send your order",
+    "text": "Send your estimate by WhatsApp or email. We confirm the scope, final price and start date in writing."
    }
   ],
   "gate": {
    "heading": "What are you here for?",
-   "intro": "Pick a door and we will take you straight to the services and packages that fit.",
+   "intro": "Choose a side to see the services and packages that fit your project.",
    "skip": "Just looking around"
   },
   "tracks": {
    "design": {
     "name": "Design",
-    "door": "Logos, brand identity, flyers, social posts and clothing.",
-    "heading": "Design that makes people take you seriously.",
-    "intro": "Start with a recommended pick, or choose the kind of design you need."
+    "door": "Brand identity, graphics, social media and clothing design.",
+    "heading": "Design that earns trust at first sight.",
+    "intro": "Brand identity, graphics and clothing design, each with clear deliverables and timelines."
    },
    "dev": {
     "name": "Development",
-    "door": "Websites, landing pages, backends and hosting.",
-    "heading": "Websites that bring you customers.",
-    "intro": "Pick what you need. Add it to your order and see your estimate straight away."
+    "door": "Websites, web applications, UI/UX design and hosting.",
+    "heading": "Websites built around your business.",
+    "intro": "From a single page to a full web application, designed and developed by one studio."
    }
   },
   "picks": {
    "heading": "Recommended places to start",
-   "intro": "Not sure where to start? These are the ones we point most people to."
+   "intro": "Not sure what you need? These suit most projects."
   },
   "overview": {
-   "heading": "Everything we do, in its own place.",
-   "intro": "Open a page to see what is included, how long it takes and what it is likely to cost."
+   "heading": "Our services",
+   "intro": "See what each service includes, how long it takes and what it is likely to cost."
   },
   "faq": [
    {
@@ -369,19 +521,23 @@
    },
    {
     "q": "What if I don't like the first draft?",
-    "a": "Each package lists its rounds of changes. Unlimited changes on Flagship means changes within the brief we agreed. A new direction or new items are quoted separately."
+    "a": "Every service lists its rounds of revisions. A round is one set of changes sent together, within the brief we agreed. A new direction or extra items are quoted separately."
    },
    {
     "q": "Can you do something that isn't listed?",
     "a": "Yes. Add the nearest service and leave a note, or message us. Items with notes are priced with you directly."
    },
    {
-    "q": "How fast can you start?",
-    "a": "As soon as the deposit and your full brief are in. Delivery times are counted from that day, and waiting for feedback or content adds to them."
+    "q": "How long does a project take?",
+    "a": "Each service shows an estimated timeframe, counted from the day we have your deposit and full brief. Waiting for feedback or content adds to it. If you have a fixed date, tell us before we start."
+   },
+   {
+    "q": "Do you work with clients outside Nigeria?",
+    "a": "Yes. We work remotely with clients anywhere. Dollar figures are a guide based on the current exchange rate, and we agree the currency and payment method with you before work starts."
    }
   ],
   "cta": {
-   "heading": "Your next customer is judging your brand right now.",
+   "heading": "Ready to start your project?",
    "text": "Choose what you need and get your estimate in under a minute."
   },
   "contact": {
@@ -527,7 +683,7 @@
    "reviewsHeading": "What clients say"
   },
   "terms": {
-   "updated": "22 December 2026",
+   "updated": "23 December 2026",
    "intro": "Plain rules that keep both of us safe. Please read them before you order.",
    "sections": [
     {
@@ -548,7 +704,7 @@
     },
     {
      "title": "Changes and extra work",
-     "text": "Your package includes the rounds of changes listed. A round is one set of changes sent together. \"Unlimited\" changes means changes within the agreed brief, for up to 30 days after the first draft. A new direction, new items or changes after approval are extra work, quoted before we do it."
+     "text": "Your package includes the rounds of changes listed. A round is one set of changes sent together. Revisions are changes within the agreed brief. A new direction, new items or changes after approval are extra work, quoted before we do it."
     },
     {
      "title": "Timelines and approval",
